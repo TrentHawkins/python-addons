@@ -206,7 +206,7 @@ is in
 
 
 \emph default
- is written a 
+ is written as 
 \begin_inset Formula $\neg x:A$
 \end_inset
 
@@ -285,6 +285,12 @@ height "1pt"
 \end_layout
 
 \begin_layout Standard
+Here and below,
+ classes are viewed through their instances;
+ this correspondence does not represent every set by a class.
+\end_layout
+
+\begin_layout Standard
 The statement 
 \begin_inset Formula $x:A$
 \end_inset
@@ -301,13 +307,10 @@ python
 
 \end_inset
 
- by:
-\end_layout
-
-\begin_layout Standard
+ by 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline false
+inline true
 status open
 
 \begin_layout Plain Layout
@@ -317,11 +320,11 @@ isinstance(x,
 
 \end_inset
 
-
+.
 \end_layout
 
 \begin_layout Standard
-A singleton set as a type in 
+A singleton type in 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -333,60 +336,9 @@ python
 
 \end_inset
 
- is usually defined by identifying the single possible instance of said 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-type
-\end_layout
-
-\end_inset
-
- with the 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-type
-\end_layout
-
-\end_inset
-
- itself.
- The empty set 
-\begin_inset Formula $\varnothing$
-\end_inset
-
- as a 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-type
-\end_layout
-
-\end_inset
-
- in 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-python
-\end_layout
-
-\end_inset
-
- is represented by 
+ has exactly one instance.
+ For example,
+ 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -398,7 +350,48 @@ None
 
 \end_inset
 
+ is the sole instance of 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+types.NoneType
+\end_layout
+
+\end_inset
+
 .
+ In annotations,
+ 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+None
+\end_layout
+
+\end_inset
+
+ denotes this singleton type.
+ The empty type is instead 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+typing.Never
+\end_layout
+
+\end_inset
+
+,
+ a static typing construct with no values,
+ not a runtime class.
 \end_layout
 
 \begin_layout Subsubsection
@@ -407,7 +400,7 @@ Specifying a set
 
 \begin_layout Standard
 Extensionality implies that to specify a set,
- it suffices either to list its elements or to provide a property that characterize the latter among the elements of a possibly larger set.
+ it suffices either to list its elements or to provide a property that characterizes the latter among the elements of a possibly larger set.
 \end_layout
 
 \begin_layout Minisec
@@ -455,7 +448,11 @@ Set–builder notation
 \end_layout
 
 \begin_layout Definition
-Set–builder notation specifies a set as being the set of all elements that satisfy some logical formula.
+Set–builder notation specifies the subset of an ambient set 
+\begin_inset Formula $U$
+\end_inset
+
+ consisting of all elements that satisfy some logical formula.
  More precisely,
  if 
 \begin_inset Formula $\varpi(x)$
@@ -466,7 +463,7 @@ Set–builder notation specifies a set as being the set of all elements that sat
 \end_inset
 
 ,
- which evalutates to 
+ which evaluates to 
 \begin_inset Formula $\top$
 \end_inset
 
@@ -482,7 +479,7 @@ Set–builder notation specifies a set as being the set of all elements that sat
  then
 \begin_inset Formula 
 \[
-\{x\mid\varpi(x)\}
+\{x:U\mid\varpi(x)\}
 \]
 
 \end_inset
@@ -510,6 +507,7 @@ denotes the set of all
 such that
 \emph default
 .
+ The ambient set may be omitted when it is understood.
 \end_layout
 
 \begin_layout Standard
@@ -597,7 +595,8 @@ class
 
 \end_inset
 
- is typically closer to the set–builder notation.
+ defines the implementation;
+ construction may validate which values are admitted.
 \end_layout
 
 \begin_layout Subsection
@@ -816,11 +815,13 @@ height "1pt"
 \end_layout
 
 \begin_layout Standard
-The statement 
+Nominal containment,
+ corresponding to 
 \begin_inset Formula $A\subseteq B$
 \end_inset
 
- is tested in 
+,
+ is expressed in 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -832,13 +833,10 @@ python
 
 \end_inset
 
- by:
-\end_layout
-
-\begin_layout Standard
+ by 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline false
+inline true
 status open
 
 \begin_layout Plain Layout
@@ -848,24 +846,24 @@ issubclass(A,
 
 \end_inset
 
-
+.
 \end_layout
 
 \begin_layout Standard
-The analogy ends here however,
- as 
+This need not capture arbitrary inclusion of instance sets.
+ The empty type 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
 status open
 
 \begin_layout Plain Layout
-None
+typing.Never
 \end_layout
 
 \end_inset
 
- does not fold into the 
+ is not a runtime class and cannot be passed to 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -877,7 +875,7 @@ issubclass
 
 \end_inset
 
- graph.
+.
 \end_layout
 
 \begin_layout Subsubsection
@@ -1037,12 +1035,12 @@ If
  denoted
 \begin_inset Formula 
 \[
-\bigcup\mathcal{S}=\bigcup\nolimits_{A:\mathcal{S}}A=\{x\mid\exists A:\mathcal{S}\mid x:A\},
+\bigcup\mathcal{S}=\bigcup\nolimits_{A\mathrel{:}\mathcal{S}}A=\{x\mid\exists A:\mathcal{S}\mid x:A\},
 \]
 
 \end_inset
 
-is the set whose elements are those elementes that belong to at least one set in 
+is the set whose elements are those elements that belong to at least one set in 
 \begin_inset Formula $\mathcal{S}$
 \end_inset
 
@@ -1104,12 +1102,12 @@ When
 \end_inset
 
  the difference 
-\begin_inset Formula $A\setminus B=B^{\complement}$
+\begin_inset Formula $A\setminus B$
 \end_inset
 
  is also called the 
 \emph on
-complement
+relative complement
 \emph default
  of 
 \begin_inset Formula $B$
@@ -1120,15 +1118,6 @@ complement
 \end_inset
 
 .
- Naively speaking,
-\begin_inset Formula 
-\[
-B^{\complement}=\{x\mid\neg x:B\},
-\]
-
-\end_inset
-
-but this does not lead to a set as is.
  When all sets that are considered are subsets of a fixed 
 \emph on
 universal set
@@ -1142,15 +1131,27 @@ universal set
 \begin_inset Formula $B^{\complement}$
 \end_inset
 
- is often called the absolute complement of 
+ is the absolute complement of 
 \begin_inset Formula $B$
 \end_inset
 
-.
+:
+\begin_inset Formula 
+\[
+B^{\complement}=U\setminus B=\{x:U\mid\neg x:B\}.
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
-Informally however,
+For 
+\begin_inset Formula $A,B\subseteq U$
+\end_inset
+
+,
 \begin_inset Formula 
 \[
 A\setminus B=A\cap B^{\complement}.
@@ -1188,7 +1189,7 @@ symmetric difference
 \begin_inset Formula $B$
 \end_inset
 
- but not on both:
+ but not in both:
 \begin_inset Formula 
 \[
 A\bigtriangleup B=(A\setminus B)\cup(B\setminus A)=(A\cup B)\setminus(A\cap B).
@@ -1252,25 +1253,80 @@ A | B
 
 \end_inset
 
- and inclusion resolves to:
-\end_layout
-
-\begin_layout Standard
+ and inclusion resolves to 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline false
+inline true
 status open
 
 \begin_layout Plain Layout
 isinstance(x,
- A | B) is isinstance(x,
+ A | B)
+\end_layout
+
+\end_inset
+
+ if and only if 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+isinstance(x,
  A) or isinstance(x,
  B)
 \end_layout
 
 \end_inset
 
+.
+\end_layout
 
+\begin_layout Standard
+Taking the working universe in 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+python
+\end_layout
+
+\end_inset
+
+ to be all instances of 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+object
+\end_layout
+
+\end_inset
+
+,
+ the negation test for 
+\begin_inset Formula $\neg x:A\Longleftrightarrow x:\neg A$
+\end_inset
+
+ always resolves to 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+not isinstance(x,
+ A)
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -1278,7 +1334,7 @@ A set intersection
 \begin_inset Formula $A\cap B$
 \end_inset
 
- is not (yet)
+ is not
 \begin_inset Foot
 status open
 
@@ -1291,7 +1347,7 @@ literal "false"
 
 \end_inset
 
- addresses this in 
+ discusses the background in its section on 
 \begin_inset CommandInset href
 LatexCommand href
 name "intersection types"
@@ -1300,7 +1356,8 @@ literal "false"
 
 \end_inset
 
-.
+,
+ without introducing explicit intersection syntax.
 \end_layout
 
 \end_inset
@@ -1330,7 +1387,7 @@ A & B
 \end_inset
 
 ,
- but can equivalently be reached via (supported) multiple inheritance as a combound 
+ but multiple inheritance can define a 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -1342,7 +1399,7 @@ type
 
 \end_inset
 
-:
+ whose instances belong to both parents:
 \end_layout
 
 \begin_layout Standard
@@ -1363,74 +1420,35 @@ class C(A,
 \end_layout
 
 \begin_layout Standard
-Inclusion normally resolves to:
-\end_layout
-
-\begin_layout Standard
+This gives a one–way inclusion,
+ not necessarily the whole intersection if 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline false
+inline true
 status open
 
 \begin_layout Plain Layout
 isinstance(x,
- C) is isinstance(x,
+ C)
+\end_layout
+
+\end_inset
+
+ then 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+isinstance(x,
  A) and isinstance(x,
  B)
 \end_layout
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-Given a universal set is implied in 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-python
-\end_layout
-
-\end_inset
-
- by 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-object
-\end_layout
-
-\end_inset
-
-,
- the negation test for 
-\begin_inset Formula $\neg x:A\Longleftrightarrow x:\neg A$
-\end_inset
-
- always resolves to:
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline false
-status open
-
-\begin_layout Plain Layout
-not isinstance(x,
- A)
-\end_layout
-
-\end_inset
-
-
+.
 \end_layout
 
 \begin_layout Subsection
@@ -1482,7 +1500,8 @@ The notation
 \begin_inset Formula $B$
 \end_inset
 
-.The result of applying 
+.
+ The result of applying 
 \begin_inset Formula $f$
 \end_inset
 
@@ -1741,7 +1760,7 @@ height "1pt"
 \end_layout
 
 \begin_layout Standard
-A function 
+The signature of a function 
 \begin_inset Formula $f:A\to B$
 \end_inset
 
@@ -1757,7 +1776,7 @@ python
 
 \end_inset
 
- is defined by a 
+ can be sketched with 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -1769,7 +1788,7 @@ def
 
 \end_inset
 
- as:
+:
 \end_layout
 
 \begin_layout Standard
@@ -1856,11 +1875,15 @@ False
 \end_layout
 
 \begin_layout Standard
-An indexed family for a sequential index set 
+An indexed family of values in 
+\begin_inset Formula $A$
+\end_inset
+
+ with index set 
 \begin_inset Formula $I\subseteq\mathbb{N}$
 \end_inset
 
- specifically can abstractly be considered in 
+ may have its values traversed in 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -1879,12 +1902,14 @@ inline true
 status open
 
 \begin_layout Plain Layout
-typing.Iterable[type]
+typing.Iterable[A]
 \end_layout
 
 \end_inset
 
 .
+ This describes traversal,
+ not indexed access.
 \end_layout
 
 \begin_layout Standard
@@ -1998,7 +2023,8 @@ A set with the cardinality of a natural number is called a finite set,
  which applies in both cases.
  Otherwise,
  one has an infinite set.
- Having the same cardinality of a proper subset is a characteristic property of infinite sets:
+ Under the axiom of choice,
+ having the same cardinality as a proper subset is a characteristic property of infinite sets:
  a set is infinite if and only if it has the same cardinality as one of its proper subsets.
 \end_layout
 
@@ -2137,20 +2163,20 @@ The definition makes sense even if
 
 \begin_layout Definition
 Given an indexed family of sets 
-\begin_inset Formula $(A_{i})_{i:I}$
+\begin_inset Formula $(A_{i})_{i\mathrel{:}I}$
 \end_inset
 
 ,
  the product
 \begin_inset Formula 
 \[
-\prod\nolimits_{i:I}A_{i}
+\prod\nolimits_{i\mathrel{:}I}A_{i}
 \]
 
 \end_inset
 
 is the set of all indexed families of elements 
-\begin_inset Formula $(a_{i})_{i:I}$
+\begin_inset Formula $(a_{i})_{i\mathrel{:}I}$
 \end_inset
 
  such that 
@@ -2218,7 +2244,7 @@ tuple[A,
 
 .
  
-\begin_inset Formula $\forall n\in\mathbb{N}$
+\begin_inset Formula $\forall n:\mathbb{N}$
 \end_inset
 
 ,
@@ -2247,11 +2273,11 @@ type
 \end_inset
 
  specification as necessary.
- For arbitrary 
+ For arbitrary finite 
 \begin_inset Formula $n$
 \end_inset
 
- or for possibly modelling set sequences,
+,
  
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
@@ -2278,6 +2304,8 @@ type
 \end_inset
 
  specification.
+ It permits arbitrary finite length,
+ not an infinite sequence.
 \end_layout
 
 \begin_layout Minisec
@@ -2362,7 +2390,7 @@ The power set
 \begin_inset Formula $A$
 \end_inset
 
- is the set of of all subsets of 
+ is the set of all subsets of 
 \begin_inset Formula $A$
 \end_inset
 
@@ -2395,7 +2423,7 @@ There is a natural bijection between the subsets
  by which
 \begin_inset Formula 
 \[
-\mathcal{P}(A)=\mathbb{B}^{A}.
+\mathcal{P}(A)\cong\mathbb{B}^{A}.
 \]
 
 \end_inset
@@ -2534,7 +2562,7 @@ Being a subset of
 
 ,
  
-\begin_inset Formula $\varnothing$
+\begin_inset Formula $\bigcirc$
 \end_inset
 
  is equivalently identified by its corresponding indicator function 
@@ -2926,7 +2954,7 @@ Equality
 
  to its elements (as singletons),
  as,
- by efinition,
+ by definition,
  every element in a set equals no other element in it.
  For a family of sets 
 \begin_inset Formula $\mathcal{S}$
@@ -3357,7 +3385,7 @@ connected
 \end_layout
 
 \end_deeper
-\begin_layout Definition
+\begin_layout Standard
 Note that,
  reflexivity in total orders follows from strong connectivity.
 \end_layout
@@ -3504,7 +3532,7 @@ An element
 
 \end_deeper
 \begin_layout Remark
-For a family of sets 
+For a nonempty family of sets 
 \begin_inset Formula $\mathcal{S}$
 \end_inset
 
@@ -3517,7 +3545,7 @@ For a family of sets
 \begin_inset Formula $\subset$
 \end_inset
 
- its strict partial order counter part,
+ its strict partial order counterpart,
  with
 \begin_inset Formula 
 \[
@@ -3526,10 +3554,10 @@ For a family of sets
 
 \end_inset
 
-is any of those are respectively (and indepentendly) included in the family.
+if these sets respectively (and independently) belong to the family.
 \end_layout
 
-\begin_layout Subsection*
+\begin_layout Standard
 \begin_inset CommandInset line
 LatexCommand rule
 offset "0.6ex"
@@ -3687,24 +3715,33 @@ Allowing a zero numerator gives the non–negative rationals
 \end_inset
 
 ,
- represented by 
-\begin_inset Formula $\forall a\in\mathbb{N}\mid(a,0)$
+ represented by every pair 
+\begin_inset Formula $(a,0)$
+\end_inset
+
+ with 
+\begin_inset Formula $a:\mathbb{N}^{*}$
 \end_inset
 
 .
  Applying the same cross–product relation to non–zero pairs gives the extended non–negative rational numbers:
 \begin_inset Formula 
 \[
-\bar{\mathbb{Q}}^{+}=(\mathbb{N}\times\mathbb{N})^{*}/\mathord{\sim}.
+\bar{\mathbb{Q}}^{+}=(\mathbb{N}\times\mathbb{N})^{*}/\mathord{\sim},
 \]
 
 \end_inset
 
-The pair 
+where 
+\begin_inset Formula $(\mathbb{N}\times\mathbb{N})^{*}$
+\end_inset
+
+ excludes 
 \begin_inset Formula $(0,0)$
 \end_inset
 
- is excluded because the cross–product equivalence would relate it to every pair and fail transitivity.
+,
+ because the cross–product equivalence would relate it to every pair and fail transitivity.
 \end_layout
 
 \begin_layout Standard

@@ -1,7 +1,23 @@
 # Paper decisions and review notes
 
-Working record, updated 2026-11-17. The manuscript is `main.lyx`; the bibliography
+Working record, updated 2026-11-21. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
+
+## Foundations corrections, 2026-11-21
+
+- Keep the author's restored introductory Python bridges, superseding their
+  retirement below. View classes through their instances without claiming that
+  every set is represented by a class.
+- Distinguish singleton `None`/`NoneType` from the empty static type `typing.Never`;
+  nominal inheritance from general set inclusion; and a common subclass from the
+  whole intersection. Keep function signatures illustrative and distinguish
+  iterable traversal and finite tuples from arbitrary indexed functions.
+- Make ambient sets explicit where needed, use a bijection rather than literal
+  equality between subsets and indicator functions, and qualify the
+  infinite/proper-subset characterization by the axiom of choice.
+- Preserve the single cross-product fraction equivalence on nonzero pairs and
+  the separate constructor-input convention. Leave comparison classes, library
+  code, Algebra, bibliography, and listing styles unchanged in this pass.
 
 ## Presentation decisions, 2026-11-17
 
