@@ -2137,7 +2137,10 @@ The definition makes sense even if
 \end_inset
 
 .
- The graph of a function 
+\end_layout
+
+\begin_layout Standard
+The graph of a function 
 \begin_inset Formula $f:A\to B$
 \end_inset
 
@@ -2187,6 +2190,96 @@ is the set of all indexed families of elements
 \end_layout
 
 \begin_layout Standard
+For a set 
+\begin_inset Formula $A$
+\end_inset
+
+ and 
+\begin_inset Formula $n:\mathbb{N}$
+\end_inset
+
+,
+ its 
+\begin_inset Formula $n$
+\end_inset
+
+–th Cartesian power is
+\begin_inset Formula 
+\[
+A^{n}=\prod\nolimits^{n}_{i=1}A.
+\]
+
+\end_inset
+
+For 
+\begin_inset Formula $n=0$
+\end_inset
+
+,
+ the index set is empty,
+ so there is exactly one indexed family:
+ the empty tuple 
+\begin_inset Formula $()$
+\end_inset
+
+.
+ Thus
+\begin_inset Formula 
+\[
+A^{0}=\{()\}.
+\]
+
+\end_inset
+
+This singleton is independent of 
+\begin_inset Formula $A$
+\end_inset
+
+,
+ even when 
+\begin_inset Formula $A=\varnothing$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Definition
+For finite tuples,
+ denote concatenation by 
+\begin_inset Formula $+$
+\end_inset
+
+.
+ 
+\begin_inset Formula $\forall m,n:\mathbb{N}$
+\end_inset
+
+,
+ it gives the canonical bijection
+\begin_inset Formula 
+\[
+A^{m}\times A^{n}\to A^{m+n}\mid(u,v)\mapsto u+v,
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $u+v=(u_{0},...,u_{m-1},v_{0},...,v_{n-1})$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The empty tuple is neutral:
+ 
+\begin_inset Formula $\forall u\in A^{n}\mid()+u=u=u+()$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
 \begin_inset CommandInset line
 LatexCommand rule
 offset "0.5ex"
@@ -2199,7 +2292,7 @@ height "1pt"
 \end_layout
 
 \begin_layout Standard
-The cartesian product 
+The Cartesian product 
 \begin_inset Formula $A\times B$
 \end_inset
 
@@ -2229,26 +2322,16 @@ tuple[A,
 \end_inset
 
 .
- Same set cartesian products are then 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-tuple[A,
- A]
-\end_layout
-
-\end_inset
-
-.
- 
-\begin_inset Formula $\forall n:\mathbb{N}$
+ For 
+\begin_inset Formula $A^{n}$
 \end_inset
 
 ,
- include as many 
+ list 
+\begin_inset Formula $n$
+\end_inset
+
+ copies of 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -2260,25 +2343,20 @@ A
 
 \end_inset
 
- arguments to the 
+ in the 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
 status open
 
 \begin_layout Plain Layout
-type
+tuple
 \end_layout
 
 \end_inset
 
- specification as necessary.
- For arbitrary finite 
-\begin_inset Formula $n$
-\end_inset
-
-,
- 
+ annotation.
+ The annotation 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -2291,21 +2369,41 @@ tuple[A,
 
 \end_inset
 
- is the corresponding 
+ instead permits any finite length,
+ rather than a fixed 
+\begin_inset Formula $n$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The empty tuple is written 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
 status open
 
 \begin_layout Plain Layout
-type
+()
 \end_layout
 
 \end_inset
 
- specification.
- It permits arbitrary finite length,
- not an infinite sequence.
+.
+ Tuple concatenation uses 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
++
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Minisec

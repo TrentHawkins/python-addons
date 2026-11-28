@@ -1,7 +1,29 @@
 # Paper decisions and review notes
 
-Working record, updated 2026-11-21. The manuscript is `main.lyx`; the bibliography
+Working record, updated 2026-11-28. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
+
+## Algebra notation alignment, 2026-11-28
+
+- Apply the Foundations conventions to Algebra: `:` denotes membership and
+  function signatures; `\mid` separates quantifiers from their statements,
+  set-builder conditions, and mapping signatures from their rules.
+- This is a notation pass in preparation for the author's rewrite, not a
+  revision or endorsement of the existing algebraic claims. Preserve the
+  section structure, operation symbols, and listing/preamble settings.
+
+## Empty products and tuples, 2026-11-27
+
+- Separate general indexed products, finite Cartesian powers, and tuple
+  concatenation. Use `N_n` as the index set for `A^n`.
+- The empty product `A^0 = {()}` contains the unique empty indexed family,
+  independently of `A`, including the empty set. Do not confuse the empty tuple
+  with the singleton containing it.
+- State finite tuple concatenation as the canonical bijection
+  `A^m × A^n → A^(m+n)`, with the empty tuple neutral. Avoid ordinary union of
+  arbitrary index sets, which can identify distinct positions.
+- In Python, distinguish the value `()` from its annotation `tuple[()]`;
+  `tuple[A, ...]` allows arbitrary finite length rather than a fixed power.
 
 ## Foundations corrections, 2026-11-21
 
@@ -112,8 +134,6 @@ before treating an item as still outstanding.
   The old standalone listings have been retired; new inclusions are deferred.
 - Which principal reference to adopt. The shortlist below is not yet an
   author-approved bibliographic choice; `main.bib` remains empty.
-- Membership versus typing notation: an earlier preference was `x : X`, whereas
-  this revised draft uses `x ∈ X`. Do not silently impose either throughout.
 
 ## Current reference brief: classical foundations first
 

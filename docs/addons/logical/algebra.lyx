@@ -158,40 +158,49 @@ A
 \emph on
 binary operation
 \emph default
- on a set 
-\begin_inset Formula $X$
+ 
+\begin_inset Formula $f$
 \end_inset
 
- is a function
+ is a mapping of the elements (pairs) of the cartesian product 
+\begin_inset Formula $S\times S$
+\end_inset
+
+ to 
+\begin_inset Formula $S$
+\end_inset
+
+:
 \begin_inset Formula 
 \[
-\bullet_{X}:X\times X\to X,
+f:S\times S\to S
 \]
 
 \end_inset
 
-mapping pairs of elements of 
-\begin_inset Formula $X$
+
+\end_layout
+
+\begin_layout Standard
+Binary operations are usually written using infix notation such as 
+\begin_inset Formula $a\bullet_{S}b$
 \end_inset
 
- to elements of 
-\begin_inset Formula $X$
+ rather than by functional notation of the form 
+\begin_inset Formula $f(a,b)$
+\end_inset
+
+,
+ thus we also write 
+\begin_inset Formula $\bullet_{S}:S\times S\to S$
 \end_inset
 
 .
 \end_layout
 
-\begin_layout Standard
-Binary operations are usually written using infix notation such as 
-\begin_inset Formula $a\bullet_{X}b$
-\end_inset
-
- rather than by functional notation.
-\end_layout
-
 \begin_layout Definition
 Let 
-\begin_inset Formula $X$
+\begin_inset Formula $S$
 \end_inset
 
  be a set equipped with one or several methods of producing elements of 
@@ -204,7 +213,7 @@ Let
 
  (operations).
  A subset 
-\begin_inset Formula $A\subseteq X$
+\begin_inset Formula $X\subseteq S$
 \end_inset
 
  is said to be 
@@ -212,63 +221,97 @@ Let
 closed
 \emph default
  under these methods if an input of (purely) elements of 
-\begin_inset Formula $A$
+\begin_inset Formula $X$
 \end_inset
 
  always results in an element still in 
-\begin_inset Formula $A$
+\begin_inset Formula $X$
 \end_inset
 
 ,
- or
-\begin_inset Formula 
-\[
-\forall a,b\in X:a\bullet_{X}b\in X.
-\]
-
+ or 
+\begin_inset Formula $\forall a,b:X\mid a\bullet_{S}b:X$
 \end_inset
 
-
+.
 \end_layout
 
 \begin_layout Standard
-It follows that for a subset 
-\begin_inset Formula $A\subseteq X$
+It follows that 
+\begin_inset Formula $\forall X:\mathcal{P}(S)$
 \end_inset
 
 ,
  there is a smallest closed subset 
-\begin_inset Formula $\bar{A}\subseteq S$
+\begin_inset Formula $\bar{X}\subseteq S$
 \end_inset
 
  such that 
-\begin_inset Formula $A\subseteq\bar{A}$
+\begin_inset Formula $X\subseteq\bar{X}$
 \end_inset
 
- (it is the intersection fo all closed subsets that contain 
-\begin_inset Formula $A$
+ (it is the intersection of all closed subsets that contain 
+\begin_inset Formula $X$
 \end_inset
 
 ).
  Depending on the context,
  
-\begin_inset Formula $\bar{A}$
+\begin_inset Formula $\bar{X}$
 \end_inset
 
  is called the closure of 
-\begin_inset Formula $A$
+\begin_inset Formula $X$
 \end_inset
 
 .
- If 
-\begin_inset Formula $A\subseteq X$
+\end_layout
+
+\begin_layout Example
+Given the operation of subtraction 
+\begin_inset Formula $-:\mathbb{Q}\times\mathbb{Q}\to\mathbb{Q}$
 \end_inset
 
- is closed then 
-\begin_inset Formula $\bar{A}=A$
+ on the rationals,
+ the closure of 
+\begin_inset Formula $\mathbb{N}$
+\end_inset
+
+ is 
+\begin_inset Formula $\bar{\mathbb{N}}=\mathbb{Z}$
 \end_inset
 
 .
+ Given the operation of division 
+\begin_inset Formula $/:\mathbb{Q}^{*}\times\mathbb{Q}^{*}\to\mathbb{Q}^{*}$
+\end_inset
+
+,
+ the closure of 
+\begin_inset Formula $\mathbb{Z}^{*}$
+\end_inset
+
+ is 
+\begin_inset Formula $\bar{\mathbb{Z}}^{*}=\mathbb{Q}^{*}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Exercise
+\begin_inset Formula $\forall X:\mathcal{P}(S)\mid X\text{ closed}\Longrightarrow\bar{X}=X$
+\end_inset
+
+.
+ Also 
+\begin_inset Formula $\bar{S}=S$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Proof
+...
 \end_layout
 
 \begin_layout Subsection
@@ -287,27 +330,22 @@ magma
  with an operation
 \begin_inset Formula 
 \[
-\bullet_{M}:M\times M\to M:x,y\mapsto x\bullet_{M}y
+\bullet_{M}:M\times M\to M\mid(a,b)\mapsto a\bullet_{M}b
 \]
 
 \end_inset
 
-that under which 
+that 
 \begin_inset Formula $M$
 \end_inset
 
- is:
+ is closed under:
 \end_layout
 
 \begin_deeper
 \begin_layout Description
-closed 
-\begin_inset Formula $\forall x,y\in M$
-\end_inset
-
-,
- 
-\begin_inset Formula $x\bullet_{M}y\in M$
+closure 
+\begin_inset Formula $\forall a,b:M\mid a\bullet_{M}b:M$
 \end_inset
 
 .
@@ -321,7 +359,7 @@ Morphisms
 \begin_layout Definition
 A 
 \emph on
-morphism
+homorphism
 \emph default
  of magmas 
 \begin_inset Formula $M$
@@ -340,19 +378,47 @@ morphism
 
 \begin_deeper
 \begin_layout Itemize
-\begin_inset Formula $\forall x,y\in M$
-\end_inset
-
-,
- 
-\begin_inset Formula $f(x\bullet_{M}y)=f(x)\bullet_{N}f(y)$
+\begin_inset Formula $\forall x,y:M\mid f(x\bullet_{M}y)=f(x)\bullet_{N}f(y)$
 \end_inset
 
 .
 \end_layout
 
 \end_deeper
-\begin_layout Standard
+\begin_layout Example
+\begin_inset Formula $\mathbb{R}^{+}$
+\end_inset
+
+ with 
+\begin_inset Formula $\cdot$
+\end_inset
+
+ is a magma,
+ 
+\begin_inset Formula $\mathbb{R}$
+\end_inset
+
+ with 
+\begin_inset Formula $+$
+\end_inset
+
+ is also a magma and 
+\begin_inset Formula $\log:\mathbb{R}^{+}\to\mathbb{R}$
+\end_inset
+
+ is a moprhism,
+ as
+\begin_inset Formula 
+\[
+\forall x,y:\mathbb{R}^{+}\mid\log(xy)=\log x+\log y.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Definition
 Special types of a morphism 
 \begin_inset Formula $f:M\to N$
 \end_inset
@@ -360,68 +426,102 @@ Special types of a morphism
 :
 \end_layout
 
-\begin_layout Description
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $f$
+\end_inset
 
+ is a 
 \emph on
 monomorphism
 \emph default
- 
+ if 
 \begin_inset Formula $f$
 \end_inset
 
- is injective,
+ is injective.
 \end_layout
 
-\begin_layout Description
+\begin_layout Itemize
+\begin_inset Formula $f$
+\end_inset
 
+ is an 
 \emph on
 epimorphism
 \emph default
- 
+ if 
 \begin_inset Formula $f$
 \end_inset
 
- is surjective,
+ is surjective.
 \end_layout
 
-\begin_layout Description
-isomorphism 
+\begin_layout Itemize
+\begin_inset Formula $f$
+\end_inset
+
+ is an isomorphism if 
 \begin_inset Formula $f$
 \end_inset
 
  is bijective.
 \end_layout
 
-\begin_layout Standard
+\end_deeper
+\begin_layout Definition
 When 
 \begin_inset Formula $M=N$
 \end_inset
 
- specifically:
+ specifically (
+\begin_inset Formula $f:M\to M$
+\end_inset
+
+):
 \end_layout
 
-\begin_layout Description
-
+\begin_deeper
+\begin_layout Itemize
+a homomorphism is called an 
 \emph on
 endomorphism
 \emph default
- 
-\begin_inset Formula $f$
-\end_inset
-
- is a morphism,
+.
 \end_layout
 
-\begin_layout Description
-
+\begin_layout Itemize
+an isomorphism is called an 
 \emph on
 automorphism
 \emph default
-an 
-\begin_inset Formula $f$
+.
+\end_layout
+
+\end_deeper
+\begin_layout Example
+\begin_inset Formula $\mathbb{R}^{*}$
 \end_inset
 
- is an isomorphism.
+ with 
+\begin_inset Formula $\cdot$
+\end_inset
+
+ is a magma.
+ Inversion 
+\begin_inset Formula $\mathbb{R}^{*}\to\mathbb{R}^{*}\mid x\mapsto x^{-1}$
+\end_inset
+
+ is a automorphism,
+ as it is bijective and
+\begin_inset Formula 
+\[
+\forall x,y:\mathbb{R}^{*}\mid(xy)^{-1}=x^{-1}y^{-1}.
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Definition
@@ -443,12 +543,7 @@ semigroup
 \begin_deeper
 \begin_layout Description
 associative 
-\begin_inset Formula $\forall a,b,c\in S$
-\end_inset
-
-,
- 
-\begin_inset Formula $(a\bullet_{S}b)\bullet_{S}c=a\bullet_{S}b\bullet_{S}c=a\bullet_{S}(b\bullet_{S}c)$
+\begin_inset Formula $\forall a,b,c:S\mid(a\bullet_{S}b)\bullet_{S}c=a\bullet_{S}b\bullet_{S}c=a\bullet_{S}(b\bullet_{S}c)$
 \end_inset
 
 .
@@ -474,27 +569,13 @@ semigroup congruence
 \end_inset
 
  that is compatible with the semigroup operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\bullet_{S}$
 \end_inset
 
 .
  That is,
  
-\begin_inset Formula $\forall a,a^{\prime},b,b^{\prime}$
-\end_inset
-
-,
- such that 
-\begin_inset Formula $a\sim b$
-\end_inset
-
- and 
-\begin_inset Formula $a^{\prime}\sim b^{\prime}$
-\end_inset
-
-,
- 
-\begin_inset Formula $a\bullet_{S}a^{\prime}\sim b\bullet_{S}b^{\prime}$
+\begin_inset Formula $\forall a,a^{\prime},b,b^{\prime}:S\mid a\sim b\wedge a^{\prime}\sim b^{\prime}\Longrightarrow a\bullet_{S}a^{\prime}\sim b\bullet_{S}b^{\prime}$
 \end_inset
 
  .
@@ -508,13 +589,9 @@ Like any equivalence relation,
 
  induces congruence classes,
  
-\begin_inset Formula $\forall a\in S$
-\end_inset
-
-,
 \begin_inset Formula 
 \[
-[a]=\{x\in S|x\sim a\},
+\forall a:S\mid[a]=\{x:S\mid x\sim a\},
 \]
 
 \end_inset
@@ -529,13 +606,9 @@ and the semigroup operation
 
  on the congruence classes.
  
-\begin_inset Formula $\forall a,b\in S$
-\end_inset
-
-,
 \begin_inset Formula 
 \[
-[a]\bullet_{\sim}[b]=[a\bullet_{S}b].
+\forall a,b:S\mid[a]\bullet_{\sim}[b]=[a\bullet_{S}b].
 \]
 
 \end_inset
@@ -604,14 +677,6 @@ subsemigroup
 .
 \end_layout
 
-\begin_layout Standard
-A semigroup morphism is called a 
-\emph on
-homomorphism
-\emph default
- specifically.
-\end_layout
-
 \begin_layout Definition
 A 
 \emph on
@@ -635,17 +700,7 @@ identity
 \end_inset
 
 element 
-\begin_inset Formula $\exists!\mathds{1}_{M}\in M$
-\end_inset
-
-,
- such that 
-\begin_inset Formula $\forall a\in S$
-\end_inset
-
-,
- 
-\begin_inset Formula $\mathds{1}_{M}\bullet_{M}a=a=a\bullet_{M}\mathds{1}_{M}$
+\begin_inset Formula $\exists!\mathds{1}_{M}:M\mid\forall a:M\mid\mathds{1}_{M}\bullet_{M}a=a=a\bullet_{M}\mathds{1}_{M}$
 \end_inset
 
 .
@@ -663,14 +718,19 @@ The identity element of a monoid is unique.
 
 \begin_layout Proof
 Let 
-\begin_inset Formula $\mathds{1}_{M},\mathds{1}^{\prime}_{M}\in M$
+\begin_inset Formula $\mathds{1}_{M},\mathds{1}^{\prime}_{M}:M$
 \end_inset
 
  be identity elements.
-\end_layout
+ Then
+\begin_inset Formula 
+\[
+\mathds{1}^{\prime}_{M}=\mathds{1}^{\prime}_{M}\bullet_{M}\mathds{1}_{M}=\mathds{1}_{M}.
+\]
 
-\begin_layout Proof
-...
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -691,7 +751,7 @@ submonoid
 \end_inset
 
  and 
-\begin_inset Formula $\mathds{1}_{M}\in N$
+\begin_inset Formula $\mathds{1}_{M}:N$
 \end_inset
 
 .
@@ -754,17 +814,7 @@ inverse
 \end_inset
 
 elements 
-\begin_inset Formula $\forall a\in G$
-\end_inset
-
-,
- 
-\begin_inset Formula $\exists!a^{\prime}\in G$
-\end_inset
-
- such that,
- 
-\begin_inset Formula $a\bullet_{G}a^{\prime}=\mathds{1}_{G}=a^{\prime}\bullet_{G}a$
+\begin_inset Formula $\forall a:G\mid\exists!a^{\prime}:G\mid a\bullet_{G}a^{\prime}=\mathds{1}_{G}=a^{\prime}\bullet_{G}a$
 \end_inset
 
 .
@@ -776,12 +826,12 @@ The inverse of an element of a group is unique.
 \end_layout
 
 \begin_layout Proof
-\begin_inset Formula $\forall a\in G$
+\begin_inset Formula $\forall a:G$
 \end_inset
 
 ,
  let 
-\begin_inset Formula $a^{\prime},a^{\prime\prime}\in G$
+\begin_inset Formula $a^{\prime},a^{\prime\prime}:G$
 \end_inset
 
  be inverse elements of 
@@ -789,22 +839,44 @@ The inverse of an element of a group is unique.
 \end_inset
 
 .
-\end_layout
+ Then
+\begin_inset Formula 
+\[
+a^{\prime\prime}=a^{\prime\prime}\bullet_{G}\mathds{1}_{G}=a^{\prime\prime}\bullet_{G}(a\bullet_{G}a^{\prime})=(a^{\prime\prime}\bullet_{G}a)\bullet_{G}a^{\prime}=\mathds{1}_{G}\bullet_{G}a^{\prime}=a^{\prime}.
+\]
 
-\begin_layout Proof
-...
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
 The (unique) inverse element of 
-\begin_inset Formula $a\in G$
+\begin_inset Formula $a:G$
 \end_inset
 
- is commonly denoted 
+ can be denoted as 
 \begin_inset Formula $\neg_{G}a$
 \end_inset
 
 .
+ Note that
+\begin_inset Formula 
+\[
+\neg_{G}\mathds{1}_{G}=\mathds{1}_{G}.
+\]
+
+\end_inset
+
+Also by uniqueness of the inverse element,
+\begin_inset Formula 
+\[
+\neg_{G}(\neg_{G}a)=a.
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -822,15 +894,40 @@ A subgroup of a group
 
  and under the inverse,
  meaning that 
-\begin_inset Formula $\forall a\in H$
-\end_inset
-
-,
- 
-\begin_inset Formula $\neg_{G}a\in H$
+\begin_inset Formula $\forall a:H\mid\neg_{G}a:H$
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+Note that 
+\begin_inset Formula $\mathds{1}_{G}:H$
+\end_inset
+
+,
+ because that is already implied by closure of 
+\begin_inset Formula $H$
+\end_inset
+
+ on both 
+\begin_inset Formula $\bullet_{G}$
+\end_inset
+
+ and 
+\begin_inset Formula $\neg_{G}$
+\end_inset
+
+,
+ as
+\begin_inset Formula 
+\[
+\mathds{1}_{G}=a\bullet_{G}(\neg_{G}a).
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Exercise
@@ -847,12 +944,7 @@ A subset
 \end_inset
 
  iff 
-\begin_inset Formula $\forall a,b\in H$
-\end_inset
-
-,
- 
-\begin_inset Formula $a\bullet_{G}\neg_{G}b\in H$
+\begin_inset Formula $\forall a,b:H\mid a\bullet_{G}(\neg_{G}b):H$
 \end_inset
 
 .
@@ -864,35 +956,68 @@ We have to prove that both directions hold:
 
 \begin_deeper
 \begin_layout Itemize
-\begin_inset Formula $\forall a,b\in H$
-\end_inset
-
-,
- 
-\begin_inset Formula $a\bullet_{G}b\in H$
-\end_inset
-
- and 
-\begin_inset Formula $\neg b\in H$
+\begin_inset Formula $\forall a,b:H\mid a\bullet_{G}b:H\wedge\neg_{G}b:H$
 \end_inset
 
 ,
  therefore (because 
-\begin_inset Formula $a,b^{-1}\in H$
+\begin_inset Formula $a,\neg_{G}b:H$
 \end_inset
 
 ) 
-\begin_inset Formula $a\bullet_{G}\neg_{G}b\in H$
+\begin_inset Formula $a\bullet_{G}(\neg_{G}b):H$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-Conversly,
- ...
+Conversly:
 \end_layout
 
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $\forall a:H\mid a\bullet_{G}(\neg_{G}a)=\mathds{1}_{G}:H$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\forall a:H$
+\end_inset
+
+,
+ since 
+\begin_inset Formula $\mathds{1}_{G}:H$
+\end_inset
+
+ also,
+ 
+\begin_inset Formula $\mathds{1}_{G}\bullet_{G}(\neg_{G}a)=\neg_{G}a:H.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\forall a,b:H$
+\end_inset
+
+,
+ since 
+\begin_inset Formula $\neg_{G}b:H$
+\end_inset
+
+ also,
+ 
+\begin_inset Formula $a\bullet_{G}(\neg_{G}(\neg_{G}b))=a\bullet_{G}b:H$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
 \end_deeper
 \begin_layout Definition
 A group
@@ -923,12 +1048,7 @@ For a group homomorphism
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\forall a\in G$
-\end_inset
-
-,
- 
-\begin_inset Formula $\varphi(\neg_{G}a)=\neg_{H}\varphi(a).$
+\begin_inset Formula $\forall a:G\mid\varphi(\neg_{G}a)=\neg_{H}\varphi(a).$
 \end_inset
 
 
@@ -936,9 +1056,33 @@ For a group homomorphism
 
 \end_deeper
 \begin_layout Proof
-...
+\begin_inset Formula $\forall a,b:G\mid\varphi(a\bullet_{G}b)=\varphi(a)\bullet_{H}\varphi(b)$
+\end_inset
+
+:
 \end_layout
 
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $\mathds{1}_{H}=\varphi(\mathds{1}_{G})\bullet_{H}(\neg_{H}\varphi(\mathds{1}_{G}))=\varphi(\mathds{1}_{G}\bullet_{G}\mathds{1}_{G})\bullet_{H}(\neg_{H}\varphi(\mathds{1}_{G}))=\varphi(\mathds{1}_{G})\bullet_{H}\varphi(\mathds{1}_{G})\bullet_{H}(\neg_{H}\varphi(\mathds{1}_{G}))==\varphi(\mathds{1}_{G})\bullet_{H}\mathds{1}_{H}=\varphi(\mathds{1}_{G})$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\forall a:G\mid\varphi(a)\bullet_{H}\varphi(\neg_{G}a)=\varphi(a\bullet_{G}(\neg_{G}a))=\varphi(\mathds{1}_{G})=\mathds{1}_{H}$
+\end_inset
+
+ and the inverse is unique,
+ 
+\begin_inset Formula $\neg_{H}\varphi(a)=\varphi(\neg_{G}a)$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
 \begin_layout Standard
 The 
 \emph on
@@ -959,12 +1103,7 @@ identity homomorphism
  to itself,
  i.e.
  
-\begin_inset Formula $\forall a\in G$
-\end_inset
-
-,
- 
-\begin_inset Formula $\id_{G}a=a$
+\begin_inset Formula $\forall a:G\mid\id_{G}a=a$
 \end_inset
 
 .
@@ -1067,22 +1206,22 @@ Sequentially:
 
 \begin_deeper
 \begin_layout Itemize
-\begin_inset Formula $(\varphi\circ\vartheta)\circ\varsigma:G\to G:a\mapsto(\varphi\circ\vartheta)(\varsigma(a))=\varphi(\vartheta(\varsigma(a)))$
+\begin_inset Formula $(\varphi\circ\vartheta)\circ\varsigma:G\to G\mid a\mapsto(\varphi\circ\vartheta)(\varsigma(a))=\varphi(\vartheta(\varsigma(a)))$
 \end_inset
 
  because 
-\begin_inset Formula $\varphi\circ\vartheta:G\to G:a=\varphi(\vartheta(a))$
+\begin_inset Formula $\varphi\circ\vartheta:G\to G\mid a\mapsto\varphi(\vartheta(a))$
 \end_inset
 
 ,
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\varphi\circ(\vartheta\circ\varsigma):G\to G:a\mapsto\varphi((\vartheta\circ\varsigma)(a))=\varphi(\vartheta(\varsigma(a)))$
+\begin_inset Formula $\varphi\circ(\vartheta\circ\varsigma):G\to G\mid a\mapsto\varphi((\vartheta\circ\varsigma)(a))=\varphi(\vartheta(\varsigma(a)))$
 \end_inset
 
  because 
-\begin_inset Formula $\vartheta\circ\varsigma:G\to G:a\mapsto\vartheta(\varsigma(a))$
+\begin_inset Formula $\vartheta\circ\varsigma:G\to G\mid a\mapsto\vartheta(\varsigma(a))$
 \end_inset
 
 .
@@ -1112,7 +1251,7 @@ Sequentially:
 
 \begin_deeper
 \begin_layout Itemize
-\begin_inset Formula $\varphi\circ\id_{G}:G\to G:a=\varphi(\id_{G}a)=\varphi(a)$
+\begin_inset Formula $\varphi\circ\id_{G}:G\to G\mid a\mapsto\varphi(\id_{G}a)=\varphi(a)$
 \end_inset
 
  therefore 
@@ -1123,7 +1262,7 @@ Sequentially:
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\id_{G}\circ\varphi:G\to G:a=\id_{G}\varphi(a)=\varphi(a)$
+\begin_inset Formula $\id_{G}\circ\varphi:G\to G\mid a\mapsto\id_{G}\varphi(a)=\varphi(a)$
 \end_inset
 
  therefore 
