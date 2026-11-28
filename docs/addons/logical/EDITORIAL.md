@@ -3,6 +3,29 @@
 Working record, updated 2026-11-28. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
 
+## Closure under fixed-arity and variadic operators, 2026-11-28
+
+- Keep the author's compact Algebra opening without the operator and closure
+  examples. Test closure on each operator's domain intersected with the finite
+  tuples over the subset, so the same definition covers both kinds of operator.
+- The closure is the intersection of the closed supersets within the carrier.
+
+## Algebra opening reconstructed after the crash, 2026-11-28
+
+- At the author's request, reconstruct the lost opening from prose fragments
+  recovered from the 12:53 LyX crash dump. This is not an exact restoration:
+  embedded mathematics and final paragraph order were only partly recoverable.
+- Restore n-ary operators, nullary/unary/binary cases, variadic operators, and
+  closure expressed through operator arities. Preserve the surviving closure
+  examples and everything from “Sets with a single operation” onward.
+- Reconstructed choices: `arity f = n` (the cached formula was inconsistent),
+  a nullary operator selecting zero as an example rather than the only such
+  operator, and sum rather than the alternative recovered mean example.
+  The closure formula uses a fixed family of finite-arity operators; these
+  supplied formulas are editable reconstructions, not recovered verbatim text.
+- Original copies, recovered prose, and provenance remain in the local,
+  Git-ignored `.cache/lyx-recovery-2026-11-28/` directory.
+
 ## Algebra notation alignment, 2026-11-28
 
 - Apply the Foundations conventions to Algebra: `:` denotes membership and

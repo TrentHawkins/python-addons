@@ -138,42 +138,146 @@ eqs-within-sections
 \end_inset
 
 
+\begin_inset FormulaMacro
+\newcommand{\arity}{\operatorname{arity}}
+{\mathrm{arity}}
+\end_inset
+
+
+\begin_inset FormulaMacro
+\newcommand{\dom}{\operatorname{dom}}
+{\mathrm{dom}}
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
 Algebra
 \end_layout
 
+\begin_layout Definition
+Given a set 
+\begin_inset Formula $A$
+\end_inset
+
+ and 
+\begin_inset Formula $n:\mathbb{N}$
+\end_inset
+
+,
+ a function 
+\begin_inset Formula $f:A^{n}\to A$
+\end_inset
+
+ is an 
+\emph on
+
+\begin_inset Formula $n$
+\end_inset
+
+–ary operator
+\emph default
+ on 
+\begin_inset Formula $A$
+\end_inset
+
+,
+ with 
+\begin_inset Formula $\arity f=n$
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Standard
-In mathematics,
- a binary operation is a king of binary function,
- i.e.
- given a pair of input values (operands),
- it produces an output value.
- Some definitions require the two inputs and the output to be elements of the same set.
+Special operator cases include nullary operators (
+\begin_inset Formula $n=0$
+\end_inset
+
+),
+ unary operators (
+\begin_inset Formula $n=1$
+\end_inset
+
+) and binary operators (
+\begin_inset Formula $n=2$
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+Binary operators are usually written using infix notation such as 
+\begin_inset Formula $x\bullet y$
+\end_inset
+
+ rather than functional notation of the form 
+\begin_inset Formula $f(x,y)$
+\end_inset
+
+,
+ thus we also write 
+\begin_inset Formula $\bullet:A\times A\to A$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+An 
+\emph on
+arbitr-ary
+\emph default
+ or 
+\emph on
+variadic operator
+\emph default
+ on 
+\begin_inset Formula $A$
+\end_inset
+
+ is a function of the form
+\begin_inset Formula 
+\[
+f:\bigcup\nolimits_{n:\mathbb{N}}A^{n}\to A,
+\]
+
+\end_inset
+
+for which no single arity is fixed.
 \end_layout
 
 \begin_layout Definition
-A 
+Let 
+\begin_inset Formula $A$
+\end_inset
+
+ be a set equipped with a family 
+\begin_inset Formula $\mathcal{F}$
+\end_inset
+
+ of operators.
+ A subset 
+\begin_inset Formula $B\subseteq A$
+\end_inset
+
+ is said to be 
 \emph on
-binary operation
+closed
 \emph default
- 
-\begin_inset Formula $f$
+ under these operators if each operator sends every tuple in its domain with entries in 
+\begin_inset Formula $B$
 \end_inset
 
- is a mapping of the elements (pairs) of the cartesian product 
-\begin_inset Formula $S\times S$
-\end_inset
-
- to 
-\begin_inset Formula $S$
+ back into 
+\begin_inset Formula $B$
 \end_inset
 
 :
 \begin_inset Formula 
 \[
-f:S\times S\to S
+\forall f:\mathcal{F}\mid f\Big(\dom f\cap\bigcup\nolimits_{n:\mathbb{N}}B^{n}\Big)\subseteq B.
 \]
 
 \end_inset
@@ -182,136 +286,49 @@ f:S\times S\to S
 \end_layout
 
 \begin_layout Standard
-Binary operations are usually written using infix notation such as 
-\begin_inset Formula $a\bullet_{S}b$
+Since 
+\begin_inset Formula $A$
 \end_inset
 
- rather than by functional notation of the form 
-\begin_inset Formula $f(a,b)$
+ is closed and intersections of closed subsets are closed,
+ every 
+\begin_inset Formula $B\subseteq A$
 \end_inset
 
-,
- thus we also write 
-\begin_inset Formula $\bullet_{S}:S\times S\to S$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Definition
-Let 
-\begin_inset Formula $S$
-\end_inset
-
- be a set equipped with one or several methods of producing elements of 
-\begin_inset Formula $S$
-\end_inset
-
- from other elements of 
-\begin_inset Formula $S$
-\end_inset
-
- (operations).
- A subset 
-\begin_inset Formula $X\subseteq S$
-\end_inset
-
- is said to be 
+ has a smallest closed superset,
+ its 
 \emph on
-closed
+closure
 \emph default
- under these methods if an input of (purely) elements of 
-\begin_inset Formula $X$
+ 
+\begin_inset Formula $\bar{B}$
 \end_inset
 
- always results in an element still in 
-\begin_inset Formula $X$
+:
+\begin_inset Formula 
+\[
+\bar{B}=\bigcap\{C\subseteq A\mid B\subseteq C\land C\text{ is closed}\}.
+\]
+
 \end_inset
 
-,
- or 
-\begin_inset Formula $\forall a,b:X\mid a\bullet_{S}b:X$
-\end_inset
 
-.
 \end_layout
 
 \begin_layout Standard
-It follows that 
-\begin_inset Formula $\forall X:\mathcal{P}(S)$
+Note that
+\begin_inset Formula 
+\[
+\forall B\subseteq A\mid B\text{ closed}\Longleftrightarrow\bar{B}=B,
+\]
+
 \end_inset
 
-,
- there is a smallest closed subset 
-\begin_inset Formula $\bar{X}\subseteq S$
+and 
+\begin_inset Formula $\bar{A}=A$
 \end_inset
 
- such that 
-\begin_inset Formula $X\subseteq\bar{X}$
-\end_inset
-
- (it is the intersection of all closed subsets that contain 
-\begin_inset Formula $X$
-\end_inset
-
-).
- Depending on the context,
- 
-\begin_inset Formula $\bar{X}$
-\end_inset
-
- is called the closure of 
-\begin_inset Formula $X$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Example
-Given the operation of subtraction 
-\begin_inset Formula $-:\mathbb{Q}\times\mathbb{Q}\to\mathbb{Q}$
-\end_inset
-
- on the rationals,
- the closure of 
-\begin_inset Formula $\mathbb{N}$
-\end_inset
-
- is 
-\begin_inset Formula $\bar{\mathbb{N}}=\mathbb{Z}$
-\end_inset
-
-.
- Given the operation of division 
-\begin_inset Formula $/:\mathbb{Q}^{*}\times\mathbb{Q}^{*}\to\mathbb{Q}^{*}$
-\end_inset
-
-,
- the closure of 
-\begin_inset Formula $\mathbb{Z}^{*}$
-\end_inset
-
- is 
-\begin_inset Formula $\bar{\mathbb{Z}}^{*}=\mathbb{Q}^{*}$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Exercise
-\begin_inset Formula $\forall X:\mathcal{P}(S)\mid X\text{ closed}\Longrightarrow\bar{X}=X$
-\end_inset
-
-.
- Also 
-\begin_inset Formula $\bar{S}=S$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Proof
-...
+ trivially by definition.
 \end_layout
 
 \begin_layout Subsection
