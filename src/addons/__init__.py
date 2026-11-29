@@ -47,38 +47,38 @@ class Dist:
 	def __hash__(self) -> int:
 		return hash((self.numer, self.denom))
 
-	def __add__(self, value: Dist) -> Self:
+	def __add__(self, other: Dist, /) -> Self:
 		cls = type(self)
 
 		return cls(
-			self.numer * value.denom + value.numer * self.denom,
-			self.denom * value.denom,
+			self.numer * other.denom + other.numer * self.denom,
+			self.denom * other.denom,
 		)
 
-	def __matmul__(self, value: Dist) -> Self:
-		return ~(~self + ~value)
+	def __matmul__(self, other: Dist, /) -> Self:
+		return ~(~self + ~other)
 
-	def __and__(self, value: Dist) -> Self:
-		if not isinstance(value, Dist):
+	def __and__(self, other: Dist, /) -> Self:
+		if not isinstance(other, Dist):
 			return NotImplemented
 
 		cls = type(self)
 
 		return cls(
-			self.numer * value.numer + self.numer * value.denom + self.denom * value.numer,
-			self.denom * value.denom,
+			self.numer * other.numer + self.numer * other.denom + self.denom * other.numer,
+			self.denom * other.denom,
 		)
 
-	def  __or__ (self, value: Dist) -> Self: return ~(~self & ~value)
-	def  __sub__(self, value: Dist) -> Self: return    self & ~value
+	def  __or__ (self, other: Dist, /) -> Self: return ~(~self & ~other)
+	def  __sub__(self, other: Dist, /) -> Self: return    self & ~other
 
-	def  __xor__(self, value: Dist) -> Self: return (self @ value) - (self & value)
-#	def  __xor__(self, value: scalar) -> Self: return (self | value) - (self & value)
-#	def  __xor__(self, value: scalar) -> Self: return (self - value) | (value - self)
+	def  __xor__(self, other: Dist, /) -> Self: return (self @ other) - (self & other)
+#	def  __xor__(self, value: Dist, /) -> Self: return (self | value) - (self & value)
+#	def  __xor__(self, value: Dist, /) -> Self: return (self - value) | (value - self)
 
-	def __ror__ (self, value: Dist) -> Self: return NotImplemented
-	def __rand__(self, value: Dist) -> Self: return NotImplemented
-	def __rxor__(self, value: Dist) -> Self: return NotImplemented
+	def __ror__ (self, other: Dist, /) -> Self: return NotImplemented
+	def __rand__(self, other: Dist, /) -> Self: return NotImplemented
+	def __rxor__(self, other: Dist, /) -> Self: return NotImplemented
 
 	def __invert__(self) -> Self:
 		cls = type(self)
@@ -88,14 +88,14 @@ class Dist:
 			self.numer,
 		)
 
-	def __le__(self, value: Dist) -> bool: return self.numer * value.denom <= value.numer * self.denom
-	def __ge__(self, value: Dist) -> bool: return self.numer * value.denom >= value.numer * self.denom
-	def __eq__(self, value: Dist) -> bool:
-		return self <= value and self >= value
+	def __le__(self, other: Dist, /) -> bool: return self.numer * other.denom <= other.numer * self.denom
+	def __ge__(self, other: Dist, /) -> bool: return self.numer * other.denom >= other.numer * self.denom
+	def __eq__(self, other: Dist, /) -> bool:
+		return self <= other and self >= other
 
-	def __ne__(self, value: Dist) -> bool: return                   not self == value
-	def __lt__(self, value: Dist) -> bool: return self <= value and not self == value
-	def __gt__(self, value: Dist) -> bool: return self >= value and not self == value
+	def __ne__(self, other: Dist, /) -> bool: return                   not self == other
+	def __lt__(self, other: Dist, /) -> bool: return self <= other and not self == other
+	def __gt__(self, other: Dist, /) -> bool: return self >= other and not self == other
 
 
 	@classmethod
@@ -138,11 +138,11 @@ class Prob(Dist):
 	__slots__ = ()
 
 
-	def __mul__(self, value: Dist) -> Self:
+	def __mul__(self, other: Dist, /) -> Self:
 		cls = type(self)
 
-		numer = self.numer * value.numer
-		denom = self.denom * value.denom
+		numer = self.numer * other.numer
+		denom = self.denom * other.denom
 
 		return cls.mid() if numer == denom == 0 else cls(
 			numer,
