@@ -133,20 +133,8 @@ eqs-within-sections
 
 \begin_layout Standard
 \begin_inset FormulaMacro
-\newcommand{\id}{\operatorname{id}}
-{\mathrm{id}}
-\end_inset
-
-
-\begin_inset FormulaMacro
 \newcommand{\arity}{\operatorname{arity}}
 {\mathrm{arity}}
-\end_inset
-
-
-\begin_inset FormulaMacro
-\newcommand{\dom}{\operatorname{dom}}
-{\mathrm{dom}}
 \end_inset
 
 
@@ -166,11 +154,7 @@ Given a set
 \end_inset
 
 ,
- a function 
-\begin_inset Formula $f:A^{n}\to A$
-\end_inset
-
- is an 
+ an 
 \emph on
 
 \begin_inset Formula $n$
@@ -182,9 +166,14 @@ Given a set
 \begin_inset Formula $A$
 \end_inset
 
-,
+ —
  with 
 \begin_inset Formula $\arity f=n$
+\end_inset
+
+ —
+ is a function of the form 
+\begin_inset Formula $f:A^{n}\to A$
 \end_inset
 
 .
@@ -316,19 +305,214 @@ closure
 \end_layout
 
 \begin_layout Standard
-Note that
-\begin_inset Formula 
-\[
-\forall B\subseteq A\mid B\text{ closed}\Longleftrightarrow\bar{B}=B,
-\]
-
+Note that 
+\begin_inset Formula $\forall B\subseteq A\mid B\text{ closed}\Longleftrightarrow\bar{B}=B$
 \end_inset
 
-and 
+,
+ and 
 \begin_inset Formula $\bar{A}=A$
 \end_inset
 
- trivially by definition.
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset line
+LatexCommand rule
+offset "0.5ex"
+width "100col%"
+height "1pt"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+An operation in 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+python
+\end_layout
+
+\end_inset
+
+ is also written as a method.
+\end_layout
+
+\begin_layout Standard
+A unary operator can be written as an instance method whose sole operand is 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+self
+\end_layout
+
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline false
+status open
+
+\begin_layout Plain Layout
+class X:
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+	def unary(self) -> typing.Self:
+\end_layout
+
+\begin_layout Plain Layout
+		...
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Alternatively,
+ decorate the method with 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+@property
+\end_layout
+
+\end_inset
+
+ to expose the result through attribute access rather than a method call.
+\end_layout
+
+\begin_layout Standard
+A binary operator correspondingly:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline false
+status open
+
+\begin_layout Plain Layout
+class X:
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+	def binary(self,
+ other:
+ X) -> typing.Self:
+\end_layout
+
+\begin_layout Plain Layout
+		...
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A nullary operator takes no instance operand,
+ so it can be written as a class method:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline false
+status open
+
+\begin_layout Plain Layout
+class X:
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+	@classmethod
+\end_layout
+
+\begin_layout Plain Layout
+	def nullary(cls) -> typing.Self:
+\end_layout
+
+\begin_layout Plain Layout
+		...
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A fixed nullary value can instead be stored as 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+X.nullary
+\end_layout
+
+\end_inset
+
+,
+ assigned after the definition of 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+X
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -344,10 +528,10 @@ magma
 \begin_inset Formula $M$
 \end_inset
 
- with an operation
+ with a binary operation
 \begin_inset Formula 
 \[
-\bullet_{M}:M\times M\to M\mid(a,b)\mapsto a\bullet_{M}b
+\bullet:M\times M\to M\mid(a,b)\mapsto a\bullet b
 \]
 
 \end_inset
@@ -362,7 +546,7 @@ that
 \begin_deeper
 \begin_layout Description
 closure 
-\begin_inset Formula $\forall a,b:M\mid a\bullet_{M}b:M$
+\begin_inset Formula $\forall a,b:M\mid a\bullet b:M$
 \end_inset
 
 .
@@ -378,72 +562,30 @@ A
 \emph on
 homorphism
 \emph default
- of magmas 
-\begin_inset Formula $M$
+ of magmas is a function 
+\begin_inset Formula $f$
 \end_inset
 
- and 
-\begin_inset Formula $N$
-\end_inset
-
- is a function 
-\begin_inset Formula $f:M\to N$
-\end_inset
-
- that preserves the binary operation:
+ of magmas that preserves the binary operation:
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-\begin_inset Formula $\forall x,y:M\mid f(x\bullet_{M}y)=f(x)\bullet_{N}f(y)$
+\begin_inset Formula $\forall x,y:\dom f\mid f(x\bullet_{\dom f}y)=f(x)\bullet_{\codom f}f(y)$
 \end_inset
 
 .
 \end_layout
 
 \end_deeper
-\begin_layout Example
-\begin_inset Formula $\mathbb{R}^{+}$
-\end_inset
-
- with 
-\begin_inset Formula $\cdot$
-\end_inset
-
- is a magma,
- 
-\begin_inset Formula $\mathbb{R}$
-\end_inset
-
- with 
-\begin_inset Formula $+$
-\end_inset
-
- is also a magma and 
-\begin_inset Formula $\log:\mathbb{R}^{+}\to\mathbb{R}$
-\end_inset
-
- is a moprhism,
- as
-\begin_inset Formula 
-\[
-\forall x,y:\mathbb{R}^{+}\mid\log(xy)=\log x+\log y.
-\]
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Definition
-Special types of a morphism 
-\begin_inset Formula $f:M\to N$
+\begin_layout Standard
+Special types of a homomorphism 
+\begin_inset Formula $f$
 \end_inset
 
 :
 \end_layout
 
-\begin_deeper
 \begin_layout Itemize
 \begin_inset Formula $f$
 \end_inset
@@ -485,20 +627,48 @@ epimorphism
  is bijective.
 \end_layout
 
-\end_deeper
-\begin_layout Definition
-When 
-\begin_inset Formula $M=N$
+\begin_layout Standard
+For a homomorphism 
+\begin_inset Formula $f:M\to N$
 \end_inset
 
- specifically (
-\begin_inset Formula $f:M\to M$
+,
+ the image 
+\begin_inset Formula $f(M)$
 \end_inset
 
-):
+ inherits the operation of 
+\begin_inset Formula $N$
+\end_inset
+
+,
+ since 
+\begin_inset Formula $f(x)\bullet_{N}f(y)=f(x\bullet_{M}y)$
+\end_inset
+
+.
+ If 
+\begin_inset Formula $f$
+\end_inset
+
+ is injective,
+ the same equation shows that its inverse on 
+\begin_inset Formula $f(M)$
+\end_inset
+
+ is a homomorphism.
+ In particular,
+ the inverse of an isomorphism is an isomorphism.
 \end_layout
 
-\begin_deeper
+\begin_layout Standard
+When 
+\begin_inset Formula $\dom f=\codom f$
+\end_inset
+
+ specifically:
+\end_layout
+
 \begin_layout Itemize
 a homomorphism is called an 
 \emph on
@@ -515,32 +685,6 @@ automorphism
 .
 \end_layout
 
-\end_deeper
-\begin_layout Example
-\begin_inset Formula $\mathbb{R}^{*}$
-\end_inset
-
- with 
-\begin_inset Formula $\cdot$
-\end_inset
-
- is a magma.
- Inversion 
-\begin_inset Formula $\mathbb{R}^{*}\to\mathbb{R}^{*}\mid x\mapsto x^{-1}$
-\end_inset
-
- is a automorphism,
- as it is bijective and
-\begin_inset Formula 
-\[
-\forall x,y:\mathbb{R}^{*}\mid(xy)^{-1}=x^{-1}y^{-1}.
-\]
-
-\end_inset
-
-
-\end_layout
-
 \begin_layout Definition
 A 
 \emph on
@@ -551,7 +695,7 @@ semigroup
 \end_inset
 
  the operation 
-\begin_inset Formula $\bullet_{S}$
+\begin_inset Formula $\bullet$
 \end_inset
 
  of which is:
@@ -560,7 +704,7 @@ semigroup
 \begin_deeper
 \begin_layout Description
 associative 
-\begin_inset Formula $\forall a,b,c:S\mid(a\bullet_{S}b)\bullet_{S}c=a\bullet_{S}b\bullet_{S}c=a\bullet_{S}(b\bullet_{S}c)$
+\begin_inset Formula $\forall a,b,c:S\mid(a\bullet b)\bullet c=a\bullet b\bullet c=a\bullet(b\bullet c)$
 \end_inset
 
 .
@@ -586,13 +730,13 @@ semigroup congruence
 \end_inset
 
  that is compatible with the semigroup operation 
-\begin_inset Formula $\bullet_{S}$
+\begin_inset Formula $\bullet$
 \end_inset
 
 .
  That is,
  
-\begin_inset Formula $\forall a,a^{\prime},b,b^{\prime}:S\mid a\sim b\wedge a^{\prime}\sim b^{\prime}\Longrightarrow a\bullet_{S}a^{\prime}\sim b\bullet_{S}b^{\prime}$
+\begin_inset Formula $\forall a,a^{\prime},b,b^{\prime}:S\mid a\sim b\wedge a^{\prime}\sim b^{\prime}\Longrightarrow a\bullet a^{\prime}\sim b\bullet b^{\prime}$
 \end_inset
 
  .
@@ -614,7 +758,7 @@ Like any equivalence relation,
 \end_inset
 
 and the semigroup operation 
-\begin_inset Formula $\bullet_{S}$
+\begin_inset Formula $\bullet$
 \end_inset
 
  induces a binary operation 
@@ -625,7 +769,7 @@ and the semigroup operation
  
 \begin_inset Formula 
 \[
-\forall a,b:S\mid[a]\bullet_{\sim}[b]=[a\bullet_{S}b].
+\forall a,b:S\mid[a]\bullet_{\sim}[b]=[a\bullet b].
 \]
 
 \end_inset
@@ -633,12 +777,8 @@ and the semigroup operation
 
 \end_layout
 
-\begin_layout Exercise
-Because 
-\begin_inset Formula $\sim$
-\end_inset
-
- is a congruence,
+\begin_layout Standard
+Therefore,
  the set of all congruence classes of 
 \begin_inset Formula $\sim$
 \end_inset
@@ -660,10 +800,6 @@ quotient semigroup
 .
 \end_layout
 
-\begin_layout Proof
-...
-\end_layout
-
 \begin_layout Standard
 A subset 
 \begin_inset Formula $A$
@@ -683,7 +819,7 @@ subsemigroup
 \end_inset
 
  is closed under 
-\begin_inset Formula $\bullet_{S}$
+\begin_inset Formula $\bullet$
 \end_inset
 
 ,
@@ -717,7 +853,7 @@ identity
 \end_inset
 
 element 
-\begin_inset Formula $\exists!\mathds{1}_{M}:M\mid\forall a:M\mid\mathds{1}_{M}\bullet_{M}a=a=a\bullet_{M}\mathds{1}_{M}$
+\begin_inset Formula $\exists!\mathds{1}:M\mid\forall a:M\mid\mathds{1}\bullet a=a=a\bullet\mathds{1}$
 \end_inset
 
 .
@@ -726,28 +862,30 @@ element
 \end_deeper
 \begin_layout Standard
 In other words,
- a monoid is a semigroup with and identity element.
-\end_layout
+ a monoid is a semigroup with a (unique)
+\begin_inset Foot
+status collapsed
 
-\begin_layout Exercise
-The identity element of a monoid is unique.
-\end_layout
-
-\begin_layout Proof
+\begin_layout Plain Layout
 Let 
-\begin_inset Formula $\mathds{1}_{M},\mathds{1}^{\prime}_{M}:M$
+\begin_inset Formula $\mathds{1},\mathds{1}^{\prime}:M$
 \end_inset
 
- be identity elements.
+ both be identity elements.
  Then
 \begin_inset Formula 
 \[
-\mathds{1}^{\prime}_{M}=\mathds{1}^{\prime}_{M}\bullet_{M}\mathds{1}_{M}=\mathds{1}_{M}.
+\mathds{1}^{\prime}=\mathds{1}^{\prime}\bullet\mathds{1}=\mathds{1}.
 \]
 
 \end_inset
 
 
+\end_layout
+
+\end_inset
+
+ identity element.
 \end_layout
 
 \begin_layout Standard
@@ -764,11 +902,11 @@ submonoid
 \end_inset
 
  that is closed under the monoid operation 
-\begin_inset Formula $\bullet_{M}$
+\begin_inset Formula $\bullet$
 \end_inset
 
  and 
-\begin_inset Formula $\mathds{1}_{M}:N$
+\begin_inset Formula $\mathds{1}:N$
 \end_inset
 
 .
@@ -778,7 +916,7 @@ submonoid
 \end_inset
 
  is a monoid under the binary operation 
-\begin_inset Formula $\bullet_{M}$
+\begin_inset Formula $\bullet$
 \end_inset
 
  inherited from 
@@ -794,13 +932,13 @@ A
 monoid homomorphism
 \emph default
  
-\begin_inset Formula $f:M\to N$
+\begin_inset Formula $f$
 \end_inset
 
  is a semigroup homomorphism for which
 \begin_inset Formula 
 \[
-f(\mathds{1}_{M})=\mathds{1}_{N}.
+f(\mathds{1}_{\dom f})=\mathds{1}_{\codom f}.
 \]
 
 \end_inset
@@ -818,7 +956,7 @@ group
 \end_inset
 
  the operation 
-\begin_inset Formula $\bullet_{G}$
+\begin_inset Formula $\bullet$
 \end_inset
 
  of which (additionally) supports
@@ -831,18 +969,20 @@ inverse
 \end_inset
 
 elements 
-\begin_inset Formula $\forall a:G\mid\exists!a^{\prime}:G\mid a\bullet_{G}a^{\prime}=\mathds{1}_{G}=a^{\prime}\bullet_{G}a$
+\begin_inset Formula $\forall a:G\mid\exists!\neg a:G\mid a\bullet\neg a=\mathds{1}=\neg a\bullet a$
 \end_inset
 
 .
 \end_layout
 
 \end_deeper
-\begin_layout Exercise
-The inverse of an element of a group is unique.
-\end_layout
+\begin_layout Standard
+In other words,
+ a group is a monoid for which every element admits a (unique)
+\begin_inset Foot
+status open
 
-\begin_layout Proof
+\begin_layout Plain Layout
 \begin_inset Formula $\forall a:G$
 \end_inset
 
@@ -856,10 +996,10 @@ The inverse of an element of a group is unique.
 \end_inset
 
 .
- Then
+ Then,
 \begin_inset Formula 
 \[
-a^{\prime\prime}=a^{\prime\prime}\bullet_{G}\mathds{1}_{G}=a^{\prime\prime}\bullet_{G}(a\bullet_{G}a^{\prime})=(a^{\prime\prime}\bullet_{G}a)\bullet_{G}a^{\prime}=\mathds{1}_{G}\bullet_{G}a^{\prime}=a^{\prime}.
+a^{\prime\prime}=a^{\prime\prime}\bullet\mathds{1}=a^{\prime\prime}\bullet(a\bullet a^{\prime})=(a^{\prime\prime}\bullet a)\bullet a^{\prime}=\mathds{1}\bullet a^{\prime}=a^{\prime}.
 \]
 
 \end_inset
@@ -867,28 +1007,22 @@ a^{\prime\prime}=a^{\prime\prime}\bullet_{G}\mathds{1}_{G}=a^{\prime\prime}\bull
 
 \end_layout
 
+\end_inset
+
+ inverse element.
+\end_layout
+
 \begin_layout Standard
-The (unique) inverse element of 
-\begin_inset Formula $a:G$
+Note that 
+\begin_inset Formula $\neg\mathds{1}=\mathds{1}$
 \end_inset
 
- can be denoted as 
-\begin_inset Formula $\neg_{G}a$
-\end_inset
-
-.
- Note that
+,
+ and,
+ by uniqueness of the inverse element,
 \begin_inset Formula 
 \[
-\neg_{G}\mathds{1}_{G}=\mathds{1}_{G}.
-\]
-
-\end_inset
-
-Also by uniqueness of the inverse element,
-\begin_inset Formula 
-\[
-\neg_{G}(\neg_{G}a)=a.
+\forall a\in G\mid\neg\neg a=a.
 \]
 
 \end_inset
@@ -906,12 +1040,12 @@ A subgroup of a group
 \end_inset
 
  that is closed under the group operation 
-\begin_inset Formula $\bullet_{G}$
+\begin_inset Formula $\bullet$
 \end_inset
 
  and under the inverse,
  meaning that 
-\begin_inset Formula $\forall a:H\mid\neg_{G}a:H$
+\begin_inset Formula $\forall a:H\mid\neg a:H$
 \end_inset
 
 .
@@ -919,7 +1053,7 @@ A subgroup of a group
 
 \begin_layout Standard
 Note that 
-\begin_inset Formula $\mathds{1}_{G}:H$
+\begin_inset Formula $\mathds{1}:H$
 \end_inset
 
 ,
@@ -928,27 +1062,23 @@ Note that
 \end_inset
 
  on both 
-\begin_inset Formula $\bullet_{G}$
+\begin_inset Formula $\bullet$
 \end_inset
 
  and 
-\begin_inset Formula $\neg_{G}$
+\begin_inset Formula $\neg$
 \end_inset
 
 ,
- as
-\begin_inset Formula 
-\[
-\mathds{1}_{G}=a\bullet_{G}(\neg_{G}a).
-\]
-
+ as 
+\begin_inset Formula $\mathds{1}=a\bullet\neg a$
 \end_inset
 
-
+.
 \end_layout
 
-\begin_layout Exercise
-A subset 
+\begin_layout Remark
+A nonempty subset 
 \begin_inset Formula $H$
 \end_inset
 
@@ -961,198 +1091,64 @@ A subset
 \end_inset
 
  iff 
-\begin_inset Formula $\forall a,b:H\mid a\bullet_{G}(\neg_{G}b):H$
+\begin_inset Formula $\forall a,b:H\mid a\bullet\neg b:H$
 \end_inset
 
 .
 \end_layout
 
-\begin_layout Proof
-We have to prove that both directions hold:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-\begin_inset Formula $\forall a,b:H\mid a\bullet_{G}b:H\wedge\neg_{G}b:H$
-\end_inset
-
-,
- therefore (because 
-\begin_inset Formula $a,\neg_{G}b:H$
-\end_inset
-
-) 
-\begin_inset Formula $a\bullet_{G}(\neg_{G}b):H$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Itemize
-Conversly:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-\begin_inset Formula $\forall a:H\mid a\bullet_{G}(\neg_{G}a)=\mathds{1}_{G}:H$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Formula $\forall a:H$
-\end_inset
-
-,
- since 
-\begin_inset Formula $\mathds{1}_{G}:H$
-\end_inset
-
- also,
- 
-\begin_inset Formula $\mathds{1}_{G}\bullet_{G}(\neg_{G}a)=\neg_{G}a:H.$
-\end_inset
-
-
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Formula $\forall a,b:H$
-\end_inset
-
-,
- since 
-\begin_inset Formula $\neg_{G}b:H$
-\end_inset
-
- also,
- 
-\begin_inset Formula $a\bullet_{G}(\neg_{G}(\neg_{G}b))=a\bullet_{G}b:H$
-\end_inset
-
-.
-\end_layout
-
-\end_deeper
-\end_deeper
 \begin_layout Definition
 A group
 \emph on
  homomorphism
 \emph default
  
-\begin_inset Formula $\varphi:G\to H$
+\begin_inset Formula $f:G\to H$
 \end_inset
 
  is a semigroup homomorphism.
 \end_layout
 
-\begin_layout Exercise
+\begin_layout Standard
 For a group homomorphism 
-\begin_inset Formula $\varphi:G\to H$
+\begin_inset Formula $f$
 \end_inset
 
 :
 \end_layout
 
-\begin_deeper
 \begin_layout Itemize
-\begin_inset Formula $\varphi(\mathds{1}_{G})=\mathds{1}_{H}$
+\begin_inset Formula $f(\mathds{1}_{\dom f})=\mathds{1}_{\codom f}$
 \end_inset
 
 ,
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\forall a:G\mid\varphi(\neg_{G}a)=\neg_{H}\varphi(a).$
+\begin_inset Formula $\forall a:\dom f\mid f(\neg_{\dom f}a)=\neg_{\codom f}f(a).$
 \end_inset
 
 
 \end_layout
 
-\end_deeper
-\begin_layout Proof
-\begin_inset Formula $\forall a,b:G\mid\varphi(a\bullet_{G}b)=\varphi(a)\bullet_{H}\varphi(b)$
-\end_inset
-
-:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-\begin_inset Formula $\mathds{1}_{H}=\varphi(\mathds{1}_{G})\bullet_{H}(\neg_{H}\varphi(\mathds{1}_{G}))=\varphi(\mathds{1}_{G}\bullet_{G}\mathds{1}_{G})\bullet_{H}(\neg_{H}\varphi(\mathds{1}_{G}))=\varphi(\mathds{1}_{G})\bullet_{H}\varphi(\mathds{1}_{G})\bullet_{H}(\neg_{H}\varphi(\mathds{1}_{G}))==\varphi(\mathds{1}_{G})\bullet_{H}\mathds{1}_{H}=\varphi(\mathds{1}_{G})$
-\end_inset
-
-
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Formula $\forall a:G\mid\varphi(a)\bullet_{H}\varphi(\neg_{G}a)=\varphi(a\bullet_{G}(\neg_{G}a))=\varphi(\mathds{1}_{G})=\mathds{1}_{H}$
-\end_inset
-
- and the inverse is unique,
- 
-\begin_inset Formula $\neg_{H}\varphi(a)=\varphi(\neg_{G}a)$
-\end_inset
-
-.
-\end_layout
-
-\end_deeper
 \begin_layout Standard
-The 
-\emph on
-identity homomorphism
-\emph default
- of a group 
+The identity map 
+\begin_inset Formula $\id_{G}$
+\end_inset
+
+ is an automorphism of 
 \begin_inset Formula $G$
-\end_inset
-
- is the automorphism 
-\begin_inset Formula $\id_{G}:G\to G$
-\end_inset
-
- that maps each element of 
-\begin_inset Formula $G$
-\end_inset
-
- to itself,
- i.e.
- 
-\begin_inset Formula $\forall a:G\mid\id_{G}a=a$
 \end_inset
 
 .
- An 
-\emph on
-inverse homomorphism
-\emph default
- of a monomorphism 
-\begin_inset Formula $\varphi:G\to H$
-\end_inset
-
- is a monomorphism 
-\begin_inset Formula $\varphi^{-1}:H\to G$
-\end_inset
-
- such that
-\begin_inset Formula 
-\[
-\varphi^{-1}\circ\varphi:G\to H\to G=\id_{G}\text{ and }\varphi\circ\varphi^{-1}:H\to G\to H=\id_{H}.
-\]
-
-\end_inset
-
-Therefore an isomorphism (bijective homomorphism) is a homomorphism that has an inverse homomporhpism (isomorphism).
 \end_layout
 
-\begin_layout Proposition
+\begin_layout Remark
 The set 
 \begin_inset Formula $\varPhi_{G}$
 \end_inset
 
- of all automorphisms (homomorphism with an inverse) on a group 
+ of all automorphisms (homomorphisms with an inverse) on a group 
 \begin_inset Formula $G$
 \end_inset
 
@@ -1169,164 +1165,33 @@ The set
  and their inverse homomorphism as their inverse element.
 \end_layout
 
-\begin_layout Proof
-Sequentially:
+\begin_layout Definition
+An abelian group 
+\begin_inset Formula $G$
+\end_inset
+
+ if a group the operation 
+\begin_inset Formula $\bullet$
+\end_inset
+
+ of which (additionally) is
 \end_layout
 
 \begin_deeper
-\begin_layout Itemize
-\begin_inset Formula $\varPhi_{G}$
-\end_inset
-
- with composition 
-\begin_inset Formula $\circ$
-\end_inset
-
- is a magma.
- 
-\begin_inset Formula $\forall\varphi,\vartheta:G\to G$
-\end_inset
-
- automorphisms,
- 
-\begin_inset Formula $\varphi\circ\vartheta:G\to G$
-\end_inset
-
- is a bijective homomorphism,
- ergo an automorphism,
- therefore 
-\begin_inset Formula $\varPhi_{G}$
-\end_inset
-
- is closed under 
-\begin_inset Formula $\circ$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Formula $\varPhi_{G}$
-\end_inset
-
- with composition 
-\begin_inset Formula $\circ$
-\end_inset
-
- is a semigroup.
- 
-\begin_inset Formula $\forall\varphi,\vartheta,\varsigma:G\to G$
-\end_inset
-
-:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-\begin_inset Formula $(\varphi\circ\vartheta)\circ\varsigma:G\to G\mid a\mapsto(\varphi\circ\vartheta)(\varsigma(a))=\varphi(\vartheta(\varsigma(a)))$
-\end_inset
-
- because 
-\begin_inset Formula $\varphi\circ\vartheta:G\to G\mid a\mapsto\varphi(\vartheta(a))$
-\end_inset
-
-,
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Formula $\varphi\circ(\vartheta\circ\varsigma):G\to G\mid a\mapsto\varphi((\vartheta\circ\varsigma)(a))=\varphi(\vartheta(\varsigma(a)))$
-\end_inset
-
- because 
-\begin_inset Formula $\vartheta\circ\varsigma:G\to G\mid a\mapsto\vartheta(\varsigma(a))$
+\begin_layout Description
+commutiative 
+\begin_inset Formula $\forall a,b:G\mid a\bullet b=b\bullet a$
 \end_inset
 
 .
 \end_layout
 
 \end_deeper
-\begin_layout Itemize
-\begin_inset Formula $\varPhi_{G}$
-\end_inset
-
- with composition 
-\begin_inset Formula $\circ$
-\end_inset
-
- is a monoid,
- with 
-\begin_inset Formula $\id_{G}$
-\end_inset
-
- the identity element.
- 
-\begin_inset Formula $\forall\varphi:G\to G$
-\end_inset
-
-,
+\begin_layout Remark
+All definitions around a single operation on a set are factually independent from one another,
+ and various other combinations lead to other algebraic structures,
+ however they are realy seen outside the algebraic ladder presented here.
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-\begin_inset Formula $\varphi\circ\id_{G}:G\to G\mid a\mapsto\varphi(\id_{G}a)=\varphi(a)$
-\end_inset
-
- therefore 
-\begin_inset Formula $\varphi\circ\id_{G}=\varphi$
-\end_inset
-
-,
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Formula $\id_{G}\circ\varphi:G\to G\mid a\mapsto\id_{G}\varphi(a)=\varphi(a)$
-\end_inset
-
- therefore 
-\begin_inset Formula $\id_{G}\circ\varphi=\varphi$
-\end_inset
-
-.
-\end_layout
-
-\end_deeper
-\begin_layout Itemize
-\begin_inset Formula $\varPhi_{G}$
-\end_inset
-
- with composition 
-\begin_inset Formula $\circ$
-\end_inset
-
- is a group,
- with the inverse homomorphism 
-\begin_inset Formula $\varphi^{-1}$
-\end_inset
-
- as the inverse element 
-\begin_inset Formula $\neg\varphi$
-\end_inset
-
- for each homomoorphism 
-\begin_inset Formula $\varphi:G\to G$
-\end_inset
-
-.
- By definition of the inverse homomorphism 
-\begin_inset Formula $\varphi^{-1}$
-\end_inset
-
-:
-\begin_inset Formula 
-\[
-\neg\varphi\circ\phi=\varphi^{-1}\circ\varphi=\id_{G}=\varphi\circ\varphi^{-1}=\varphi\circ\neg\phi
-\]
-
-\end_inset
-
-as automorphisms by definition (codomain matches domain) point to the same identity homomorphism when composed with their inverse.
-\end_layout
-
-\end_deeper
 \end_body
 \end_document

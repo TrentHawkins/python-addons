@@ -131,6 +131,27 @@ eqs-within-sections
 
 \begin_body
 
+\begin_layout Standard
+\begin_inset FormulaMacro
+\newcommand{\dom}{\operatorname{dom}}
+{\mathrm{dom}}
+\end_inset
+
+
+\begin_inset FormulaMacro
+\newcommand{\codom}{\operatorname{codom}}
+{\mathrm{codom}}
+\end_inset
+
+
+\begin_inset FormulaMacro
+\newcommand{\id}{\operatorname{id}}
+{\mathrm{id}}
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 Foundations
 \end_layout
@@ -1541,7 +1562,7 @@ image
 
 .
  The set 
-\begin_inset Formula $A$
+\begin_inset Formula $\dom f=A$
 \end_inset
 
  is called the 
@@ -1554,7 +1575,7 @@ domain
 
 ,
  and 
-\begin_inset Formula $B$
+\begin_inset Formula $\codom f=B$
 \end_inset
 
  is called the 
@@ -1566,23 +1587,96 @@ codomain
 \end_inset
 
 .
- The set 
-\begin_inset Formula $f(A)\subseteq B$
+\end_layout
+
+\begin_layout Standard
+For a subset 
+\begin_inset Formula $X\subseteq\dom f$
+\end_inset
+
+,
+ the set 
+\begin_inset Formula $f(X)$
 \end_inset
 
  called the image set of 
+\begin_inset Formula $X$
+\end_inset
+
+ through 
 \begin_inset Formula $f$
 \end_inset
 
 ,
  is the subset of the codomain every element of which is a mapped element from 
-\begin_inset Formula $A$
+\begin_inset Formula $X$
 \end_inset
 
 :
 \begin_inset Formula 
 \[
-f(A)=\{f(x)\mid x:A\}
+f(X)=\{f(x)\mid x:X\}\subseteq\codom f
+\]
+
+\end_inset
+
+It follows that 
+\begin_inset Formula $f(\dom f)\subseteq\codom f$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Special types of a function 
+\begin_inset Formula $f$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Description
+injective 
+\begin_inset Formula $\forall x,y:\dom f\mid f(x)=f(y)\Longrightarrow x=y,$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Description
+surjective 
+\begin_inset Formula $f(\dom f)=\codom f,$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Description
+bijective is both injective and surjective.
+\end_layout
+
+\begin_layout Definition
+Given functions 
+\begin_inset Formula $f$
+\end_inset
+
+ and 
+\begin_inset Formula $g$
+\end_inset
+
+ with 
+\begin_inset Formula $\dom g=\codom f$
+\end_inset
+
+,
+ their 
+\emph on
+composition
+\emph default
+ is
+\begin_inset Formula 
+\[
+g\circ f:\dom f\to\codom g\mid x\mapsto g(f(x)).
 \]
 
 \end_inset
@@ -1591,47 +1685,59 @@ f(A)=\{f(x)\mid x:A\}
 \end_layout
 
 \begin_layout Definition
-Special types of a function 
-\begin_inset Formula $f:A\to B$
+The 
+\emph on
+identity map
+\emph default
+ on a set 
+\begin_inset Formula $A$
 \end_inset
 
-:
+ is 
+\begin_inset Formula $\id_{A}:A\to A\mid x\mapsto x$
+\end_inset
+
+.
 \end_layout
 
-\begin_deeper
-\begin_layout Description
+\begin_layout Definition
+An injective function 
+\begin_inset Formula $f$
+\end_inset
 
+ has an 
 \emph on
-injective
+inverse
 \emph default
+ on its image,
+\begin_inset Formula 
+\[
+f^{-1}:f(\dom f)\to\dom f\mid f(x)\mapsto x.
+\]
+
+\end_inset
+
+If 
+\begin_inset Formula $f$
+\end_inset
+
+ is bijective,
  
-\begin_inset Formula $\forall x,y:A\mid f(x)=f(y)\Longrightarrow x=y,$
+\begin_inset Formula $\dom f^{-1}=\codom f$
 \end_inset
 
-
-\end_layout
-
-\begin_layout Description
-
-\emph on
-surjective
-\emph default
- 
-\begin_inset Formula $f(A)=B,$
+,
+ in which case 
+\begin_inset Formula $f^{-1}\circ f=\id_{\dom f}$
 \end_inset
 
+ and 
+\begin_inset Formula $f\circ f^{-1}=\id_{\codom f}$
+\end_inset
 
+.
 \end_layout
 
-\begin_layout Description
-
-\emph on
-bijective
-\emph default
- is both injective and surjective.
-\end_layout
-
-\end_deeper
 \begin_layout Minisec
 Indexed family
 \end_layout
@@ -1968,7 +2074,8 @@ status open
 def isinstance(x:
  object,
  A:
- type) -> bool:
+ type,
+ /) -> bool:
  ...
 \end_layout
 
@@ -2206,7 +2313,7 @@ For a set
 –th Cartesian power is
 \begin_inset Formula 
 \[
-A^{n}=\prod\nolimits^{n}_{i=1}A.
+A^{n}=\prod\nolimits^{n-1}_{i=0}A.
 \]
 
 \end_inset
@@ -2258,13 +2365,13 @@ For finite tuples,
  it gives the canonical bijection
 \begin_inset Formula 
 \[
-A^{m}\times A^{n}\to A^{m+n}\mid(u,v)\mapsto u+v,
+A^{m}\times A^{n}\to A^{m+n}\mid(x,y)\mapsto x+y,
 \]
 
 \end_inset
 
 where 
-\begin_inset Formula $u+v=(u_{0},...,u_{m-1},v_{0},...,v_{n-1})$
+\begin_inset Formula $x+y=(x_{0},...,x_{m-1},y_{0},...,y_{n-1})$
 \end_inset
 
 .
@@ -2272,11 +2379,14 @@ where
 
 \begin_layout Standard
 The empty tuple is neutral:
- 
-\begin_inset Formula $\forall u\in A^{n}\mid()+u=u=u+()$
+\begin_inset Formula 
+\[
+\forall x:\bigcup\nolimits_{n:\mathbb{N}}A^{n}\mid()+x=x=x+().
+\]
+
 \end_inset
 
-.
+
 \end_layout
 
 \begin_layout Standard

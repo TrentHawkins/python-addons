@@ -1,7 +1,20 @@
 # Paper decisions and review notes
 
-Working record, updated 2026-11-28. The manuscript is `main.lyx`; the bibliography
+Working record, updated 2026-12-01. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
+
+## Unary and nullary Python bridges
+
+- Show a plain instance method for the unary operator and a class method for
+  the nullary operator. Describe the property and stored class attribute
+  alternatives in prose after their respective listings.
+
+## Composition and inverses, 2026-12-01
+
+- Define composition, identity maps, and inverses under Functions. Distinguish
+  the inverse on the image of an injection from the inverse on the full codomain
+  of a bijection. Algebra addresses preservation of the operation.
+- Leave the remaining Python bridges and the development of `Dist` for later.
 
 ## Closure under fixed-arity and variadic operators, 2026-11-28
 
