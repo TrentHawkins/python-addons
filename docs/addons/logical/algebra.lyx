@@ -318,6 +318,54 @@ Note that
 \end_layout
 
 \begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 0
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width ""
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+In what follows,
+ symbols —
+ like 
+\begin_inset Formula $\bullet$
+\end_inset
+
+ —
+ relative to a set 
+\begin_inset Formula $A$
+\end_inset
+
+ will be defined,
+ and a distinction with a subscript —
+ like 
+\begin_inset Formula $\bullet_{A}$
+\end_inset
+
+ —
+ will be used whenever necessary,
+ but otherwise avoided,
+ for simplicity and without loss of generality.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 \begin_inset CommandInset line
 LatexCommand rule
 offset "0.5ex"
@@ -394,7 +442,7 @@ class X:
 
 \begin_layout Standard
 Alternatively,
- decorate the method with 
+ the method can be decorated as a 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -448,7 +496,19 @@ class X:
 
 \begin_layout Standard
 A nullary operator takes no instance operand,
- so it can be written as a class method:
+ so it can be written as a 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+@classmethod
+\end_layout
+
+\end_inset
+
+:
 \end_layout
 
 \begin_layout Standard
@@ -980,7 +1040,7 @@ elements
 In other words,
  a group is a monoid for which every element admits a (unique)
 \begin_inset Foot
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \begin_inset Formula $\forall a:G$
@@ -1077,7 +1137,7 @@ Note that
 .
 \end_layout
 
-\begin_layout Remark
+\begin_layout Standard
 A nonempty subset 
 \begin_inset Formula $H$
 \end_inset
@@ -1143,7 +1203,7 @@ The identity map
 .
 \end_layout
 
-\begin_layout Remark
+\begin_layout Standard
 The set 
 \begin_inset Formula $\varPhi_{G}$
 \end_inset
@@ -1187,10 +1247,34 @@ commutiative
 \end_layout
 
 \end_deeper
-\begin_layout Remark
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 0
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width ""
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 All definitions around a single operation on a set are factually independent from one another,
  and various other combinations lead to other algebraic structures,
- however they are realy seen outside the algebraic ladder presented here.
+ however they are really seen outside the algebraic ladder presented here.
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_body

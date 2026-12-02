@@ -3151,7 +3151,7 @@ According to the fundamental theorem,
 .
 \end_layout
 
-\begin_layout Remark
+\begin_layout Standard
 Equality 
 \begin_inset Formula $=$
 \end_inset
@@ -3739,7 +3739,7 @@ An element
 \end_layout
 
 \end_deeper
-\begin_layout Remark
+\begin_layout Standard
 For a nonempty family of sets 
 \begin_inset Formula $\mathcal{S}$
 \end_inset
