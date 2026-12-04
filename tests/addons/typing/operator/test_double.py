@@ -1,0 +1,101 @@
+from fractions import Fraction
+import typing
+
+import pytest
+
+from addons.typing.operator.double import DivisionRing, Field, Ring
+
+
+class TestRing:
+
+	class Integer(Ring):
+
+		def __init__(self, value: int):
+			self.value = value
+
+		@classmethod
+		def min(cls) -> typing.Self:
+			return cls(0)
+
+		@classmethod
+		def mid(cls) -> typing.Self:
+			return cls(1)
+
+		def __sub__(self, other: typing.Self, /) -> typing.Self:
+			return type(self)(self.value - other.value)
+
+		def __mul__(self, other: typing.Self, /) -> typing.Self:
+			return type(self)(self.value * other.value)
+
+	def test_requires_multiplication_and_both_identities(self):
+		assert Ring.__abstractmethods__ == frozenset({"__mul__", "min", "mid"})
+
+	def test_inherited_addition_composes_with_multiplication(self):
+		a, b, c = self.Integer(2), self.Integer(3), self.Integer(-4)
+
+		assert (a * (b + c)).value == (a * b + a * c).value == -2
+		assert ((a + b) * c).value == (a * c + b * c).value == -20
+		assert (a + self.Integer.min()).value == a.value
+		assert (a * self.Integer.mid()).value == a.value
+
+
+class TestDivisionRing:
+
+	def test_multiplication_remains_required(self):
+		assert DivisionRing.__abstractmethods__ == frozenset({"__mul__", "min", "mid"})
+
+
+class TestField:
+
+	class Rational(Field):
+
+		def __init__(self, value: Fraction | int):
+			self.value = Fraction(value)
+
+		@classmethod
+		def min(cls) -> typing.Self:
+			return cls(0)
+
+		@classmethod
+		def mid(cls) -> typing.Self:
+			return cls(1)
+
+		def __sub__(self, other: typing.Self, /) -> typing.Self:
+			return type(self)(self.value - other.value)
+
+		def __mul__(self, other: typing.Self, /) -> typing.Self:
+			return type(self)(self.value * other.value)
+
+	class ByInverse(Rational):
+
+		def __invert__(self, /) -> typing.Self:
+			return type(self)(1 / self.value)
+
+	class ByDivision(Rational):
+
+		def __truediv__(self, other: typing.Self, /) -> typing.Self:
+			return type(self)(self.value / other.value)
+
+	def test_multiplication_remains_required(self):
+		assert Field.__abstractmethods__ == frozenset({"__mul__", "min", "mid"})
+
+	@pytest.mark.parametrize("cls", (ByInverse, ByDivision))
+	def test_division_and_reciprocal_can_ground_each_other(self, cls: type[Rational]):
+		a, b = cls(2), cls(3)
+		identity = cls.mid()
+
+		assert (a / b).value == Fraction(2, 3)
+		assert (b * ~b).value == identity.value == 1
+		assert (a * b).value == (b * a).value == 6
+
+	@pytest.mark.parametrize("cls", (ByInverse, ByDivision))
+	def test_zero_is_a_value_but_not_a_valid_divisor(self, cls: type[Rational]):
+		zero, a = cls.min(), cls(3)
+
+		assert (zero * a).value == (a * zero).value == (zero / a).value == 0
+
+		with pytest.raises(ZeroDivisionError):
+			_ = a / zero
+
+		with pytest.raises(ZeroDivisionError):
+			_ = ~zero

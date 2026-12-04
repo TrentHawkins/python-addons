@@ -1550,13 +1550,8 @@ The automorphisms of a group
 \begin_inset Formula $G$
 \end_inset
 
- are its bijective endomorphisms.
- They form a group 
-\begin_inset Formula $\varPhi_{G}$
-\end_inset
-
- under function composition 
-\begin_inset Formula $\circ:\varPhi_{G}\times\varPhi_{G}\to\varPhi_{G}$
+ are under function composition 
+\begin_inset Formula $\circ$
 \end_inset
 
 ,
