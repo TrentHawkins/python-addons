@@ -198,7 +198,7 @@ Special operator cases include nullary operators (
 
 \begin_layout Standard
 Binary operators are usually written using infix notation such as 
-\begin_inset Formula $x\bullet y$
+\begin_inset Formula $x\odot y$
 \end_inset
 
  rather than functional notation of the form 
@@ -207,7 +207,7 @@ Binary operators are usually written using infix notation such as
 
 ,
  thus we also write 
-\begin_inset Formula $\bullet:A\times A\to A$
+\begin_inset Formula $\odot:A\times A\to A$
 \end_inset
 
 .
@@ -296,7 +296,7 @@ closure
 :
 \begin_inset Formula 
 \[
-\bar{B}=\bigcap\{C\subseteq A\mid B\subseteq C\land C\text{ is closed}\}.
+\bar{B}=\bigcap\{C\subseteq A\mid B\subseteq C\text{ and }C\text{ is closed}\}.
 \]
 
 \end_inset
@@ -305,12 +305,17 @@ closure
 \end_layout
 
 \begin_layout Standard
-Note that 
-\begin_inset Formula $\forall B\subseteq A\mid B\text{ closed}\Longleftrightarrow\bar{B}=B$
+A subset 
+\begin_inset Formula $B\subseteq A$
 \end_inset
 
-,
- and 
+ is closed exactly when 
+\begin_inset Formula $\bar{B}=B$
+\end_inset
+
+.
+ Also,
+ 
 \begin_inset Formula $\bar{A}=A$
 \end_inset
 
@@ -340,7 +345,7 @@ status open
 In what follows,
  symbols —
  like 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
  —
@@ -351,7 +356,7 @@ In what follows,
  will be defined,
  and a distinction with a subscript —
  like 
-\begin_inset Formula $\bullet_{A}$
+\begin_inset Formula $\odot_{A}$
 \end_inset
 
  —
@@ -478,7 +483,8 @@ class X:
 \begin_layout Plain Layout
 	def binary(self,
  other:
- X) -> typing.Self:
+ typing.Self,
+ /) -> typing.Self:
 \end_layout
 
 \begin_layout Plain Layout
@@ -579,6 +585,10 @@ X
 Sets with a single operation
 \end_layout
 
+\begin_layout Subsubsection
+Magma
+\end_layout
+
 \begin_layout Definition
 A 
 \emph on
@@ -591,7 +601,7 @@ magma
  with a binary operation
 \begin_inset Formula 
 \[
-\bullet:M\times M\to M\mid(a,b)\mapsto a\bullet b
+\odot:M\times M\to M\mid(a,b)\mapsto a\odot b
 \]
 
 \end_inset
@@ -606,13 +616,34 @@ that
 \begin_deeper
 \begin_layout Description
 closure 
-\begin_inset Formula $\forall a,b:M\mid a\bullet b:M$
+\begin_inset Formula $\forall a,b:M\mid a\odot b:M$
 \end_inset
 
 .
 \end_layout
 
 \end_deeper
+\begin_layout Standard
+A subset 
+\begin_inset Formula $N\subseteq M$
+\end_inset
+
+ closed under the operation 
+\begin_inset Formula $\odot$
+\end_inset
+
+ is a submagma of 
+\begin_inset Formula $M$
+\end_inset
+
+,
+ denoted 
+\begin_inset Formula $N\leq M$
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Definition
 A 
 \emph on
@@ -627,7 +658,7 @@ homorphism
 
 \begin_deeper
 \begin_layout Itemize
-\begin_inset Formula $\forall x,y:\dom f\mid f(x\bullet_{\dom f}y)=f(x)\bullet_{\codom f}f(y)$
+\begin_inset Formula $\forall x,y:\dom f\mid f(x\odot_{\dom f}y)=f(x)\odot_{\codom f}f(y)$
 \end_inset
 
 .
@@ -635,71 +666,27 @@ homorphism
 
 \end_deeper
 \begin_layout Standard
-Special types of a homomorphism 
-\begin_inset Formula $f$
-\end_inset
-
-:
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Formula $f$
-\end_inset
-
- is a 
+A homomorphism is injective or surjective when its underlying function is injective or surjective,
+ respectively.
+ A bijective homomorphism is an 
 \emph on
-monomorphism
+isomorphism
 \emph default
- if 
-\begin_inset Formula $f$
-\end_inset
-
- is injective.
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Formula $f$
-\end_inset
-
- is an 
-\emph on
-epimorphism
-\emph default
- if 
-\begin_inset Formula $f$
-\end_inset
-
- is surjective.
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Formula $f$
-\end_inset
-
- is an isomorphism if 
-\begin_inset Formula $f$
-\end_inset
-
- is bijective.
+.
 \end_layout
 
 \begin_layout Standard
 For a homomorphism 
-\begin_inset Formula $f:M\to N$
+\begin_inset Formula $f$
 \end_inset
 
 ,
  the image 
-\begin_inset Formula $f(M)$
+\begin_inset Formula $f(\dom f)$
 \end_inset
 
  inherits the operation of 
-\begin_inset Formula $N$
-\end_inset
-
-,
- since 
-\begin_inset Formula $f(x)\bullet_{N}f(y)=f(x\bullet_{M}y)$
+\begin_inset Formula $\codom f$
 \end_inset
 
 .
@@ -708,8 +695,8 @@ For a homomorphism
 \end_inset
 
  is injective,
- the same equation shows that its inverse on 
-\begin_inset Formula $f(M)$
+ the preservation law also shows that its inverse on 
+\begin_inset Formula $f(\dom f)$
 \end_inset
 
  is a homomorphism.
@@ -718,27 +705,82 @@ For a homomorphism
 \end_layout
 
 \begin_layout Standard
-When 
-\begin_inset Formula $\dom f=\codom f$
-\end_inset
-
- specifically:
-\end_layout
-
-\begin_layout Itemize
-a homomorphism is called an 
+A homomorphism from a magma to itself is an 
 \emph on
 endomorphism
 \emph default
 .
-\end_layout
-
-\begin_layout Itemize
-an isomorphism is called an 
+ A bijective endomorphism is an 
 \emph on
 automorphism
 \emph default
 .
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset line
+LatexCommand rule
+offset "0.5ex"
+width "100col%"
+height "1pt"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A magma is represented by a 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+type
+\end_layout
+
+\end_inset
+
+ with a closed binary operation:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline false
+status open
+
+\begin_layout Plain Layout
+class Magma:
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+	def operate(self,
+ other:
+ typing.Self,
+ /) -> typing.Self:
+\end_layout
+
+\begin_layout Plain Layout
+		...
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Semigroup
 \end_layout
 
 \begin_layout Definition
@@ -751,7 +793,7 @@ semigroup
 \end_inset
 
  the operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
  of which is:
@@ -760,7 +802,7 @@ semigroup
 \begin_deeper
 \begin_layout Description
 associative 
-\begin_inset Formula $\forall a,b,c:S\mid(a\bullet b)\bullet c=a\bullet b\bullet c=a\bullet(b\bullet c)$
+\begin_inset Formula $\forall a,b,c:S\mid(a\odot b)\odot c=a\odot b\odot c=a\odot(b\odot c)$
 \end_inset
 
 .
@@ -770,6 +812,37 @@ associative
 \begin_layout Standard
 More succinctly,
  a semigroup is an associative magma.
+ The empty set is allowed as a magma and as a semigroup.
+\end_layout
+
+\begin_layout Standard
+A semigroup 
+\begin_inset Formula $S$
+\end_inset
+
+ is 
+\emph on
+left cancellative
+\emph default
+ or 
+\emph on
+right cancellative
+\emph default
+ if its operation satisfies the corresponding law:
+\begin_inset Formula 
+\[
+\forall a,b,c:S\mid\begin{aligned}a\odot b=a\odot c & \Longrightarrow b=c\qquad\text{(left)},\\
+b\odot a=c\odot a & \Longrightarrow b=c\qquad\text{(right)}.
+\end{aligned}
+\]
+
+\end_inset
+
+A semigroup satisfying both laws is 
+\emph on
+cancellative
+\emph default
+.
 \end_layout
 
 \begin_layout Definition
@@ -786,13 +859,13 @@ semigroup congruence
 \end_inset
 
  that is compatible with the semigroup operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
 .
  That is,
  
-\begin_inset Formula $\forall a,a^{\prime},b,b^{\prime}:S\mid a\sim b\wedge a^{\prime}\sim b^{\prime}\Longrightarrow a\bullet a^{\prime}\sim b\bullet b^{\prime}$
+\begin_inset Formula $\forall a,a^{\prime},b,b^{\prime}:S\mid a\sim b\wedge a^{\prime}\sim b^{\prime}\Longrightarrow a\odot a^{\prime}\sim b\odot b^{\prime}$
 \end_inset
 
  .
@@ -814,18 +887,18 @@ Like any equivalence relation,
 \end_inset
 
 and the semigroup operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
  induces a binary operation 
-\begin_inset Formula $\bullet_{\sim}$
+\begin_inset Formula $\odot_{\sim}$
 \end_inset
 
  on the congruence classes.
  
 \begin_inset Formula 
 \[
-\forall a,b:S\mid[a]\bullet_{\sim}[b]=[a\bullet b].
+\forall a,b:S\mid[a]\odot_{\sim}[b]=[a\odot b].
 \]
 
 \end_inset
@@ -840,7 +913,7 @@ Therefore,
 \end_inset
 
  forms a semigroup with 
-\begin_inset Formula $\bullet_{\sim}$
+\begin_inset Formula $\odot_{\sim}$
 \end_inset
 
 ,
@@ -858,32 +931,76 @@ quotient semigroup
 
 \begin_layout Standard
 A subset 
-\begin_inset Formula $A$
+\begin_inset Formula $A\subseteq S$
 \end_inset
 
- of a semigroup 
-\begin_inset Formula $S$
+ closed under the operation 
+\begin_inset Formula $\odot$
 \end_inset
 
-,
  is a 
 \emph on
 subsemigroup
 \emph default
- iff 
-\begin_inset Formula $A$
-\end_inset
-
- is closed under 
-\begin_inset Formula $\bullet$
+ of 
+\begin_inset Formula $S$
 \end_inset
 
 ,
- or
-\begin_inset Formula $\bar{A}=A$
+ denoted 
+\begin_inset Formula $A\leq S$
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset line
+LatexCommand rule
+offset "0.5ex"
+width "100col%"
+height "1pt"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A semigroup uses the same interface as a magma.
+ Associativity is a law of the operation,
+ so no method is added:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline false
+status open
+
+\begin_layout Plain Layout
+class Semigroup(Magma):
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+	...
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Monoid
 \end_layout
 
 \begin_layout Definition
@@ -896,7 +1013,7 @@ monoid
 \end_inset
 
  the operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
  of which (additionally) has
@@ -909,7 +1026,7 @@ identity
 \end_inset
 
 element 
-\begin_inset Formula $\exists!\mathds{1}:M\mid\forall a:M\mid\mathds{1}\bullet a=a=a\bullet\mathds{1}$
+\begin_inset Formula $\exists!\mathds{1}:M\mid\forall a:M\mid\mathds{1}\odot a=a=a\odot\mathds{1}$
 \end_inset
 
 .
@@ -931,7 +1048,7 @@ Let
  Then
 \begin_inset Formula 
 \[
-\mathds{1}^{\prime}=\mathds{1}^{\prime}\bullet\mathds{1}=\mathds{1}.
+\mathds{1}^{\prime}=\mathds{1}^{\prime}\odot\mathds{1}=\mathds{1}.
 \]
 
 \end_inset
@@ -958,7 +1075,7 @@ submonoid
 \end_inset
 
  that is closed under the monoid operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
  and 
@@ -972,7 +1089,7 @@ submonoid
 \end_inset
 
  is a monoid under the binary operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
  inherited from 
@@ -1002,12 +1119,173 @@ f(\mathds{1}_{\dom f})=\mathds{1}_{\codom f}.
 
 \end_layout
 
-\begin_layout Standard
-The identity can be seen as as nullary operator yielding 
-\begin_inset Formula $\mathds{1}$
+\begin_layout Definition
+The 
+\emph on
+repeated operation
+\emph default
+ of a monoid 
+\begin_inset Formula $M$
+\end_inset
+
+ with operation 
+\begin_inset Formula $\odot$
+\end_inset
+
+ assigns to each tuple 
+\begin_inset Formula $(a_{1},\ldots,a_{n}):M^{n}$
+\end_inset
+
+ the value 
+\begin_inset Formula $\bigodot\nolimits^{n}_{i=1}a_{i}:M$
 \end_inset
 
 .
+ For 
+\begin_inset Formula $n:\mathbb{N}$
+\end_inset
+
+,
+ its values are determined by
+\begin_inset Formula 
+\[
+\bigodot\nolimits^{0}_{i=1}a_{i}=\mathds{1},\qquad\bigodot\nolimits^{n+1}_{i=1}a_{i}=\left(\bigodot\nolimits^{n}_{i=1}a_{i}\right)\odot a_{n+1}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This gives a variadic operator on 
+\begin_inset Formula $M$
+\end_inset
+
+.
+ It uses the entries in increasing index order.
+ Associativity allows any parenthesization,
+ and commutativity,
+ when it holds,
+ allows any ordering.
+\end_layout
+
+\begin_layout Standard
+Taking all entries of the tuple equal defines the external operation of 
+\emph on
+exponentiation
+\emph default
+:
+\begin_inset Formula 
+\[
+\mathbb{N}\times M\to M\mid(n,a)\mapsto a^{\odot n}=\bigodot\nolimits^{n}_{i=1}a.
+\]
+
+\end_inset
+
+The zeroth power is 
+\begin_inset Formula $a^{\odot0}=\mathds{1}$
+\end_inset
+
+.
+ When the operation is understood,
+ write 
+\begin_inset Formula $a^{n}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset line
+LatexCommand rule
+offset "0.5ex"
+width "100col%"
+height "1pt"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This implementation sketch adds a nullary class method for the identity and specializes the inherited operation:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline false
+status open
+
+\begin_layout Plain Layout
+class Monoid(Semigroup):
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+	@classmethod
+\end_layout
+
+\begin_layout Plain Layout
+	def identity(cls) -> typing.Self:
+\end_layout
+
+\begin_layout Plain Layout
+		...
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+	def operate(self,
+ other:
+ typing.Self,
+ /) -> typing.Self:
+\end_layout
+
+\begin_layout Plain Layout
+		if other == self.identity():
+\end_layout
+
+\begin_layout Plain Layout
+			return self
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+		return super().operate(other)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If equality compares the represented values,
+ the check is an optional shortcut for the right identity.
+ We assume a reflected counterpart,
+ omitted here,
+ with the analogous shortcut when the identity is the left operand.
+ Other cases delegate to the inherited operation,
+ shown above as a stub.
+\end_layout
+
+\begin_layout Subsubsection
+Group
 \end_layout
 
 \begin_layout Definition
@@ -1020,7 +1298,7 @@ group
 \end_inset
 
  the operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
  of which (additionally) supports
@@ -1033,7 +1311,7 @@ inverse
 \end_inset
 
 elements 
-\begin_inset Formula $\forall a:G\mid\exists!\neg a:G\mid a\bullet\neg a=\mathds{1}=\neg a\bullet a$
+\begin_inset Formula $\forall a:G\mid\exists!\neg a:G\mid a\odot\neg a=\mathds{1}=\neg a\odot a$
 \end_inset
 
 .
@@ -1063,7 +1341,7 @@ status collapsed
  Then,
 \begin_inset Formula 
 \[
-a^{\prime\prime}=a^{\prime\prime}\bullet\mathds{1}=a^{\prime\prime}\bullet(a\bullet a^{\prime})=(a^{\prime\prime}\bullet a)\bullet a^{\prime}=\mathds{1}\bullet a^{\prime}=a^{\prime}.
+a^{\prime\prime}=a^{\prime\prime}\odot\mathds{1}=a^{\prime\prime}\odot(a\odot a^{\prime})=(a^{\prime\prime}\odot a)\odot a^{\prime}=\mathds{1}\odot a^{\prime}=a^{\prime}.
 \]
 
 \end_inset
@@ -1095,16 +1373,70 @@ The inverse is thus a unary operator.
 \end_layout
 
 \begin_layout Standard
+In a group 
+\begin_inset Formula $G$
+\end_inset
+
+,
+ inversion extends exponentiation to 
+\begin_inset Formula $\mathbb{Z}\times G\to G$
+\end_inset
+
+.
+ For 
+\begin_inset Formula $a:G$
+\end_inset
+
+ and 
+\begin_inset Formula $n:\mathbb{N}^{*}$
+\end_inset
+
+,
+ take the positive power of the inverse:
+\begin_inset Formula 
+\[
+a^{\odot(-n)}=(\neg a)^{\odot n}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Every group is cancellative.
+ If 
+\begin_inset Formula $a\odot b=a\odot c$
+\end_inset
+
+,
+ multiplication on the left by 
+\begin_inset Formula $\neg a$
+\end_inset
+
+ gives 
+\begin_inset Formula $b=c$
+\end_inset
+
+.
+ Right cancellation follows by multiplying on the right by 
+\begin_inset Formula $\neg a$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
 A subgroup of a group 
 \begin_inset Formula $G$
 \end_inset
 
- is a subset 
+ is a nonempty subset 
 \begin_inset Formula $H\subseteq G$
 \end_inset
 
  that is closed under the group operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
  and under the inverse,
@@ -1116,61 +1448,47 @@ A subgroup of a group
 \end_layout
 
 \begin_layout Standard
-Note that 
-\begin_inset Formula $\mathds{1}:H$
+\begin_inset Formula $\forall a:H$
 \end_inset
 
 ,
- because that is already implied by closure of 
-\begin_inset Formula $H$
-\end_inset
-
- on both 
-\begin_inset Formula $\bullet$
-\end_inset
-
- and 
-\begin_inset Formula $\neg$
-\end_inset
-
-,
- as 
-\begin_inset Formula $\mathds{1}=a\bullet\neg a$
+ closure under inversion and multiplication gives 
+\begin_inset Formula $\mathds{1}=a\odot\neg a:H$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Definition
-For a group 
+The 
+\emph on
+right division
+\emph default
+ on a group 
 \begin_inset Formula $G$
 \end_inset
 
- with operation 
-\begin_inset Formula $\bullet$
-\end_inset
-
-,
- its inverse (binary) operation is defined as:
-\begin_inset Foot
-status open
-
-\begin_layout Plain Layout
-Not to be confused wih function composition.
- Operatoins will become concrete later on.
-\end_layout
-
-\end_inset
-
-
+ is the binary operation
 \begin_inset Formula 
 \[
-\circ:G\times G\to G\mid a,b\mapsto a\circ b=a\bullet\neg b
+\oslash:G\times G\to G\mid(a,b)\mapsto a\oslash b=a\odot\neg b.
 \]
 
 \end_inset
 
+Thus 
+\begin_inset Formula $a\oslash b$
+\end_inset
 
+ is the unique solution 
+\begin_inset Formula $x$
+\end_inset
+
+ of 
+\begin_inset Formula $x\odot b=a$
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -1187,7 +1505,7 @@ A nonempty subset
 \end_inset
 
  iff 
-\begin_inset Formula $\forall a,b:H\mid a\circ b:H$
+\begin_inset Formula $\forall a,b:H\mid a\oslash b:H$
 \end_inset
 
 .
@@ -1228,37 +1546,25 @@ For a group homomorphism
 \end_layout
 
 \begin_layout Standard
-The identity map 
-\begin_inset Formula $\id_{G}$
-\end_inset
-
- is an automorphism of 
+The automorphisms of a group 
 \begin_inset Formula $G$
 \end_inset
 
-.
-\end_layout
-
-\begin_layout Standard
-The set 
+ are its bijective endomorphisms.
+ They form a group 
 \begin_inset Formula $\varPhi_{G}$
 \end_inset
 
- of all automorphisms (homomorphisms with an inverse) on a group 
-\begin_inset Formula $G$
-\end_inset
-
-,
- form a group under the operation of function composition 
+ under function composition 
 \begin_inset Formula $\circ:\varPhi_{G}\times\varPhi_{G}\to\varPhi_{G}$
 \end_inset
 
 ,
- with identity element the identity homomorphism 
+ with identity 
 \begin_inset Formula $\id_{G}$
 \end_inset
 
- and their inverse homomorphism as their inverse element.
+ and inverse given by the inverse map.
 \end_layout
 
 \begin_layout Definition
@@ -1267,7 +1573,7 @@ An abelian group
 \end_inset
 
  if a group the operation 
-\begin_inset Formula $\bullet$
+\begin_inset Formula $\odot$
 \end_inset
 
  of which (additionally) is
@@ -1276,7 +1582,7 @@ An abelian group
 \begin_deeper
 \begin_layout Description
 commutative 
-\begin_inset Formula $\forall a,b:G\mid a\bullet b=b\bullet a$
+\begin_inset Formula $\forall a,b:G\mid a\odot b=b\odot a$
 \end_inset
 
 .
@@ -1303,14 +1609,87 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-All definitions around a single operation on a set are factually independent from one another,
- and various other combinations lead to other algebraic structures,
- however they are really seen outside the algebraic ladder presented here.
+Associativity and commutativity describe the behavior of a single binary operation.
+ With two binary operations on the same set,
+ laws such as distributivity describe how they interact.
 \end_layout
 
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset line
+LatexCommand rule
+offset "0.5ex"
+width "100col%"
+height "1pt"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Inversion is a unary operation,
+ represented by an instance method.
+ Right division combines the left operand with the inverse of the right:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline false
+status open
+
+\begin_layout Plain Layout
+class Group(Monoid):
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+	def inverse(self) -> typing.Self:
+\end_layout
+
+\begin_layout Plain Layout
+		...
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+	def divide(self,
+ other:
+ typing.Self,
+ /) -> typing.Self:
+\end_layout
+
+\begin_layout Plain Layout
+		return self.operate(other.inverse())
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The concrete implementation must satisfy the inverse laws.
+ Commutativity is an additional law for abelian groups.
 \end_layout
 
 \begin_layout Subsection
@@ -1326,7 +1705,7 @@ ring
 \begin_inset Formula $R$
 \end_inset
 
- equipped with two binary operations
+ with two binary operations,
 \end_layout
 
 \begin_deeper
@@ -1335,7 +1714,16 @@ addition
 \begin_inset Formula $+:R\times R\to R$
 \end_inset
 
+,
+ with which 
+\begin_inset Formula $R$
+\end_inset
 
+ is an abelian group with identity 0 and inversion given by negation 
+\begin_inset Formula $-:R\to R$
+\end_inset
+
+,
 \end_layout
 
 \begin_layout Description
@@ -1343,110 +1731,23 @@ multiplication
 \begin_inset Formula $\cdot:R\times R\to R$
 \end_inset
 
-
-\end_layout
-
-\end_deeper
-\begin_layout Definition
-Additionally,
- 
+,
+ with which 
 \begin_inset Formula $R$
 \end_inset
 
- with 
-\begin_inset Formula $+$
-\end_inset
-
- is an 
-\emph on
-abelian group
-\emph default
-:
-\end_layout
-
-\begin_deeper
-\begin_layout Description
-associative 
-\begin_inset Formula $\forall a,b,c:R\mid(a+b)+c=a+b+c=a+(b+c)$
-\end_inset
-
-,
-\end_layout
-
-\begin_layout Description
-identity
-\begin_inset space ~
-\end_inset
-
-element 
-\begin_inset Formula $\exists!0:R\mid\forall a:M\mid0+a=a=a+0$
-\end_inset
-
-,
-\end_layout
-
-\begin_layout Description
-inverse
-\begin_inset space ~
-\end_inset
-
-elements 
-\begin_inset Formula $\forall a:R\mid\exists!\mathord{-}a:R\mid a+-a=0=-a+a$
-\end_inset
-
-,
-\end_layout
-
-\begin_layout Description
-commutative 
-\begin_inset Formula $\forall a,b:R\mid a+b=b+a$
-\end_inset
-
-.
+ is a monoid with identity 1.
 \end_layout
 
 \end_deeper
 \begin_layout Definition
-\begin_inset Formula $R$
-\end_inset
-
- with 
-\begin_inset Formula $\cdot$
-\end_inset
-
- is a monoid:
-\end_layout
-
-\begin_deeper
-\begin_layout Description
-associative 
-\begin_inset Formula $\forall a,b,c:R\mid(ab)c=abc=a(bc)$
+Over addition 
+\begin_inset Formula $+$
 \end_inset
 
 ,
-\end_layout
-
-\begin_layout Description
-identity
-\begin_inset space ~
-\end_inset
-
-element 
-\begin_inset Formula $\exists!1:R\mid\forall a:R\mid1a=a=a1$
-\end_inset
-
-.
-\end_layout
-
-\end_deeper
-\begin_layout Definition
-Finally,
- 
+ multiplication 
 \begin_inset Formula $\cdot$
-\end_inset
-
- with repsect to 
-\begin_inset Formula $+$
 \end_inset
 
  is:
@@ -1455,154 +1756,61 @@ Finally,
 \begin_deeper
 \begin_layout Description
 distributive 
-\begin_inset Formula $\forall a,b,c:R\mid$
+\begin_inset Formula $\forall a,b,c:R\mid a(b+c)=ab+ac\text{ and }(a+b)c=ac+bc.$
 \end_inset
 
 
-\begin_inset Formula 
-\begin{gather*}
-a(b+c)=ab+ac\\
-(a+b)c=ac+bc
-\end{gather*}
-
-\end_inset
-
-
-\end_layout
-
-\end_deeper
-\begin_layout Definition
-\begin_inset Formula $R$
-\end_inset
-
- is a 
-\emph on
-division
-\emph default
- ring iff it additionally has (multiplicative):
-\end_layout
-
-\begin_deeper
-\begin_layout Description
-inverse
-\begin_inset space ~
-\end_inset
-
-elements 
-\begin_inset Formula $\forall a:R\mid\exists!a^{-1}:R\mid aa^{-1}=1=a^{-1}a$
-\end_inset
-
-.
-\end_layout
-
-\end_deeper
-\begin_layout Definition
-\begin_inset Formula $R$
-\end_inset
-
- is a 
-\emph on
-commutative
-\emph default
- ring iff additionally its multiplication is:
-\end_layout
-
-\begin_deeper
-\begin_layout Description
-commutative 
-\begin_inset Formula $\forall a,b:R\mid ab=ba$
-\end_inset
-
-.
 \end_layout
 
 \end_deeper
 \begin_layout Standard
-A consequence of distributivity is that the additive identity 0 is destructive,
+The additive identity 
+\begin_inset Formula $0$
+\end_inset
+
+ is absorbing under multiplication.
+ Indeed,
  
-\begin_inset Formula $\forall a:R\mid a0=0a=0$
+\begin_inset Formula $a0=a(0+0)=a0+a0$
+\end_inset
+
+,
+ so additive cancellation gives 
+\begin_inset Formula $a0=0$
 \end_inset
 
 .
-\end_layout
-
-\begin_layout Standard
-The opposite operation of addition on a ring 
-\begin_inset Formula $R$
-\end_inset
-
- is defined as
-\begin_inset Formula 
-\[
--:R\times R\to R\mid a,b\mapsto a-b=a+-b.
-\]
-
-\end_inset
-
-The 
-\begin_inset Formula $n$
-\end_inset
-
-–ary addition of a tuple 
-\begin_inset Formula $(a_{1},\ldots,a_{n})\in R^{n}$
-\end_inset
-
- is named a 
-\emph on
-sum
-\emph default
- and is written as
-\begin_inset Formula 
-\[
-S_{n}=\sum\nolimits^{n}_{i=1}a_{i}.
-\]
-
-\end_inset
-
-Because 
-\begin_inset Formula $+$
-\end_inset
-
- is commutative,
- the order of summation does not matter.
- As a special case one can define (left) mutliplication with a natural as repeated addition
-\begin_inset Formula 
-\[
-\cdot:\mathbb{N}\times R\mapsto R\mid n,a=na=\sum\nolimits^{n}_{i=1}a,
-\]
-
-\end_inset
-
-with 
+ Similarly,
+ 
 \begin_inset Formula $0a=0$
 \end_inset
 
 .
+ Thus the multiplicative monoid of a ring with 
+\begin_inset Formula $0\ne1$
+\end_inset
+
+ fails cancellation.
+\end_layout
+
+\begin_layout Definition
+A ring is 
+\emph on
+commutative
+\emph default
+ if its multiplication is commutative.
 \end_layout
 
 \begin_layout Standard
-\begin_inset Box Shaded
-position "t"
-hor_pos "c"
-has_inner_box 0
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width ""
-special "none"
-height "1in"
-height_special "totalheight"
-thickness "0.4pt"
-separation "3pt"
-shadowsize "4pt"
-framecolor "default"
-backgroundcolor "none"
-status open
-
-\begin_layout Plain Layout
-It is interesting to note that this function does not fit into the scope of operator and using multiplication is overloading notation,
- and not customary in ring bibliography.
-\end_layout
+Right division in the additive group of a ring is called 
+\emph on
+subtraction
+\emph default
+:
+\begin_inset Formula 
+\[
+-:R\times R\to R\mid(a,b)\mapsto a-b=a+(-b).
+\]
 
 \end_inset
 
@@ -1610,70 +1818,122 @@ It is interesting to note that this function does not fit into the scope of oper
 \end_layout
 
 \begin_layout Standard
-For a division ring 
-\begin_inset Formula $R$
+For a tuple 
+\begin_inset Formula $(a_{1},\ldots,a_{n}):R^{n}$
 \end_inset
 
 ,
- the inverse operation of multiplication is
+ write
 \begin_inset Formula 
 \[
-/:R\times R\to R\mid a,b\mapsto a/b=ab^{-1}.
+\sum\nolimits^{n}_{i=1}a_{i}\qquad\text{and}\qquad\prod\nolimits^{n}_{i=1}a_{i}
 \]
 
 \end_inset
 
-The 
-\begin_inset Formula $n$
+for the repeated operations in the additive and multiplicative monoids,
+ respectively.
+\end_layout
+
+\begin_layout Standard
+Exponentiation in the additive group 
+\begin_inset Formula $(R,+)$
 \end_inset
 
-–ary multiplication of a tuple 
-\begin_inset Formula $(a_{1},\ldots,a_{n})\in R^{n}$
-\end_inset
-
- is named a 
+ gives 
 \emph on
-product
+integer scalar multiplication
 \emph default
- and is written as
+:
 \begin_inset Formula 
 \[
-P_{n}=\prod\nolimits^{n}_{i=1}a_{i}.
+\mathbb{Z}\times R\to R\mid(k,a)\mapsto ka.
 \]
 
 \end_inset
 
-The order does not matter if 
-\begin_inset Formula $R$
-\end_inset
-
- is a commutative ring.
- As a special case,
+By distributivity,
  
-\begin_inset Formula $\forall n\in\mathbb{N}$
+\begin_inset Formula $x\mapsto xa$
 \end_inset
 
- one can define natural integer powers of an element 
-\begin_inset Formula $a:R$
+ is an additive group homomorphism.
+ It therefore preserves integer multiples,
+ giving 
+\begin_inset Formula $ka=(k1)a$
 \end_inset
 
- as
-\begin_inset Formula 
-\[
-\forall m\in\mathbb{N}_{n}\mid a^{m}=\prod\nolimits^{n}_{i=1}a,
-\]
-
+,
+ where 
+\begin_inset Formula $1$
 \end_inset
 
-with 
-\begin_inset Formula $a^{0}=1$
+ is the multiplicative identity of 
+\begin_inset Formula $R$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Standard
-A subring of a ring 
+Exponentiation in the multiplicative monoid 
+\begin_inset Formula $(R,\cdot)$
+\end_inset
+
+ gives the usual powers:
+\begin_inset Formula 
+\[
+\mathbb{N}\times R\to R\mid(n,a)\mapsto a^{n}.
+\]
+
+\end_inset
+
+The multiplicatively invertible elements form a group,
+ so their powers extend to integer exponents.
+\end_layout
+
+\begin_layout Definition
+A 
+\emph on
+division ring
+\emph default
+ is a ring 
+\begin_inset Formula $R$
+\end_inset
+
+ with 
+\begin_inset Formula $0\ne1$
+\end_inset
+
+ where 
+\begin_inset Formula $R^{*}=R\setminus\{0\}$
+\end_inset
+
+ with multiplication is a group.
+\end_layout
+
+\begin_layout Standard
+The right division of this multiplicative group extends to all numerators in 
+\begin_inset Formula $R$
+\end_inset
+
+:
+\begin_inset Formula 
+\[
+/:R\times R^{*}\to R\mid(a,b)\mapsto a/b=ab^{-1}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A 
+\emph on
+subring
+\emph default
+ of a ring 
 \begin_inset Formula $R$
 \end_inset
 
@@ -1681,11 +1941,11 @@ A subring of a ring
 \begin_inset Formula $S\subseteq R$
 \end_inset
 
- that is closed under binary operations 
+ closed under subtraction 
 \begin_inset Formula $-$
 \end_inset
 
- and 
+ and multiplication 
 \begin_inset Formula $\cdot$
 \end_inset
 
@@ -1696,16 +1956,36 @@ A subring of a ring
 .
 \end_layout
 
+\begin_layout Definition
+A 
+\emph on
+ring homomorphism
+\emph default
+ 
+\begin_inset Formula $f:R\to S$
+\end_inset
+
+ is a function that is a group homomorphism with respect to addition 
+\begin_inset Formula $+$
+\end_inset
+
+ and a monoid homomorphism with respect to multiplication 
+\begin_inset Formula $\cdot$
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Standard
-An element 
+\begin_inset Formula $\forall a:R$
+\end_inset
+
+,
+ 
 \begin_inset Formula $a$
 \end_inset
 
- of a ring 
-\begin_inset Formula $R$
-\end_inset
-
- is a:
+ is:
 \end_layout
 
 \begin_layout Description
@@ -1717,7 +1997,7 @@ nilpotent
 \end_layout
 
 \begin_layout Description
-idepmpotent 
+idempotent 
 \begin_inset Formula $a^{2}=aa=a,$
 \end_inset
 
@@ -1725,40 +2005,25 @@ idepmpotent
 \begin_inset Formula $\forall n\in\mathbb{N}^{*}\mid a^{n}=a$
 \end_inset
 
- and as such only 0 can be both nilpotent and idempotent.
+.
+\begin_inset Foot
+status collapsed
+
+\begin_layout Plain Layout
+As such only 0 can be both nilpotent and idempotent.
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Definition
-A homomorphism from a ring 
-\begin_inset Formula $R$
-\end_inset
-
- to a ring 
-\begin_inset Formula $S$
-\end_inset
-
- is a function 
-\begin_inset Formula $f:R\to S$
-\end_inset
-
- that preserves ring operations,
- or be both a group homomorphism over 
-\begin_inset Formula $+$
-\end_inset
-
- and a monoid homomorphism over 
-\begin_inset Formula $\cdot$
-\end_inset
-
-,
-\begin_inset Formula 
-\[
-\forall a,b\in\dom f:f(a+_{\dom f}b)=f(a)+_{\codom f}f(b)\wedge f(ab)=f(a)f(b)\wedge f(1_{\dom f})=1_{\codom f}.
-\]
-
-\end_inset
-
-
+A 
+\emph on
+field
+\emph default
+ is a commutative division ring.
 \end_layout
 
 \end_body

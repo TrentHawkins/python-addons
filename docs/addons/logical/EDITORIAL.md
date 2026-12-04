@@ -1,7 +1,63 @@
 # Paper decisions and review notes
 
-Working record, updated 2026-12-01. The manuscript is `main.lyx`; the bibliography
+Working record, updated 2026-12-04. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
+
+## Single-operation Python bridges, 2026-12-04
+
+- Use `typing.Self` for homogeneous operands and results. The semigroup
+  illustration adds only associativity; equivalence is a separate design
+  axis. Keep the mathematical treatment of congruences.
+- Treat these inline classes as implementation sketches, not library interfaces.
+  Show the monoid identity as a class method and the right-identity shortcut;
+  assume the analogous reflected shortcut and delegate other cases to the
+  inherited operation. Leave constructor coercion out of the bridge.
+- Use an instance method for inversion, and derive right division by calling
+  it on the right operand.
+
+## Logical connectives in formulas, 2026-12-02
+
+- Use prose or `\text{ and }` when joining statements for readability. Keep
+  logical symbols where their role in a formal predicate or deduction matters.
+
+## Tuple indexing and ellipses, 2026-12-02
+
+- Use `\mathbb{N}_{n}^{*} = \{1,\ldots,n\}` for the index set of an `n`-tuple,
+  including `\mathbb{N}_{0}^{*} = \varnothing`. This supersedes the zero-based
+  finite tuple convention. Use `\mathbb{Z}_{n} = \mathbb{Z}/n\mathbb{Z}` for
+  the integers modulo `n`, with `n > 0`.
+- Write mathematical ellipses as `\ldots` and keep `...` in Python listings.
+- In Algebra, write finite tuples as `(a_1,\ldots,a_n)` and use explicit
+  lower and upper bounds for finite repeated operations. Index the infinite
+  unions by `n:\mathbb{N}`.
+
+## Groups and rings, 2026-12-02
+
+- Allow the empty magma and semigroup. Require a subgroup to be nonempty
+  in both closure criteria. Use `\odot` for the abstract binary operation,
+  `\oslash` for its right division in a group, `/` for division in rings, and
+  `\circ` for function composition. Use injective and surjective homomorphism
+  in prose, and define an endomorphism using the same algebraic structure as
+  source and target.
+- State the left and right cancellation laws for semigroups and derive them
+  for groups using inversion. Use additive cancellation in the proof that
+  zero is absorbing in a ring.
+- Use rings with multiplicative identity, subrings sharing that identity, and
+  ring homomorphisms preserving it. Define a division ring via the group of
+  nonzero elements, with `0 \ne 1`, and a field via commutativity. Right division
+  in a division ring allows every numerator and requires a nonzero denominator.
+- Write the repeated monoid operation as `\bigodot\nolimits` in increasing
+  index order, with the identity as its nullary case. Use `\sum\nolimits` and
+  `\prod\nolimits` for its additive and multiplicative specializations,
+  with indices ranging from `1` to `n`.
+- Define monoid exponentiation on `\mathbb{N}\times M` by repeating one
+  element. Write `a^{\odot n}` to specify the operation and `a^n` when the
+  operation is understood. Extend exponentiation to integer exponents in a
+  group by taking the corresponding positive power of the inverse.
+- In a ring, write `ka` for exponentiation in the additive group and `a^n`
+  for exponentiation in the multiplicative monoid. The former gives integer
+  scalar multiplication, with `ka = (k1)a`. Integer multiplicative powers
+  are defined on the group of invertible elements.
 
 ## Unary and nullary Python bridges
 
@@ -51,7 +107,7 @@ is `main.bib`. This record distinguishes the author's decisions from proposals.
 ## Empty products and tuples, 2026-11-27
 
 - Separate general indexed products, finite Cartesian powers, and tuple
-  concatenation. Use `N_n` as the index set for `A^n`.
+  concatenation. The tuple indexing convention above now applies to `A^n`.
 - The empty product `A^0 = {()}` contains the unique empty indexed family,
   independently of `A`, including the empty set. Do not confuse the empty tuple
   with the singleton containing it.

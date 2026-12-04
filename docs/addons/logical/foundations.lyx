@@ -1778,22 +1778,27 @@ An indexed family is a function that has an index set
 \begin_inset Formula $I=\mathbb{B}=\{\bot,\top\}$
 \end_inset
 
- defines an ordered pair,
+ labels two entries by Boolean values,
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $I=\mathbb{N}_{n}=\{0,...,n-1\}$
+\begin_inset Formula $I=\mathbb{N}_{n}^{*}=\{1,\ldots,n\}$
 \end_inset
 
- (
-\begin_inset Formula $\forall n:\mathbb{N}$
+ for 
+\begin_inset Formula $n:\mathbb{N}$
 \end_inset
 
-) defines an 
+ defines an 
 \begin_inset Formula $n$
 \end_inset
 
-–tuple,
+–tuple.
+ The empty index set 
+\begin_inset Formula $\mathbb{N}_{0}^{*}=\varnothing$
+\end_inset
+
+ indexes the empty tuple,
 \end_layout
 
 \begin_layout Itemize
@@ -2110,14 +2115,14 @@ Informally,
 \end_inset
 
  and the set 
-\begin_inset Formula $\mathbb{N}_{n}$
+\begin_inset Formula $\mathbb{N}_{n}^{*}$
 \end_inset
 
  of the first 
 \begin_inset Formula $n$
 \end_inset
 
- natural numbers.
+ positive natural numbers.
  Also,
 \begin_inset Formula 
 \[
@@ -2313,7 +2318,7 @@ For a set
 –th Cartesian power is
 \begin_inset Formula 
 \[
-A^{n}=\prod\nolimits^{n-1}_{i=0}A.
+A^{n}=\prod\nolimits_{i:\mathbb{N}_{n}^{*}}A.
 \]
 
 \end_inset
@@ -2371,7 +2376,7 @@ A^{m}\times A^{n}\to A^{m+n}\mid(x,y)\mapsto x+y,
 \end_inset
 
 where 
-\begin_inset Formula $x+y=(x_{0},...,x_{m-1},y_{0},...,y_{n-1})$
+\begin_inset Formula $x+y=(x_{1},\ldots,x_{m},y_{1},\ldots,y_{n})$
 \end_inset
 
 .
@@ -2975,28 +2980,7 @@ is the equivalence class to which
 \end_layout
 
 \begin_layout Standard
-All elements of 
-\begin_inset Formula $X$
-\end_inset
-
- equivalent to each other are also elements of the same equivalence class.
-\begin_inset Formula 
-\[
-\forall b,c:X\mid(b\sim c\wedge[b]=[c])\vee(b\nsim c\wedge[b]\cap[c]=\varnothing)
-\]
-
-\end_inset
-
-Therefore element of 
-\begin_inset Formula $[a]$
-\end_inset
-
- can be a representative of 
-\begin_inset Formula $[a]$
-\end_inset
-
-,
- or more strongly,
+Every element of an equivalence class can serve as its representative, since
 \begin_inset Formula 
 \[
 \forall a,b:X\mid a\sim b\Longleftrightarrow[a]=[b].
@@ -3004,7 +2988,7 @@ Therefore element of
 
 \end_inset
 
-
+Distinct equivalence classes are disjoint.
 \end_layout
 
 \begin_layout Definition
@@ -3861,6 +3845,31 @@ Equivalent pairs represent the same integer.
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+For 
+\begin_inset Formula $n:\mathbb{N}\setminus\{0\}$
+\end_inset
+
+, write 
+\begin_inset Formula $\mathbb{Z}_{n}=\mathbb{Z}/n\mathbb{Z}$
+\end_inset
+
+ for the residue classes of integers modulo 
+\begin_inset Formula $n$
+\end_inset
+
+.
+ Two integers 
+\begin_inset Formula $a,b$
+\end_inset
+
+ represent the same class iff 
+\begin_inset Formula $a-b:n\mathbb{Z}$
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
