@@ -1,13 +1,19 @@
-from addons.typing.operator.nullary import AddIdentity, MulIdentity
+from addons.typing.operator.nullary import Zero, Half, Full
 
 
-class TestAddIdentity:
+class TestZero:
 
 	def test_does_not_require_addition(self):
-		assert AddIdentity.__abstractmethods__ == frozenset({"min"})
+		assert Zero.__abstractmethods__ == frozenset({"min"})
 
 
-class TestMulIdentity:
+class TestHalf:
 
 	def test_does_not_require_multiplication(self):
-		assert MulIdentity.__abstractmethods__ == frozenset({"mid"})
+		assert Half.__abstractmethods__ == frozenset({"mid"})
+
+
+class TestFull:
+
+	def test_does_not_require_parallel_addition(self):
+		assert Full.__abstractmethods__ == frozenset({"max"})

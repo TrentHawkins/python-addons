@@ -1,9 +1,9 @@
 import abc
 import typing
 
-from ..operator.nullary import AddIdentity, MulIdentity
-from ..operator.unary import Negation, Inversion
-from ..operator.binary import Difference, Division
+from ..operator.nullary import Zero
+from ..operator.unary import Negation
+from ..operator.binary import Difference
 
 
 class AddMagma(abc.ABC):
@@ -22,7 +22,7 @@ class AddCommutative(AddMagma, abc.ABC):
 		return NotImplemented
 
 
-class AddMonoid(AddMagma, AddIdentity, abc.ABC):
+class AddMonoid(AddMagma, Zero, abc.ABC):
 
 	@abc.abstractmethod
 	def __add__(self, other: typing.Self, /) -> typing.Self:
@@ -32,7 +32,7 @@ class AddMonoid(AddMagma, AddIdentity, abc.ABC):
 		return super().__add__(other)
 
 
-class AddDivision(AddMagma, AddIdentity, Difference, Negation, abc.ABC):
+class AddDivision(AddMagma, Zero, Difference, Negation, abc.ABC):
 
 	def __sub__(self, other: typing.Self, /) -> typing.Self:
 		return self + -other

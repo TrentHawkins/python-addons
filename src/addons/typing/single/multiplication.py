@@ -1,9 +1,9 @@
 import abc
 import typing
 
-from ..operator.nullary import AddIdentity, MulIdentity
-from ..operator.unary import Negation, Inversion
-from ..operator.binary import Difference, Division
+from ..operator.nullary import Half
+from ..operator.unary import Inversion
+from ..operator.binary import Division
 
 
 class MulMagma(abc.ABC):
@@ -22,7 +22,7 @@ class MulCommutative(MulMagma, abc.ABC):
 		return NotImplemented
 
 
-class MulMonoid(MulMagma, MulIdentity, abc.ABC):
+class MulMonoid(MulMagma, Half, abc.ABC):
 
 	@abc.abstractmethod
 	def __mul__(self, other: typing.Self, /) -> typing.Self:
@@ -32,7 +32,7 @@ class MulMonoid(MulMagma, MulIdentity, abc.ABC):
 		return super().__mul__(other)
 
 
-class MulDivision(MulMagma, MulIdentity, Division, Inversion, abc.ABC):
+class MulDivision(MulMagma, Half, Division, Inversion, abc.ABC):
 
 	def __truediv__(self, other: typing.Self, /) -> typing.Self:
 		return self * ~other

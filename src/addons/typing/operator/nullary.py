@@ -2,7 +2,7 @@ import abc
 import typing
 
 
-class AddIdentity(abc.ABC):
+class Zero(abc.ABC):
 
 	@classmethod
 	@abc.abstractmethod
@@ -10,9 +10,17 @@ class AddIdentity(abc.ABC):
 		...
 
 
-class MulIdentity(abc.ABC):
+class Half(abc.ABC):
 
 	@classmethod
 	@abc.abstractmethod
 	def mid(cls) -> typing.Self:
+		...
+
+
+class Full(abc.ABC):
+
+	@classmethod
+	@abc.abstractmethod
+	def max(cls) -> typing.Self:
 		...

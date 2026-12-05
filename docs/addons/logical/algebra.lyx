@@ -1691,6 +1691,10 @@ The concrete implementation must satisfy the inverse laws.
 Sets with two operations
 \end_layout
 
+\begin_layout Subsubsection
+Ring
+\end_layout
+
 \begin_layout Definition
 A 
 \emph on
@@ -1821,7 +1825,7 @@ For a tuple
  write
 \begin_inset Formula 
 \[
-\sum\nolimits^{n}_{i=1}a_{i}\qquad\text{and}\qquad\prod\nolimits^{n}_{i=1}a_{i}
+\sum\nolimits^{n}_{i=1}a_{i}\text{ and }\prod\nolimits^{n}_{i=1}a_{i}
 \]
 
 \end_inset

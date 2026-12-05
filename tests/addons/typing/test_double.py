@@ -3,7 +3,42 @@ import typing
 
 import pytest
 
-from addons.typing.double import DivisionRing, Field, Ring
+from addons.typing.double import Bimonoid, DivisionRing, Field, Ring
+from addons.typing.single.multiplication import MulGroup
+
+
+class TestBimonoid:
+
+	class Integer(Bimonoid):
+
+		def __init__(self, value: int):
+			self.value = value
+
+		@classmethod
+		def min(cls) -> typing.Self:
+			return cls(0)
+
+		@classmethod
+		def mid(cls) -> typing.Self:
+			return cls(1)
+
+		def __add__(self, other: typing.Self, /) -> typing.Self:
+			return type(self)(self.value + other.value)
+
+		def __mul__(self, other: typing.Self, /) -> typing.Self:
+			return type(self)(self.value + other.value - 1)
+
+	def test_only_the_two_operations_and_identities_are_required(self):
+		assert Bimonoid.__abstractmethods__ == frozenset({"__add__", "__mul__", "min", "mid"})
+
+	def test_independent_monoids_need_not_be_distributive_or_absorbing(self):
+		a, b, c = self.Integer(2), self.Integer(3), self.Integer(4)
+		zero, one = self.Integer.min(), self.Integer.mid()
+
+		assert (a + zero).value == (zero + a).value == a.value
+		assert (a * one).value == (one * a).value == a.value
+		assert (a * zero).value != zero.value
+		assert (a * (b + c)).value != (a * b + a * c).value
 
 
 class TestRing:
@@ -28,6 +63,7 @@ class TestRing:
 			return type(self)(self.value * other.value)
 
 	def test_requires_multiplication_and_both_identities(self):
+		assert issubclass(Ring, Bimonoid)
 		assert Ring.__abstractmethods__ == frozenset({"__mul__", "min", "mid"})
 
 	def test_inherited_addition_composes_with_multiplication(self):
@@ -42,6 +78,7 @@ class TestRing:
 class TestDivisionRing:
 
 	def test_multiplication_remains_required(self):
+		assert not issubclass(DivisionRing, MulGroup)
 		assert DivisionRing.__abstractmethods__ == frozenset({"__mul__", "min", "mid"})
 
 

@@ -1,10 +1,15 @@
 import abc
 
-from .single.addition import AddGroup
+from .single.addition import AddGroup, AddMonoid
 from .single.multiplication import MulMonoid, MulCommutative, MulDivision
 
 
-class Ring(AddGroup, MulMonoid, abc.ABC):
+class Bimonoid(AddMonoid, MulMonoid, abc.ABC):
+
+	...
+
+
+class Ring(AddGroup, Bimonoid, abc.ABC):
 
 	...
 

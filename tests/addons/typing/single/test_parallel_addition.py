@@ -2,20 +2,15 @@ from itertools import product
 import typing
 
 from addons.typing.operator.binary import Difference
+from addons.typing.operator.nullary import Full
 from addons.typing.single.addition import AddMonoid
-from addons.typing.single.parallel_addition import ParIdentity, ParMagma, ParMonoid
+from addons.typing.single.parallel_addition import ParMagma, ParMonoid
 
 
 class TestParMagma:
 
 	def test_parallel_addition_is_required(self):
 		assert ParMagma.__abstractmethods__ == frozenset({"__matmul__"})
-
-
-class TestParIdentity:
-
-	def test_does_not_require_parallel_addition(self):
-		assert ParIdentity.__abstractmethods__ == frozenset({"max"})
 
 
 class TestParMonoid:
@@ -58,6 +53,7 @@ class TestParMonoid:
 	endpoints = (Edge.min(), Edge.max())
 
 	def test_only_parallel_addition_and_its_identity_are_required(self):
+		assert issubclass(ParMonoid, Full)
 		assert ParMonoid.__abstractmethods__ == frozenset({"__matmul__", "max"})
 
 	def test_endpoints_exchange_identity_and_absorber_roles(self):

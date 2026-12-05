@@ -63,3 +63,4 @@ class TestAddGroup:
 
 		assert (a + b).value == 5
 		assert (-a).value == -2
+		assert (a + (-a)).value == ((-a) + a).value == self.Value.min().value

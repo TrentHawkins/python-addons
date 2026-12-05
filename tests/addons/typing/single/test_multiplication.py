@@ -32,6 +32,9 @@ class TestMulGroup:
 		def invert(self, /) -> typing.Self:
 			return type(self)(tuple(self.entries.index(i) for i in range(3)))
 
+	def test_identity_is_required_without_picking_a_cycle_hook(self):
+		assert MulGroup.__abstractmethods__ == frozenset({"mid"})
+
 	@pytest.mark.parametrize("hooks", (
 		pytest.param({"__truediv__": Permutation.divide}, id = "division"),
 		pytest.param({"__mul__": Permutation.multiply, "__truediv__": Permutation.divide}, id = "product-division"),
@@ -48,3 +51,4 @@ class TestMulGroup:
 		assert (a / b).entries == (2, 1, 0)
 		assert (~b).entries == (2, 0, 1)
 		assert (a * e).entries == (e * a).entries == a.entries
+		assert (b * (~b)).entries == ((~b) * b).entries == e.entries

@@ -2,6 +2,9 @@ import abc
 import typing
 
 
+from ..operator.nullary import Full
+
+
 class ParMagma(abc.ABC):
 
 	@abc.abstractmethod
@@ -18,15 +21,7 @@ class ParCommutative(ParMagma, abc.ABC):
 		return NotImplemented
 
 
-class ParIdentity(abc.ABC):
-
-	@classmethod
-	@abc.abstractmethod
-	def max(cls) -> typing.Self:
-		...
-
-
-class ParMonoid(ParMagma, ParIdentity, abc.ABC):
+class ParMonoid(ParMagma, Full, abc.ABC):
 
 	@abc.abstractmethod
 	def __matmul__(self, other: typing.Self, /) -> typing.Self:
