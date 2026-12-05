@@ -22,7 +22,12 @@ class AddCommutative(AddMagma, abc.ABC):
 		return NotImplemented
 
 
-class AddMonoid(AddMagma, Zero, abc.ABC):
+class AddSemigroup(AddMagma, abc.ABC):
+
+	...
+
+
+class AddMonoid(AddSemigroup, Zero, abc.ABC):
 
 	@abc.abstractmethod
 	def __add__(self, other: typing.Self, /) -> typing.Self:
@@ -30,6 +35,11 @@ class AddMonoid(AddMagma, Zero, abc.ABC):
 			return self
 
 		return super().__add__(other)
+
+
+class AddInvolution(Negation, abc.ABC):
+
+	...
 
 
 class AddDivision(AddMagma, Zero, Difference, Negation, abc.ABC):
@@ -41,7 +51,7 @@ class AddDivision(AddMagma, Zero, Difference, Negation, abc.ABC):
 		return self.min() - self
 
 
-class AddGroup(AddMonoid, AddDivision, abc.ABC):
+class AddGroup(AddMonoid, AddDivision, AddInvolution, abc.ABC):
 
 	def __add__(self, other: typing.Self, /) -> typing.Self:
 		return self - -other

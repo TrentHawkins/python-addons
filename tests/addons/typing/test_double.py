@@ -3,8 +3,9 @@ import typing
 
 import pytest
 
-from addons.typing.double import Bimonoid, DivisionRing, Field, Ring
-from addons.typing.single.multiplication import MulGroup
+from addons.typing.double import Bimonoid, DivisionRing, Field, Ring, Semiring
+from addons.typing.single.addition import AddInvolution
+from addons.typing.single.multiplication import MulGroup, MulInvolution
 
 
 class TestBimonoid:
@@ -41,6 +42,48 @@ class TestBimonoid:
 		assert (a * (b + c)).value != (a * b + a * c).value
 
 
+class TestSemiring:
+
+	class Natural(Semiring):
+
+		def __init__(self, value: int):
+			if value < 0:
+				raise ValueError(value)
+
+			self.value = value
+
+		@classmethod
+		def min(cls) -> typing.Self:
+			return cls(0)
+
+		@classmethod
+		def mid(cls) -> typing.Self:
+			return cls(1)
+
+		def __add__(self, other: typing.Self, /) -> typing.Self:
+			return type(self)(self.value + other.value)
+
+		def __mul__(self, other: typing.Self, /) -> typing.Self:
+			return type(self)(self.value * other.value)
+
+	def test_only_the_two_operations_and_identities_are_required(self):
+		assert issubclass(Semiring, Bimonoid)
+		assert Semiring.__abstractmethods__ == frozenset({"__add__", "__mul__", "min", "mid"})
+
+	def test_addition_is_commutative_and_its_identity_absorbs_multiplication(self):
+		a, b = self.Natural(2), self.Natural(3)
+		zero = self.Natural.min()
+
+		assert (a + b).value == (b + a).value == 5
+		assert (a * zero).value == (zero * a).value == zero.value
+
+	def test_multiplication_distributes_on_both_sides(self):
+		a, b, c = self.Natural(2), self.Natural(3), self.Natural(4)
+
+		assert (a * (b + c)).value == (a * b + a * c).value == 14
+		assert ((a + b) * c).value == (a * c + b * c).value == 20
+
+
 class TestRing:
 
 	class Integer(Ring):
@@ -63,7 +106,7 @@ class TestRing:
 			return type(self)(self.value * other.value)
 
 	def test_requires_multiplication_and_both_identities(self):
-		assert issubclass(Ring, Bimonoid)
+		assert issubclass(Ring, Semiring)
 		assert Ring.__abstractmethods__ == frozenset({"__mul__", "min", "mid"})
 
 	def test_inherited_addition_composes_with_multiplication(self):
@@ -115,6 +158,10 @@ class TestField:
 
 	def test_multiplication_remains_required(self):
 		assert Field.__abstractmethods__ == frozenset({"__mul__", "min", "mid"})
+
+	def test_only_additive_inversion_is_total(self):
+		assert issubclass(Field, AddInvolution)
+		assert not issubclass(Field, MulInvolution)
 
 	@pytest.mark.parametrize("cls", (ByInverse, ByDivision))
 	def test_division_and_reciprocal_can_ground_each_other(self, cls: type[Rational]):

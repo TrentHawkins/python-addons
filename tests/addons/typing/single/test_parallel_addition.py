@@ -4,13 +4,20 @@ import typing
 from addons.typing.operator.binary import Difference
 from addons.typing.operator.nullary import Full
 from addons.typing.single.addition import AddMonoid
-from addons.typing.single.parallel_addition import ParMagma, ParMonoid
+from addons.typing.single.parallel_addition import ParMagma, ParMonoid, ParSemigroup
 
 
 class TestParMagma:
 
 	def test_parallel_addition_is_required(self):
 		assert ParMagma.__abstractmethods__ == frozenset({"__matmul__"})
+
+
+class TestParSemigroup:
+
+	def test_associativity_adds_no_required_methods(self):
+		assert issubclass(ParSemigroup, ParMagma)
+		assert ParSemigroup.__abstractmethods__ == frozenset({"__matmul__"})
 
 
 class TestParMonoid:
@@ -53,6 +60,7 @@ class TestParMonoid:
 	endpoints = (Edge.min(), Edge.max())
 
 	def test_only_parallel_addition_and_its_identity_are_required(self):
+		assert issubclass(ParMonoid, ParSemigroup)
 		assert issubclass(ParMonoid, Full)
 		assert ParMonoid.__abstractmethods__ == frozenset({"__matmul__", "max"})
 

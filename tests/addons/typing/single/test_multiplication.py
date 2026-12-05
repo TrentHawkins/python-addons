@@ -2,7 +2,29 @@ import typing
 
 import pytest
 
-from addons.typing.single.multiplication import MulDivision, MulGroup, MulMonoid
+from addons.typing.operator.unary import Inversion
+from addons.typing.single.multiplication import MulDivision, MulGroup, MulInvolution, MulMagma, MulMonoid, MulSemigroup
+
+
+class TestMulSemigroup:
+
+	def test_associativity_adds_no_required_methods(self):
+		assert issubclass(MulSemigroup, MulMagma)
+		assert MulSemigroup.__abstractmethods__ == frozenset({"__mul__"})
+
+
+class TestMulMonoid:
+
+	def test_multiplication_and_identity_are_required(self):
+		assert issubclass(MulMonoid, MulSemigroup)
+		assert MulMonoid.__abstractmethods__ == frozenset({"__mul__", "mid"})
+
+
+class TestMulInvolution:
+
+	def test_only_inversion_is_required(self):
+		assert issubclass(MulInvolution, Inversion)
+		assert MulInvolution.__abstractmethods__ == frozenset({"__invert__"})
 
 
 class TestMulDivision:
@@ -10,6 +32,7 @@ class TestMulDivision:
 	def test_multiplication_and_identity_remain_required(self):
 		assert MulDivision.__abstractmethods__ == frozenset({"__mul__", "mid"})
 		assert not issubclass(MulDivision, MulMonoid)
+		assert not issubclass(MulDivision, MulInvolution)
 
 
 class TestMulGroup:
@@ -33,6 +56,7 @@ class TestMulGroup:
 			return type(self)(tuple(self.entries.index(i) for i in range(3)))
 
 	def test_identity_is_required_without_picking_a_cycle_hook(self):
+		assert issubclass(MulGroup, MulInvolution)
 		assert MulGroup.__abstractmethods__ == frozenset({"mid"})
 
 	@pytest.mark.parametrize("hooks", (
@@ -50,5 +74,6 @@ class TestMulGroup:
 		assert (b * a).entries == (2, 1, 0)
 		assert (a / b).entries == (2, 1, 0)
 		assert (~b).entries == (2, 0, 1)
+		assert (~(~b)).entries == b.entries
 		assert (a * e).entries == (e * a).entries == a.entries
 		assert (b * (~b)).entries == ((~b) * b).entries == e.entries

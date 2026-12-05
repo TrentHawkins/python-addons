@@ -22,7 +22,12 @@ class MulCommutative(MulMagma, abc.ABC):
 		return NotImplemented
 
 
-class MulMonoid(MulMagma, Half, abc.ABC):
+class MulSemigroup(MulMagma, abc.ABC):
+
+	...
+
+
+class MulMonoid(MulSemigroup, Half, abc.ABC):
 
 	@abc.abstractmethod
 	def __mul__(self, other: typing.Self, /) -> typing.Self:
@@ -30,6 +35,11 @@ class MulMonoid(MulMagma, Half, abc.ABC):
 			return self
 
 		return super().__mul__(other)
+
+
+class MulInvolution(Inversion, abc.ABC):
+
+	...
 
 
 class MulDivision(MulMagma, Half, Division, Inversion, abc.ABC):
@@ -41,7 +51,7 @@ class MulDivision(MulMagma, Half, Division, Inversion, abc.ABC):
 		return self.mid() / self
 
 
-class MulGroup(MulMonoid, MulDivision, abc.ABC):
+class MulGroup(MulMonoid, MulDivision, MulInvolution, abc.ABC):
 
 	def __mul__(self, other: typing.Self, /) -> typing.Self:
 		return self / ~other

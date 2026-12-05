@@ -9,7 +9,12 @@ class Bimonoid(AddMonoid, MulMonoid, abc.ABC):
 	...
 
 
-class Ring(AddGroup, Bimonoid, abc.ABC):
+class Semiring(Bimonoid, abc.ABC):
+
+	...
+
+
+class Ring(AddGroup, Semiring, abc.ABC):
 
 	...
 
