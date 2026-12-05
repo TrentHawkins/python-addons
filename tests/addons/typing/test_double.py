@@ -3,7 +3,7 @@ import typing
 
 import pytest
 
-from addons.typing.operator.double import DivisionRing, Field, Ring
+from addons.typing.double import DivisionRing, Field, Ring
 
 
 class TestRing:
