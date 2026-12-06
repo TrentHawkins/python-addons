@@ -1,7 +1,7 @@
 import typing
 
 from addons.typing.operator.unary import Negation
-from addons.typing.single.addition import AddCommutative, AddDivision, AddGroup, AddInvolution, AddMagma, AddMonoid, AddSemigroup
+from addons.typing.single.addition import AddCommutative, AddDivision, AddGroup, AddInvolution, AddMagma, AddMonoid, AddSemiGroup
 
 
 class TestAddMagma:
@@ -13,8 +13,8 @@ class TestAddMagma:
 class TestAddSemigroup:
 
 	def test_associativity_adds_no_required_methods(self):
-		assert issubclass(AddSemigroup, AddMagma)
-		assert AddSemigroup.__abstractmethods__ == frozenset({"__add__"})
+		assert issubclass(AddSemiGroup, AddMagma)
+		assert AddSemiGroup.__abstractmethods__ == frozenset({"__add__"})
 
 
 class TestAddMonoid:
@@ -32,7 +32,7 @@ class TestAddMonoid:
 			return cls(frozenset())
 
 	def test_addition_and_identity_are_required(self):
-		assert issubclass(AddMonoid, AddSemigroup)
+		assert issubclass(AddMonoid, AddSemiGroup)
 		assert AddMonoid.__abstractmethods__ == frozenset({"__add__", "min"})
 
 	def test_sum_with_explicit_identity(self):

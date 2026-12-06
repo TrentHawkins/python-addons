@@ -22,12 +22,12 @@ class MulCommutative(MulMagma, abc.ABC):
 		return NotImplemented
 
 
-class MulSemigroup(MulMagma, abc.ABC):
+class MulSemiGroup(MulMagma, abc.ABC):
 
 	...
 
 
-class MulMonoid(MulSemigroup, Half, abc.ABC):
+class MulMonoid(MulSemiGroup, Half, abc.ABC):
 
 	@abc.abstractmethod
 	def __mul__(self, other: typing.Self, /) -> typing.Self:

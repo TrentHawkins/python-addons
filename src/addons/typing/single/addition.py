@@ -22,12 +22,12 @@ class AddCommutative(AddMagma, abc.ABC):
 		return NotImplemented
 
 
-class AddSemigroup(AddMagma, abc.ABC):
+class AddSemiGroup(AddMagma, abc.ABC):
 
 	...
 
 
-class AddMonoid(AddSemigroup, Zero, abc.ABC):
+class AddMonoid(AddSemiGroup, Zero, abc.ABC):
 
 	@abc.abstractmethod
 	def __add__(self, other: typing.Self, /) -> typing.Self:

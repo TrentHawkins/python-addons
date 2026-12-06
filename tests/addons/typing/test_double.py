@@ -1,19 +1,22 @@
 from fractions import Fraction
+from itertools import product
 import typing
 
 import pytest
 
-from addons.typing.double import Bimonoid, DivisionRing, Field, Ring, Semiring
+from addons.typing.double import StrongBiMonoid, DivisionRing, Field, Ring, SemiRing
 from addons.typing.single.addition import AddInvolution
 from addons.typing.single.multiplication import MulGroup, MulInvolution
 
 
-class TestBimonoid:
+class TestStrongBiMonoid:
 
-	class Integer(Bimonoid):
+	class Residue(StrongBiMonoid):
+
+		"""Maximum as addition, with multiplication modulo three."""
 
 		def __init__(self, value: int):
-			self.value = value
+			self.value = value % 3
 
 		@classmethod
 		def min(cls) -> typing.Self:
@@ -24,27 +27,40 @@ class TestBimonoid:
 			return cls(1)
 
 		def __add__(self, other: typing.Self, /) -> typing.Self:
-			return type(self)(self.value + other.value)
+			return type(self)(max(self.value, other.value))
 
 		def __mul__(self, other: typing.Self, /) -> typing.Self:
-			return type(self)(self.value + other.value - 1)
+			return type(self)(self.value * other.value)
+
+	residues = tuple(map(Residue, range(3)))
 
 	def test_only_the_two_operations_and_identities_are_required(self):
-		assert Bimonoid.__abstractmethods__ == frozenset({"__add__", "__mul__", "min", "mid"})
+		assert StrongBiMonoid.__abstractmethods__ == frozenset({"__add__", "__mul__", "min", "mid"})
 
-	def test_independent_monoids_need_not_be_distributive_or_absorbing(self):
-		a, b, c = self.Integer(2), self.Integer(3), self.Integer(4)
-		zero, one = self.Integer.min(), self.Integer.mid()
+	def test_identities_and_zero_absorption(self):
+		zero, one = self.Residue.min(), self.Residue.mid()
 
-		assert (a + zero).value == (zero + a).value == a.value
-		assert (a * one).value == (one * a).value == a.value
-		assert (a * zero).value != zero.value
-		assert (a * (b + c)).value != (a * b + a * c).value
+		for a in self.residues:
+			assert (a + zero).value == (zero + a).value == a.value
+			assert (a * one).value == (one * a).value == a.value
+			assert (a * zero).value == (zero * a).value == zero.value
+
+	def test_both_operations_are_associative_and_addition_is_commutative(self):
+		for a, b, c in product(self.residues, repeat = 3):
+			assert ((a + b) + c).value == (a + (b + c)).value
+			assert ((a * b) * c).value == (a * (b * c)).value
+			assert (a + b).value == (b + a).value
+
+	def test_multiplication_need_not_distribute_over_addition(self):
+		_, one, two = self.residues
+
+		assert (two * (one + two)).value == 1
+		assert (two * one + two * two).value == 2
 
 
 class TestSemiring:
 
-	class Natural(Semiring):
+	class Natural(SemiRing):
 
 		def __init__(self, value: int):
 			if value < 0:
@@ -67,8 +83,8 @@ class TestSemiring:
 			return type(self)(self.value * other.value)
 
 	def test_only_the_two_operations_and_identities_are_required(self):
-		assert issubclass(Semiring, Bimonoid)
-		assert Semiring.__abstractmethods__ == frozenset({"__add__", "__mul__", "min", "mid"})
+		assert issubclass(SemiRing, StrongBiMonoid)
+		assert SemiRing.__abstractmethods__ == frozenset({"__add__", "__mul__", "min", "mid"})
 
 	def test_addition_is_commutative_and_its_identity_absorbs_multiplication(self):
 		a, b = self.Natural(2), self.Natural(3)
@@ -106,7 +122,7 @@ class TestRing:
 			return type(self)(self.value * other.value)
 
 	def test_requires_multiplication_and_both_identities(self):
-		assert issubclass(Ring, Semiring)
+		assert issubclass(Ring, SemiRing)
 		assert Ring.__abstractmethods__ == frozenset({"__mul__", "min", "mid"})
 
 	def test_inherited_addition_composes_with_multiplication(self):

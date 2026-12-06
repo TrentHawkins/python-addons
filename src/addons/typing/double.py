@@ -4,17 +4,17 @@ from .single.addition import AddGroup, AddMonoid
 from .single.multiplication import MulMonoid, MulCommutative, MulDivision
 
 
-class Bimonoid(AddMonoid, MulMonoid, abc.ABC):
+class StrongBiMonoid(AddMonoid, MulMonoid, abc.ABC):
 
 	...
 
 
-class Semiring(Bimonoid, abc.ABC):
+class SemiRing(StrongBiMonoid, abc.ABC):
 
 	...
 
 
-class Ring(AddGroup, Semiring, abc.ABC):
+class Ring(AddGroup, SemiRing, abc.ABC):
 
 	...
 

@@ -3,20 +3,20 @@ import typing
 import pytest
 
 from addons.typing.operator.unary import Inversion
-from addons.typing.single.multiplication import MulDivision, MulGroup, MulInvolution, MulMagma, MulMonoid, MulSemigroup
+from addons.typing.single.multiplication import MulDivision, MulGroup, MulInvolution, MulMagma, MulMonoid, MulSemiGroup
 
 
 class TestMulSemigroup:
 
 	def test_associativity_adds_no_required_methods(self):
-		assert issubclass(MulSemigroup, MulMagma)
-		assert MulSemigroup.__abstractmethods__ == frozenset({"__mul__"})
+		assert issubclass(MulSemiGroup, MulMagma)
+		assert MulSemiGroup.__abstractmethods__ == frozenset({"__mul__"})
 
 
 class TestMulMonoid:
 
 	def test_multiplication_and_identity_are_required(self):
-		assert issubclass(MulMonoid, MulSemigroup)
+		assert issubclass(MulMonoid, MulSemiGroup)
 		assert MulMonoid.__abstractmethods__ == frozenset({"__mul__", "mid"})
 
 

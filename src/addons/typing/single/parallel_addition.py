@@ -21,12 +21,12 @@ class ParCommutative(ParMagma, abc.ABC):
 		return NotImplemented
 
 
-class ParSemigroup(ParMagma, abc.ABC):
+class ParSemiGroup(ParMagma, abc.ABC):
 
 	...
 
 
-class ParMonoid(ParSemigroup, Full, abc.ABC):
+class ParMonoid(ParSemiGroup, Full, abc.ABC):
 
 	@abc.abstractmethod
 	def __matmul__(self, other: typing.Self, /) -> typing.Self:
