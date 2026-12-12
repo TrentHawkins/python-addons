@@ -1,7 +1,17 @@
 # Paper decisions and review notes
 
-Working record, updated 2026-12-04. The manuscript is `main.lyx`; the bibliography
+Working record, updated 2026-12-07. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
+
+## Relation-law table, 2026-12-07
+
+- Separate the law and condition reference table from the relation-type matrix.
+  Keep the same property names and order in both. In the matrix, a filled bullet
+  marks a chosen defining axiom, an open circle marks a consequence of those
+  axioms, and a blank means the law is not guaranteed.
+- Use prose-only captions. Put the legend beneath the matrix only, where the
+  function columns are described as maps with the same set as domain and
+  codomain.
 
 ## Single-operation Python bridges, 2026-12-04
 
