@@ -1,4 +1,5 @@
 import abc
+import typing
 
 from . import Equivalence
 
@@ -17,3 +18,12 @@ class Total(Partial, abc.ABC):
 
 	def __lt__(self, other: Total, /) -> bool: return not self >= other
 	def __gt__(self, other: Total, /) -> bool: return not self <= other
+
+
+	@classmethod
+	def max(cls) -> typing.Self:
+		...
+
+	@classmethod
+	def min(cls) -> typing.Self:
+		...

@@ -1,7 +1,14 @@
 # Paper decisions and review notes
 
-Working record, updated 2026-12-07. The manuscript is `main.lyx`; the bibliography
+Working record, updated 2026-12-14. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
+
+## Set membership notation, 2026-12-14
+
+- Use `\in` and `\notin` for membership and nonmembership throughout, including
+  quantified ranges and indices. This supersedes the earlier membership colon;
+  keep the colon in function signatures.
+- Leave the existing `\mid` separators unchanged in this pass.
 
 ## Relation-law table, 2026-12-07
 

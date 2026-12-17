@@ -178,7 +178,7 @@ Given a set
 
 \begin_layout Standard
 The statement 
-\begin_inset Formula $(x,y):\boxempty$
+\begin_inset Formula $(x,y)\in\boxempty$
 \end_inset
 
  reads in infix notation as 
@@ -225,7 +225,7 @@ The statement
  defined by
 \begin_inset Formula 
 \[
-\forall x,y:R\mid x\boxslash y=\neg(x\boxempty y)\text{ or }\boxslash=\neg\mathord{\boxempty}.
+\forall x,y\in R\mid x\boxslash y=\neg(x\boxempty y)\text{ or }\boxslash=\neg\mathord{\boxempty}.
 \]
 
 \end_inset
@@ -331,7 +331,7 @@ reflexive
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x:R\mid x\boxempty x.$
+\begin_inset Formula $\forall x\in R\mid x\boxempty x.$
 \end_inset
 
 
@@ -354,7 +354,7 @@ irreflexive/strict
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x:R\mid x\boxslash x.$
+\begin_inset Formula $\forall x\in R\mid x\boxslash x.$
 \end_inset
 
 
@@ -377,7 +377,7 @@ symmetric
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x,y:R\mid x\boxempty y\Longrightarrow y\boxempty x.$
+\begin_inset Formula $\forall x,y\in R\mid x\boxempty y\Longrightarrow y\boxempty x.$
 \end_inset
 
 
@@ -400,7 +400,7 @@ asymmetric
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x,y:R\mid x\boxempty y\Longrightarrow y\boxslash x.$
+\begin_inset Formula $\forall x,y\in R\mid x\boxempty y\Longrightarrow y\boxslash x.$
 \end_inset
 
 
@@ -423,7 +423,7 @@ antisymmetric
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x,y:R\mid x\boxempty y\wedge y\boxempty x\Longrightarrow x=y.$
+\begin_inset Formula $\forall x,y\in R\mid x\boxempty y\wedge y\boxempty x\Longrightarrow x=y.$
 \end_inset
 
 
@@ -446,7 +446,7 @@ connected
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x,y:R\mid x\neq y\Longrightarrow x\boxempty y\vee y\boxempty x.$
+\begin_inset Formula $\forall x,y\in R\mid x\neq y\Longrightarrow x\boxempty y\vee y\boxempty x.$
 \end_inset
 
 
@@ -469,7 +469,7 @@ strongly connected
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x,y:R\mid x\boxempty y\vee y\boxempty x.$
+\begin_inset Formula $\forall x,y\in R\mid x\boxempty y\vee y\boxempty x.$
 \end_inset
 
 
@@ -492,7 +492,7 @@ transitive
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x,y,z:R\mid x\boxempty y\wedge y\boxempty z\Longrightarrow x\boxempty z.$
+\begin_inset Formula $\forall x,y,z\in R\mid x\boxempty y\wedge y\boxempty z\Longrightarrow x\boxempty z.$
 \end_inset
 
 
@@ -515,7 +515,7 @@ comparative
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x,y,z:R\mid x\boxempty z\Longrightarrow x\boxempty y\vee y\boxempty z.$
+\begin_inset Formula $\forall x,y,z\in R\mid x\boxempty z\Longrightarrow x\boxempty y\vee y\boxempty z.$
 \end_inset
 
 
@@ -538,7 +538,7 @@ injective
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x,y,z:R\mid x\boxempty z\wedge y\boxempty z\Longrightarrow x=y.$
+\begin_inset Formula $\forall x,y,z\in R\mid x\boxempty z\wedge y\boxempty z\Longrightarrow x=y.$
 \end_inset
 
 
@@ -561,7 +561,7 @@ functional/univalent
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x,y,z:R\mid x\boxempty y\wedge x\boxempty z\Longrightarrow y=z.$
+\begin_inset Formula $\forall x,y,z\in R\mid x\boxempty y\wedge x\boxempty z\Longrightarrow y=z.$
 \end_inset
 
 
@@ -584,7 +584,7 @@ serial/left-total
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall x:R\mid\exists y:R\mid x\boxempty y.$
+\begin_inset Formula $\forall x\in R\mid\exists y\in R\mid x\boxempty y.$
 \end_inset
 
 
@@ -607,7 +607,7 @@ surjective/onto
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall y:R\mid\exists x:R\mid x\boxempty y.$
+\begin_inset Formula $\forall y\in R\mid\exists x\in R\mid x\boxempty y.$
 \end_inset
 
 
@@ -721,6 +721,12 @@ Equivalence relation
 \end_layout
 
 \begin_layout Definition
+\begin_inset CommandInset label
+LatexCommand label
+name "def:equivalence-relation"
+
+\end_inset
+
 An 
 \emph on
 equivalence relation
@@ -729,11 +735,11 @@ equivalence relation
 \begin_inset Formula $\mathord{\sim}$
 \end_inset
 
- is a binary relation on a set 
+ on a set 
 \begin_inset Formula $E$
 \end_inset
 
- that is 
+ is a binary relation that is 
 \emph on
 reflexive
 \emph default
@@ -810,13 +816,13 @@ Given an equivalence relation
 \end_inset
 
  and 
-\begin_inset Formula $\forall x:E$
+\begin_inset Formula $\forall x\in E$
 \end_inset
 
 ,
 \begin_inset Formula 
 \[
-[x]=\{a:E\mid a\sim x\}\subseteq E
+[x]=\{a\in E\mid a\sim x\}\subseteq E
 \]
 
 \end_inset
@@ -833,15 +839,15 @@ Every element of an equivalence class can serve as its representative,
  since
 \begin_inset Formula 
 \[
-\forall x,y:E\mid x\sim y\Longleftrightarrow[x]=[y].
+\forall x,y\in E\mid x\sim y\Longleftrightarrow[x]=[y].
 \]
 
 \end_inset
 
-Distinct equivalence classes are disjoint,
+Distinct equivalence classes are therefore disjoint,
 \begin_inset Formula 
 \[
-\forall x,y:E\mid[x]=[y]\vee[x]\cap[y]=\varnothing.
+\forall x,y\in E\mid[x]=[y]\vee[x]\cap[y]=\varnothing.
 \]
 
 \end_inset
@@ -891,7 +897,7 @@ the elements of
 
  are pairwise disjoint,
  or 
-\begin_inset Formula $\forall A,B:\mathcal{S}\mid A\neq B\Longrightarrow A\cap B=\varnothing,$
+\begin_inset Formula $\forall A,B\in\mathcal{S}\mid A\neq B\Longrightarrow A\cap B=\varnothing,$
 \end_inset
 
 
@@ -915,7 +921,7 @@ and their union is
 \end_layout
 
 \begin_layout Standard
-The fundamental theorem of equivalence relations state that an equivalence relation 
+The fundamental theorem of equivalence relations states that an equivalence relation 
 \begin_inset Formula $\sim$
 \end_inset
 
@@ -943,7 +949,7 @@ The set of all equivalence classes of
  denoted 
 \begin_inset Formula 
 \[
-E/\mathord{\sim}=\{[x]\mid x:E\},
+E/\mathord{\sim}=\{[x]\mid x\in E\},
 \]
 
 \end_inset
@@ -991,8 +997,12 @@ tuple "list"
 \end_inset
 
 ,
- 
+ an equivalence relation 
 \begin_inset Formula $\sim$
+\end_inset
+
+ on 
+\begin_inset Formula $E$
 \end_inset
 
  induces 
@@ -1006,7 +1016,7 @@ tuple "list"
 ,
 \begin_inset Formula 
 \[
-\forall x,y:E\mid x\sim y\Longleftrightarrow[x]=[y].
+\forall x,y\in E\mid x\sim y\Longleftrightarrow[x]=[y].
 \]
 
 \end_inset
@@ -1019,11 +1029,7 @@ Equality
 \begin_inset Formula $=$
 \end_inset
 
- is a trivial equivalence relation that partitions a set 
-\begin_inset Formula $X$
-\end_inset
-
- to its elements (as singletons),
+ is a trivial equivalence relation that partitions a set to its elements (as singletons),
  as,
  by definition,
  every element in a set equals no other element in it.
@@ -1141,12 +1147,73 @@ Order
 Partial
 \end_layout
 
+\begin_layout Definition
+\begin_inset CommandInset label
+LatexCommand label
+name "def:preorder"
+
+\end_inset
+
+A 
+\emph on
+preorder
+\emph default
+ on a set 
+\begin_inset Formula $O$
+\end_inset
+
+ is a binary relation 
+\begin_inset Formula $\lesssim$
+\end_inset
+
+ that is 
+\emph on
+reflexive
+\emph default
+ and 
+\emph on
+transitive
+\emph default
+.
+\end_layout
+
 \begin_layout Standard
-The word partial is used to indicate that not every pair of elements needs to be comparable;
- that is,
- there may be pairs for which neither element precedes the other.
- Partial orders thus generalize total orders,
- in which every pair is comparable.
+Interestingly,
+ by 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "def:equivalence-relation,def:preorder"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+,
+ an equivalence relation is a symmetric preorder.
+ A preorder 
+\begin_inset Formula $\lesssim$
+\end_inset
+
+ induces an equivalence relation 
+\begin_inset Formula $\sim$
+\end_inset
+
+ on 
+\begin_inset Formula $O$
+\end_inset
+
+ by
+\begin_inset Formula 
+\[
+\forall a,b\in O\mid a\sim b\Longleftrightarrow a\lesssim b\wedge b\lesssim a.
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Definition
@@ -1154,44 +1221,22 @@ A
 \emph on
 partial order
 \emph default
+ on a set 
+\begin_inset Formula $O$
+\end_inset
+
+ is an 
+\emph on
+antisymmetric
+\emph default
  
-\begin_inset Formula $\mathord{\leq}$
-\end_inset
-
- is a binary relation on a set 
-\begin_inset Formula $X$
-\end_inset
-
- that is:
+\emph on
+preorder
+\emph default
+.
 \end_layout
 
-\begin_deeper
-\begin_layout Description
-reflexive 
-\begin_inset Formula $\forall a:X\mid a\leq a,$
-\end_inset
-
-
-\end_layout
-
-\begin_layout Description
-antisymmetric 
-\begin_inset Formula $\forall a,b:X\mid a\leq b\wedge b\leq a\Longrightarrow a=b,$
-\end_inset
-
-
-\end_layout
-
-\begin_layout Description
-transitive 
-\begin_inset Formula $\forall a,b,c:X\mid a\leq b\wedge b\leq c\Longrightarrow a\leq c.$
-\end_inset
-
-
-\end_layout
-
-\end_deeper
-\begin_layout Standard
+\begin_layout Definition
 A 
 \emph on
 partially ordered set
@@ -1208,22 +1253,12 @@ poset
 \end_layout
 
 \begin_layout Standard
-Let 
-\begin_inset Formula $R$
-\end_inset
-
- be a set of representatives equipped with an equivalence relation 
-\begin_inset Formula $\sim$
-\end_inset
-
-.
- A reflexive,
- transitive relation 
+A preorder 
 \begin_inset Formula $\lesssim$
 \end_inset
 
  on 
-\begin_inset Formula $R$
+\begin_inset Formula $O$
 \end_inset
 
  induces a partial order 
@@ -1231,45 +1266,20 @@ Let
 \end_inset
 
  on 
-\begin_inset Formula $X=R/\mathord{\sim}$
+\begin_inset Formula $O/\mathord{\sim}$
 \end_inset
 
- provided
+ by
 \begin_inset Formula 
 \[
-\forall a,b:R\mid a\sim b\Longleftrightarrow a\lesssim b\wedge b\lesssim a.
-\]
-
-\end_inset
-
-The quotient order is defined by
-\begin_inset Formula 
-\[
-\forall a,b:R\mid[a]\leq[b]\Longleftrightarrow a\lesssim b.
+\forall a,b\in O\mid[a]\leq[b]\Longleftrightarrow a\lesssim b.
 \]
 
 \end_inset
 
 This order is independent of representatives.
- When 
-\begin_inset Formula $\sim$
-\end_inset
-
- is equality on 
-\begin_inset Formula $R$
-\end_inset
-
-,
- the quotient identifies with 
-\begin_inset Formula $R$
-\end_inset
-
- itself.
-\end_layout
-
-\begin_layout Standard
-We use one partial–order interface on representatives,
- with equivalence as equality of the represented values.
+ Naturally,
+ the induced equivalence relation becomes equality.
 \end_layout
 
 \begin_layout Definition
@@ -1281,37 +1291,31 @@ strict partial order
 \begin_inset Formula $<$
 \end_inset
 
- is a binary relation on 
-\begin_inset Formula $X$
+ on a set 
+\begin_inset Formula $O$
 \end_inset
 
- that is:
+ is a binary relation that is 
+\emph on
+irreflexive
+\emph default
+ and 
+\emph on
+transitive
+\emph default
+.
 \end_layout
 
-\begin_deeper
-\begin_layout Description
-irreflexive 
-\begin_inset Formula $\forall a:X\mid a\nless a,$
-\end_inset
-
-
+\begin_layout Standard
+Given
 \end_layout
 
-\begin_layout Description
-transitive 
-\begin_inset Formula $\forall a,b,c:X\mid a<b\wedge b<c\Longrightarrow a<c.$
-\end_inset
-
-
-\end_layout
-
-\end_deeper
 \begin_layout Standard
 For the quotient order above,
  strict comparison is given by
 \begin_inset Formula 
 \[
-\forall a,b:R\mid[a]<[b]\Longleftrightarrow a\lesssim b\wedge a\nsim b.
+\forall a,b\in R\mid[a]<[b]\Longleftrightarrow a\lesssim b\wedge a\nsim b.
 \]
 
 \end_inset
@@ -1425,7 +1429,7 @@ strongly
 \end_inset
 
 connected 
-\begin_inset Formula $\forall a,b:X\mid a\leq b\vee b\leq a.$
+\begin_inset Formula $\forall a,b\in X\mid a\leq b\vee b\leq a.$
 \end_inset
 
 
@@ -1457,7 +1461,7 @@ strict total order
 \begin_deeper
 \begin_layout Description
 connected 
-\begin_inset Formula $\forall a,b:X\mid a\neq b\Longrightarrow a<b\vee b<a.$
+\begin_inset Formula $\forall a,b\in X\mid a\neq b\Longrightarrow a<b\vee b<a.$
 \end_inset
 
 
@@ -1480,7 +1484,7 @@ A total order
  by
 \begin_inset Formula 
 \[
-\forall a,b:X\mid a<b\Longleftrightarrow a\leq b\wedge a\neq b\Longleftrightarrow\neg(b\leq a).
+\forall a,b\in X\mid a<b\Longleftrightarrow a\leq b\wedge a\neq b\Longleftrightarrow\neg(b\leq a).
 \]
 
 \end_inset
@@ -1555,11 +1559,11 @@ A poset can have at most one greatest and one least element:
 \begin_deeper
 \begin_layout Itemize
 An element 
-\begin_inset Formula $\max X:X$
+\begin_inset Formula $\max X\in X$
 \end_inset
 
  is the greatest element iff 
-\begin_inset Formula $\forall a:X\mid a\leq\max X,$
+\begin_inset Formula $\forall a\in X\mid a\leq\max X,$
 \end_inset
 
 
@@ -1567,11 +1571,11 @@ An element
 
 \begin_layout Itemize
 An element 
-\begin_inset Formula $\min X:X$
+\begin_inset Formula $\min X\in X$
 \end_inset
 
  is the least element iff 
-\begin_inset Formula $\forall a:X\mid\min X\leq a.$
+\begin_inset Formula $\forall a\in X\mid\min X\leq a.$
 \end_inset
 
 
@@ -1610,11 +1614,11 @@ placement document
 alignment document
 wide false
 sideways false
-status collapsed
+status open
 
 \begin_layout Plain Layout
 \begin_inset Tabular
-<lyxtabular version="3" rows="14" columns="12">
+<lyxtabular version="3" rows="15" columns="13">
 <features tabularvalignment="middle">
 <column alignment="right" valignment="top">
 <column alignment="center" valignment="top" width="0.5em">
@@ -1628,58 +1632,12 @@ status collapsed
 <column alignment="center" valignment="top" width="0.5em">
 <column alignment="center" valignment="top" width="0.5em">
 <column alignment="center" valignment="top" width="0.5em">
+<column alignment="left" valignment="top" width="0pt">
 <row>
 <cell alignment="right" valignment="middle" bottomline="true" rightline="true" color="default" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-\backslash
-raisebox{
-\backslash
-depth-
-\backslash
-arraystretch
-\backslash
-dp
-\backslash
-strutbox}{%
-\end_layout
-
-\begin_layout Plain Layout
-  
-\backslash
-diagbox[linecolor=white,height=
-\backslash
-widthof{strict partial order}+
-\backslash
-arraystretch
-\backslash
-dp
-\backslash
-strutbox]%
-\end_layout
-
-\begin_layout Plain Layout
-    {property}{
-\backslash
-rotatebox{90}{relation
-\backslash
-hspace{
-\backslash
-tabcolsep}}}%
-\end_layout
-
-\begin_layout Plain Layout
-}
-\end_layout
-
-\end_inset
-
 
 \end_layout
 
@@ -1780,6 +1738,15 @@ surjective function
 
 \begin_layout Plain Layout
 bijective function
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \end_inset
@@ -1906,6 +1873,18 @@ reflexive
 
 \end_inset
 </cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x\in R\mid x\boxempty x.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="center" valignment="top" rightline="true" color="default" usebox="none">
@@ -2020,6 +1999,18 @@ irreflexive/strict
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x\in R\mid x\boxslash x.$
+\end_inset
+
 
 \end_layout
 
@@ -2141,6 +2132,18 @@ symmetric
 
 \end_inset
 </cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x,y\in R\mid x\boxempty y\Longrightarrow y\boxempty x.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="center" valignment="top" rightline="true" color="default" usebox="none">
@@ -2252,6 +2255,18 @@ asymmetric
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x,y\in R\mid x\boxempty y\Longrightarrow y\boxslash x.$
+\end_inset
+
 
 \end_layout
 
@@ -2379,6 +2394,18 @@ antisymmetric
 
 \end_inset
 </cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x,y\in R\mid x\boxempty y\wedge y\boxempty x\Longrightarrow x=y.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="center" valignment="top" rightline="true" color="default" usebox="none">
@@ -2495,6 +2522,18 @@ connected
 
 \end_inset
 </cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x,y\in R\mid x\neq y\Longrightarrow x\boxempty y\vee y\boxempty x.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="center" valignment="top" rightline="true" color="default" usebox="none">
@@ -2603,6 +2642,18 @@ strongly connected
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x,y\in R\mid x\boxempty y\vee y\boxempty x.$
+\end_inset
+
 
 \end_layout
 
@@ -2736,6 +2787,18 @@ cotransitive
 
 \end_inset
 </cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x,y,z\in R\mid x\boxempty y\wedge y\boxempty z\Longrightarrow x\boxempty z.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="center" valignment="top" rightline="true" color="default" usebox="none">
@@ -2855,6 +2918,18 @@ comparative
 
 \end_inset
 </cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x,y,z\in R\mid x\boxempty z\Longrightarrow x\boxempty y\vee y\boxempty z.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="center" valignment="top" rightline="true" color="default" usebox="none">
@@ -2964,6 +3039,18 @@ injective
 
 \begin_layout Plain Layout
 \begin_inset Formula $\bullet$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x,y,z\in R\mid x\boxempty z\wedge y\boxempty z\Longrightarrow x=y.$
 \end_inset
 
 
@@ -3086,6 +3173,18 @@ functional/univalent
 
 \begin_layout Plain Layout
 \begin_inset Formula $\bullet$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x,y,z\in R\mid x\boxempty y\wedge x\boxempty z\Longrightarrow y=z.$
 \end_inset
 
 
@@ -3227,6 +3326,18 @@ serial/left-total
 
 \end_inset
 </cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall x\in R\mid\exists y\in R\mid x\boxempty y.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="center" valignment="top" rightline="true" color="default" usebox="none">
@@ -3355,6 +3466,170 @@ surjective/onto
 
 \end_inset
 </cell>
+<cell alignment="left" valignment="top" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\forall y\in R\mid\exists x\in R\mid x\boxempty y.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\sim$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nsim$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\lesssim$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\leq$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\leq$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $<$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $<$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\to$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\rightarrowtail$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\twoheadrightarrow$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\leftrightarrow$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 </row>
 </lyxtabular>
 
@@ -3400,7 +3675,7 @@ Given a set
 \end_inset
 
  and 
-\begin_inset Formula $n:\mathbb{N}$
+\begin_inset Formula $n\in\mathbb{N}$
 \end_inset
 
 ,
@@ -3479,7 +3754,7 @@ variadic operator
  is a function of the form
 \begin_inset Formula 
 \[
-f:\bigcup\nolimits_{n:\mathbb{N}}A^{n}\to A,
+f:\bigcup\nolimits_{n\in\mathbb{N}}A^{n}\to A,
 \]
 
 \end_inset
@@ -3516,7 +3791,7 @@ closed
 :
 \begin_inset Formula 
 \[
-\forall f:\mathcal{F}\mid f\Big(\dom f\cap\bigcup\nolimits_{n:\mathbb{N}}B^{n}\Big)\subseteq B.
+\forall f\in\mathcal{F}\mid f\Big(\dom f\cap\bigcup\nolimits_{n\in\mathbb{N}}B^{n}\Big)\subseteq B.
 \]
 
 \end_inset
@@ -3866,7 +4141,7 @@ that
 \begin_deeper
 \begin_layout Description
 closure 
-\begin_inset Formula $\forall a,b:M\mid a\odot b:M$
+\begin_inset Formula $\forall a,b\in M\mid a\odot b\in M$
 \end_inset
 
 .
@@ -3908,7 +4183,7 @@ homorphism
 
 \begin_deeper
 \begin_layout Itemize
-\begin_inset Formula $\forall x,y:\dom f\mid f(x\odot_{\dom f}y)=f(x)\odot_{\codom f}f(y)$
+\begin_inset Formula $\forall x,y\in\dom f\mid f(x\odot_{\dom f}y)=f(x)\odot_{\codom f}f(y)$
 \end_inset
 
 .
@@ -4052,7 +4327,7 @@ semigroup
 \begin_deeper
 \begin_layout Description
 associative 
-\begin_inset Formula $\forall a,b,c:S\mid(a\odot b)\odot c=a\odot b\odot c=a\odot(b\odot c)$
+\begin_inset Formula $\forall a,b,c\in S\mid(a\odot b)\odot c=a\odot b\odot c=a\odot(b\odot c)$
 \end_inset
 
 .
@@ -4081,7 +4356,7 @@ right cancellative
  if its operation satisfies the corresponding law:
 \begin_inset Formula 
 \[
-\forall a,b,c:S\mid\begin{aligned}a\odot b=a\odot c & \Longrightarrow b=c\qquad\text{(left)},\\
+\forall a,b,c\in S\mid\begin{aligned}a\odot b=a\odot c & \Longrightarrow b=c\qquad\text{(left)},\\
 b\odot a=c\odot a & \Longrightarrow b=c\qquad\text{(right)}.
 \end{aligned}
 \]
@@ -4115,7 +4390,7 @@ semigroup congruence
 .
  That is,
  
-\begin_inset Formula $\forall a,a^{\prime},b,b^{\prime}:S\mid a\sim b\wedge a^{\prime}\sim b^{\prime}\Longrightarrow a\odot a^{\prime}\sim b\odot b^{\prime}$
+\begin_inset Formula $\forall a,a^{\prime},b,b^{\prime}\in S\mid a\sim b\wedge a^{\prime}\sim b^{\prime}\Longrightarrow a\odot a^{\prime}\sim b\odot b^{\prime}$
 \end_inset
 
  .
@@ -4131,7 +4406,7 @@ Like any equivalence relation,
  
 \begin_inset Formula 
 \[
-\forall a:S\mid[a]=\{x:S\mid x\sim a\},
+\forall a\in S\mid[a]=\{x\in S\mid x\sim a\},
 \]
 
 \end_inset
@@ -4148,7 +4423,7 @@ and the semigroup operation
  
 \begin_inset Formula 
 \[
-\forall a,b:S\mid[a]\odot_{\sim}[b]=[a\odot b].
+\forall a,b\in S\mid[a]\odot_{\sim}[b]=[a\odot b].
 \]
 
 \end_inset
@@ -4276,7 +4551,7 @@ identity
 \end_inset
 
 element 
-\begin_inset Formula $\exists!\mathds{1}:M\mid\forall a:M\mid\mathds{1}\odot a=a=a\odot\mathds{1}$
+\begin_inset Formula $\exists!\mathds{1}\in M\mid\forall a\in M\mid\mathds{1}\odot a=a=a\odot\mathds{1}$
 \end_inset
 
 .
@@ -4291,7 +4566,7 @@ status collapsed
 
 \begin_layout Plain Layout
 Let 
-\begin_inset Formula $\mathds{1},\mathds{1}^{\prime}:M$
+\begin_inset Formula $\mathds{1},\mathds{1}^{\prime}\in M$
 \end_inset
 
  both be identity elements.
@@ -4329,7 +4604,7 @@ submonoid
 \end_inset
 
  and 
-\begin_inset Formula $\mathds{1}:N$
+\begin_inset Formula $\mathds{1}\in N$
 \end_inset
 
 .
@@ -4383,16 +4658,16 @@ repeated operation
 \end_inset
 
  assigns to each tuple 
-\begin_inset Formula $(a_{1},\ldots,a_{n}):M^{n}$
+\begin_inset Formula $(a_{1},\ldots,a_{n})\in M^{n}$
 \end_inset
 
  the value 
-\begin_inset Formula $\bigodot\nolimits^{n}_{i=1}a_{i}:M$
+\begin_inset Formula $\bigodot\nolimits^{n}_{i=1}a_{i}\in M$
 \end_inset
 
 .
  For 
-\begin_inset Formula $n:\mathbb{N}$
+\begin_inset Formula $n\in\mathbb{N}$
 \end_inset
 
 ,
@@ -4561,7 +4836,7 @@ inverse
 \end_inset
 
 elements 
-\begin_inset Formula $\forall a:G\mid\exists!\neg a:G\mid a\odot\neg a=\mathds{1}=\neg a\odot a$
+\begin_inset Formula $\forall a\in G\mid\exists!\neg a\in G\mid a\odot\neg a=\mathds{1}=\neg a\odot a$
 \end_inset
 
 .
@@ -4575,12 +4850,12 @@ In other words,
 status collapsed
 
 \begin_layout Plain Layout
-\begin_inset Formula $\forall a:G$
+\begin_inset Formula $\forall a\in G$
 \end_inset
 
 ,
  let 
-\begin_inset Formula $a^{\prime},a^{\prime\prime}:G$
+\begin_inset Formula $a^{\prime},a^{\prime\prime}\in G$
 \end_inset
 
  be inverse elements of 
@@ -4634,11 +4909,11 @@ In a group
 
 .
  For 
-\begin_inset Formula $a:G$
+\begin_inset Formula $a\in G$
 \end_inset
 
  and 
-\begin_inset Formula $n:\mathbb{N}^{*}$
+\begin_inset Formula $n\in\mathbb{N}^{*}$
 \end_inset
 
 ,
@@ -4691,19 +4966,19 @@ A subgroup of a group
 
  and under the inverse,
  meaning that 
-\begin_inset Formula $\forall a:H\mid\neg a:H$
+\begin_inset Formula $\forall a\in H\mid\neg a\in H$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $\forall a:H$
+\begin_inset Formula $\forall a\in H$
 \end_inset
 
 ,
  closure under inversion and multiplication gives 
-\begin_inset Formula $\mathds{1}=a\odot\neg a:H$
+\begin_inset Formula $\mathds{1}=a\odot\neg a\in H$
 \end_inset
 
 .
@@ -4755,7 +5030,7 @@ A nonempty subset
 \end_inset
 
  iff 
-\begin_inset Formula $\forall a,b:H\mid a\oslash b:H$
+\begin_inset Formula $\forall a,b\in H\mid a\oslash b\in H$
 \end_inset
 
 .
@@ -4789,7 +5064,7 @@ For a group homomorphism
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\forall a:\dom f\mid f(\neg_{\dom f}a)=\neg_{\codom f}f(a).$
+\begin_inset Formula $\forall a\in\dom f\mid f(\neg_{\dom f}a)=\neg_{\codom f}f(a).$
 \end_inset
 
 
@@ -4827,7 +5102,7 @@ An abelian group
 \begin_deeper
 \begin_layout Description
 commutative 
-\begin_inset Formula $\forall a,b:G\mid a\odot b=b\odot a$
+\begin_inset Formula $\forall a,b\in G\mid a\odot b=b\odot a$
 \end_inset
 
 .
@@ -5005,7 +5280,7 @@ Over addition
 \begin_deeper
 \begin_layout Description
 distributive 
-\begin_inset Formula $\forall a,b,c:R\mid a(b+c)=ab+ac\text{ and }(a+b)c=ac+bc.$
+\begin_inset Formula $\forall a,b,c\in R\mid a(b+c)=ab+ac\text{ and }(a+b)c=ac+bc.$
 \end_inset
 
 
@@ -5068,7 +5343,7 @@ subtraction
 
 \begin_layout Standard
 For a tuple 
-\begin_inset Formula $(a_{1},\ldots,a_{n}):R^{n}$
+\begin_inset Formula $(a_{1},\ldots,a_{n})\in R^{n}$
 \end_inset
 
 ,
@@ -5199,7 +5474,7 @@ subring
 \end_inset
 
  and 
-\begin_inset Formula $1:S$
+\begin_inset Formula $1\in S$
 \end_inset
 
 .
@@ -5226,7 +5501,7 @@ ring homomorphism
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $\forall a:R$
+\begin_inset Formula $\forall a\in R$
 \end_inset
 
 ,

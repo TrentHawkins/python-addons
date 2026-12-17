@@ -157,17 +157,21 @@ Foundations
 \end_layout
 
 \begin_layout Subsection
-Sets
-\end_layout
-
-\begin_layout Subsubsection
-Basic notions
+Set
 \end_layout
 
 \begin_layout Standard
 In mathematics,
  a set is a collection of different things,
- called elements or members of the set.
+ called 
+\emph on
+elements
+\emph default
+ or 
+\emph on
+members
+\emph default
+ of the set.
  A set may also be called a 
 \emph on
 collection
@@ -179,8 +183,7 @@ family
 ,
  especially when its elements are themselves sets;
  this may avoid confusion between the set and its members.
- A set may be specified either by listing its elements or by giving a property that characterizes its elements,
- such as for the set of the prime numbers or the set of all students in a given class.
+ A set may be specified either by listing its elements or by giving it a property that characterizes its elements.
 \end_layout
 
 \begin_layout Definition
@@ -189,7 +192,7 @@ If
 \end_inset
 
  is an element of a set 
-\begin_inset Formula $A$
+\begin_inset Formula $S$
 \end_inset
 
 ,
@@ -198,7 +201,7 @@ If
 \end_inset
 
  belongs to 
-\begin_inset Formula $A$
+\begin_inset Formula $S$
 \end_inset
 
  or 
@@ -206,12 +209,12 @@ If
 is in
 \emph default
  
-\begin_inset Formula $A$
+\begin_inset Formula $S$
 \end_inset
 
 ,
  and one writes 
-\begin_inset Formula $x:A$
+\begin_inset Formula $x\in S$
 \end_inset
 
 .
@@ -222,13 +225,13 @@ is in
 \end_inset
 
  is not in 
-\begin_inset Formula $A$
+\begin_inset Formula $S$
 \end_inset
 
 
 \emph default
  is written as 
-\begin_inset Formula $\neg x:A$
+\begin_inset Formula $x\notin S$
 \end_inset
 
 .
@@ -243,7 +246,7 @@ axiom of extensionality
  or
 \begin_inset Formula 
 \[
-A=B\Longleftrightarrow\forall x\mid x:A\Longleftrightarrow x:B.
+A=B\Longleftrightarrow\forall x\mid x\in A\Longleftrightarrow x\in B.
 \]
 
 \end_inset
@@ -313,7 +316,7 @@ Here and below,
 
 \begin_layout Standard
 The statement 
-\begin_inset Formula $x:A$
+\begin_inset Formula $x\in S$
 \end_inset
 
  is tested in 
@@ -336,7 +339,7 @@ status open
 
 \begin_layout Plain Layout
 isinstance(x,
- A)
+ S)
 \end_layout
 
 \end_inset
@@ -421,7 +424,7 @@ Specifying a set
 
 \begin_layout Standard
 Extensionality implies that to specify a set,
- it suffices either to list its elements or to provide a property that characterizes the latter among the elements of a possibly larger set.
+ it suffices either to list its elements or to provide a property that characterizes the set's elements among the elements of a possibly larger set.
 \end_layout
 
 \begin_layout Minisec
@@ -469,11 +472,7 @@ Set–builder notation
 \end_layout
 
 \begin_layout Definition
-Set–builder notation specifies the subset of an ambient set 
-\begin_inset Formula $U$
-\end_inset
-
- consisting of all elements that satisfy some logical formula.
+Set-builder notation specifies a set as being the set of all elements that satisfy some logical formula.
  More precisely,
  if 
 \begin_inset Formula $\varpi(x)$
@@ -492,15 +491,15 @@ Set–builder notation specifies the subset of an ambient set
 \begin_inset Formula $\bot$
 \end_inset
 
- depending on the value of 
+ (depending on the value of 
 \begin_inset Formula $x$
 \end_inset
 
-,
+),
  then
 \begin_inset Formula 
 \[
-\{x:U\mid\varpi(x)\}
+\{x\mid\varpi(x)\}
 \]
 
 \end_inset
@@ -518,17 +517,54 @@ denotes the set of all
 \end_inset
 
 .
- In this notation,
- 
+\end_layout
+
+\begin_layout Standard
+One may also introduce a larger (ambient) set 
+\begin_inset Formula $U$
+\end_inset
+
+ that must contain all elements of the specified set,
+ and write the notation as
+\begin_inset Formula 
+\[
+\{x\mid x\in U\wedge\ldots\}=\{x\in U\mid\ldots\}.
+\]
+
+\end_inset
+
+One may also define 
+\begin_inset Formula $U$
+\end_inset
+
+ once for all and take the convention that every variable that appears on the left of 
 \begin_inset Formula $\mid$
 \end_inset
 
- is read as 
+ represents an element of 
+\begin_inset Formula $U$
+\end_inset
+
+.
+ This amounts to saying that 
+\begin_inset Formula $x\in U$
+\end_inset
+
+ is implicit in set–builder notation.
+ In this case,
+ 
+\begin_inset Formula $U$
+\end_inset
+
+ is often called the 
 \emph on
-such that
+domain of discourse
+\emph default
+ or a 
+\emph on
+universe
 \emph default
 .
- The ambient set may be omitted when it is understood.
 \end_layout
 
 \begin_layout Standard
@@ -620,64 +656,8 @@ class
  construction may validate which values are admitted.
 \end_layout
 
-\begin_layout Subsection
-Set relations and operations
-\end_layout
-
-\begin_layout Standard
-There are two types of things one can do with sets:
-\end_layout
-
-\begin_layout Itemize
-One can compare sets and see their relationship.
- These are called 
-\emph on
-set relations
-\emph default
-.
- Equality is the first such relation encountered this far.
-\end_layout
-
-\begin_layout Itemize
-One can produce new sets from other sets.
- These are called 
-\emph on
-set operations
-\emph default
-.
-\end_layout
-
 \begin_layout Subsubsection
 Subsets
-\end_layout
-
-\begin_layout Standard
-As seen before,
- sets 
-\begin_inset Formula $A$
-\end_inset
-
- and 
-\begin_inset Formula $B$
-\end_inset
-
- are equal iff they have the same elements,
- denoted as 
-\begin_inset Formula $A=B$
-\end_inset
-
-.
- Equality is reflexive;
- for every set 
-\begin_inset Formula $B$
-\end_inset
-
-,
- 
-\begin_inset Formula $B=B$
-\end_inset
-
-.
 \end_layout
 
 \begin_layout Definition
@@ -705,7 +685,7 @@ subset
  or
 \begin_inset Formula 
 \[
-A\subseteq B\Longleftrightarrow\forall x\mid x:A\Longrightarrow x:B.
+A\subseteq B\Longleftrightarrow\forall x\mid x\in A\Longrightarrow x\in B.
 \]
 
 \end_inset
@@ -718,17 +698,14 @@ The relationship between sets established by
 \begin_inset Formula $\subseteq$
 \end_inset
 
- is called inclusion or containment.
- Containment is reflexive too;
- every set 
-\begin_inset Formula $B$
-\end_inset
-
- is a subset of itself,
- namely 
-\begin_inset Formula $B\subseteq B$
-\end_inset
-
+ is called 
+\emph on
+inclusion
+\emph default
+ or 
+\emph on
+containment
+\emph default
 .
 \end_layout
 
@@ -770,17 +747,21 @@ A\subset B\Longleftrightarrow A\subseteq B\wedge A\neq B.
 
 \end_layout
 
-\begin_layout Minisec
-Properties of containment
+\begin_layout Standard
+Containment is:
 \end_layout
 
-\begin_layout Standard
-Containment is antisymmetric;
-\begin_inset Formula 
-\[
-\forall A,B\mid A=B\Longleftrightarrow A\subseteq B\wedge A\supseteq B.
-\]
+\begin_layout Description
+antisymmetric 
+\begin_inset Formula $A=B\Longleftrightarrow A\subseteq B\wedge A\supseteq B,$
+\end_inset
 
+
+\end_layout
+
+\begin_layout Description
+transitive 
+\begin_inset Formula $A\subseteq B\wedge B\subseteq C\Longrightarrow A\subseteq C.$
 \end_inset
 
 
@@ -789,38 +770,16 @@ Containment is antisymmetric;
 \begin_layout Standard
 The empty set is a subset of every set:
  
-\begin_inset Formula $\forall A$
-\end_inset
-
-,
- 
 \begin_inset Formula $\varnothing\subseteq A$
 \end_inset
 
 .
  In particular,
  
-\begin_inset Formula $\forall A\neq\varnothing$
-\end_inset
-
-,
- 
-\begin_inset Formula $\varnothing\subset A$
+\begin_inset Formula $A\neq\varnothing\Longrightarrow\varnothing\subset A$
 \end_inset
 
 .
-\end_layout
-
-\begin_layout Standard
-Containment is also transitive;
-\begin_inset Formula 
-\[
-\forall A,B,C\mid A\subseteq B\wedge B\subseteq C\Longrightarrow A\subseteq C.
-\]
-
-\end_inset
-
-
 \end_layout
 
 \begin_layout Standard
@@ -906,7 +865,7 @@ name "subsec:Internal-operations"
 
 \end_inset
 
-Internal operations
+Basic operations
 \end_layout
 
 \begin_layout Standard
@@ -932,7 +891,7 @@ intersection
 \begin_inset Formula $B$
 \end_inset
 
- is set denoted 
+ is a set denoted 
 \begin_inset Formula $A\cap B$
 \end_inset
 
@@ -948,12 +907,12 @@ intersection
  That is,
 \begin_inset Formula 
 \[
-A\cap B=\{x\mid x:A\wedge x:B\}.
+A\cap B=\{x\mid x\in A\wedge x\in B\}.
 \]
 
 \end_inset
 
-Thus 
+Therefore 
 \begin_inset Formula $A\cap B\subseteq A$
 \end_inset
 
@@ -965,8 +924,27 @@ Thus
 \end_layout
 
 \begin_layout Standard
-Intersection is associative and commutative;
- this means that for proceeding a sequence of intersections,
+Intersection is:
+\end_layout
+
+\begin_layout Description
+associative 
+\begin_inset Formula $(A\cap B)\cap C=A\cap B\cap C=A\cap(B\cap C),$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Description
+commutative 
+\begin_inset Formula $A\cap B=B\cap A.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This means that for proceeding a sequence of intersections,
  one may proceed in any order,
  without the need of parentheses for specifying the order of operations.
 \end_layout
@@ -978,19 +956,20 @@ If
 
  is a nonempty set of sets,
  its intersection,
- denoted
-\begin_inset Formula 
-\[
-\bigcap\nolimits\mathcal{S}=\bigcap\nolimits_{A:\mathcal{S}}A=\{x\mid\forall A:\mathcal{S}\mid x:A\},
-\]
-
-\end_inset
-
-is the set whose elements are those elements that belong to all sets in 
+ is the set whose elements are those elements that belong to all sets in 
 \begin_inset Formula $\mathcal{S}$
 \end_inset
 
 .
+ That is,
+\begin_inset Formula 
+\[
+\bigcap\nolimits\mathcal{S}=\bigcap\nolimits_{A\in\mathcal{S}}A=\{x\mid\forall A\in\mathcal{S}\mid x\in A\}.
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Minisec
@@ -1022,11 +1001,11 @@ union
 \begin_inset Formula $B$
 \end_inset
 
- (or both).
+ or both.
  That is,
 \begin_inset Formula 
 \[
-A\cup B=\{x\mid x:A\vee x:B\}.
+A\cup B=\{x\mid x\in A\vee x\in B\}.
 \]
 
 \end_inset
@@ -1043,7 +1022,23 @@ Thus
 \end_layout
 
 \begin_layout Standard
-Union is associative and commutative.
+Union is (also):
+\end_layout
+
+\begin_layout Description
+associative 
+\begin_inset Formula $(A\cup B)\cup C=A\cup B\cup C=A\cup(B\cup C),$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Description
+commutative 
+\begin_inset Formula $A\cup B=B\cup A.$
+\end_inset
+
+
 \end_layout
 
 \begin_layout Definition
@@ -1053,19 +1048,20 @@ If
 
  is a set of sets,
  its union,
- denoted
-\begin_inset Formula 
-\[
-\bigcup\mathcal{S}=\bigcup\nolimits_{A\mathrel{:}\mathcal{S}}A=\{x\mid\exists A:\mathcal{S}\mid x:A\},
-\]
-
-\end_inset
-
-is the set whose elements are those elements that belong to at least one set in 
+ is the set whose elements are those elements that belong to at least one set in 
 \begin_inset Formula $\mathcal{S}$
 \end_inset
 
 .
+ That is,
+\begin_inset Formula 
+\[
+\bigcup\mathcal{S}=\bigcup\nolimits_{A\in\mathcal{S}}A=\{x\mid\exists A\in\mathcal{S}\mid x\in A\},
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Minisec
@@ -1077,7 +1073,7 @@ The
 \emph on
 set difference
 \emph default
- of set 
+ of a set 
 \begin_inset Formula $B$
 \end_inset
 
@@ -1105,7 +1101,7 @@ set difference
  That is,
 \begin_inset Formula 
 \[
-A\setminus B=\{x\mid x:A\wedge\neg x:B\}.
+A\setminus B=\{x\mid x\in A\wedge x\notin B\}.
 \]
 
 \end_inset
@@ -1149,17 +1145,17 @@ universal set
 
 ,
  the complement 
-\begin_inset Formula $B^{\complement}$
+\begin_inset Formula $\neg A$
 \end_inset
 
  is the absolute complement of 
-\begin_inset Formula $B$
+\begin_inset Formula $A$
 \end_inset
 
 :
 \begin_inset Formula 
 \[
-B^{\complement}=U\setminus B=\{x:U\mid\neg x:B\}.
+\neg A=U\setminus A=\{x\in U\mid x\notin A\}.
 \]
 
 \end_inset
@@ -1168,19 +1164,11 @@ B^{\complement}=U\setminus B=\{x:U\mid\neg x:B\}.
 \end_layout
 
 \begin_layout Standard
-For 
-\begin_inset Formula $A,B\subseteq U$
+Note that 
+\begin_inset Formula $A\setminus B=A\cap\neg B$
 \end_inset
 
-,
-\begin_inset Formula 
-\[
-A\setminus B=A\cap B^{\complement}.
-\]
-
-\end_inset
-
-
+.
 \end_layout
 
 \begin_layout Definition
@@ -1331,7 +1319,7 @@ object
 
 ,
  the negation test for 
-\begin_inset Formula $\neg x:A\Longleftrightarrow x:\neg A$
+\begin_inset Formula $x\notin A\Longleftrightarrow x\in\neg A$
 \end_inset
 
  always resolves to 
@@ -1477,68 +1465,229 @@ Functions
 \end_layout
 
 \begin_layout Definition
-A 
-\emph on
-function
-\emph default
- 
+A function or a mapping 
 \begin_inset Formula $f$
 \end_inset
 
  from a set 
-\begin_inset Formula $A$
+\begin_inset Formula $X$
 \end_inset
 
  to a set 
-\begin_inset Formula $B$
+\begin_inset Formula $Y$
 \end_inset
 
- is a rule that assigns to each element of 
-\begin_inset Formula $A$
+ is an assignment of one element of 
+\begin_inset Formula $Y$
 \end_inset
 
- a unique element of 
-\begin_inset Formula $B$
+ to each element of 
+\begin_inset Formula $X$
 \end_inset
 
 .
+ The set 
+\begin_inset Formula $X$
+\end_inset
+
+ is called the 
+\emph on
+domain
+\emph default
+ of the function,
+ denoted
+\begin_inset Formula 
+\[
+X=\dom f,
+\]
+
+\end_inset
+
+and the set 
+\begin_inset Formula $Y$
+\end_inset
+
+ is called the 
+\emph on
+codomain
+\emph default
+ of the function,
+ denoted
+\begin_inset Formula 
+\[
+Y=\codom f.
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
-The notation 
-\begin_inset Formula $f:A\to B$
+If the element 
+\begin_inset Formula $y\in Y$
 \end_inset
 
- denotes a function 
+ is assigned to 
+\begin_inset Formula $x\in X$
+\end_inset
+
+ by the function 
 \begin_inset Formula $f$
 \end_inset
 
- from 
-\begin_inset Formula $A$
+,
+ one says that 
+\begin_inset Formula $f$
+\end_inset
+
+ 
+\emph on
+maps
+\emph default
+ 
+\begin_inset Formula $x$
 \end_inset
 
  to 
-\begin_inset Formula $B$
+\begin_inset Formula $y$
+\end_inset
+
+,
+ and this is commonly written 
+\begin_inset Formula $y=f(x)$
 \end_inset
 
 .
- The result of applying 
+ In this notation,
+ 
+\begin_inset Formula $x$
+\end_inset
+
+ is the 
+\emph on
+argument
+\emph default
+ or 
+\emph on
+variable
+\emph default
+ of the function.
+\end_layout
+
+\begin_layout Standard
+A specific element 
+\begin_inset Formula $x\in X$
+\end_inset
+
+ is a 
+\emph on
+value of the variable
+\emph default
+,
+ and the corresponding element 
+\begin_inset Formula $f(x)\in Y$
+\end_inset
+
+ is the value of the function at 
+\begin_inset Formula $x$
+\end_inset
+
+,
+ or the image of 
+\begin_inset Formula $x$
+\end_inset
+
+ under the function.
+\end_layout
+
+\begin_layout Standard
+A function 
 \begin_inset Formula $f$
 \end_inset
 
- to an element 
-\begin_inset Formula $x:A$
+,
+ its domain 
+\begin_inset Formula $X$
 \end_inset
 
- is denoted 
+,
+ and its codomain 
+\begin_inset Formula $Y$
+\end_inset
+
+ are often specified by the notation
+\begin_inset Formula 
+\[
+f:X\to Y.
+\]
+
+\end_inset
+
+One may write or append 
+\begin_inset Formula $x\mapsto y$
+\end_inset
+
+ instead of 
+\begin_inset Formula $y=f(x)$
+\end_inset
+
+,
+ where the symbol 
+\begin_inset Formula $\mapsto$
+\end_inset
+
+ (read 
+\emph on
+maps to
+\emph default
+) is used to specify where a particular element 
+\begin_inset Formula $x\in\dom f$
+\end_inset
+
+ is mapped to by 
+\begin_inset Formula $f$
+\end_inset
+
+.
+ This (lambda notation) allows the definition of a function without naming.
+ For the function 
+\begin_inset Formula $f$
+\end_inset
+
+,
+ it becomes in full
+\begin_inset Formula 
+\[
+X\to Y\mid x\mapsto f(x).
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Specifying a function
+\end_layout
+
+\begin_layout Standard
+Given a function 
+\begin_inset Formula $f$
+\end_inset
+
+,
+ by definition,
+ to each element 
+\begin_inset Formula $x\in\dom f$
+\end_inset
+
+,
+ there is a unique element associated to it,
+ the value 
 \begin_inset Formula $f(x)$
 \end_inset
 
-;
- it is called the 
-\emph on
-value
-\emph default
  of 
 \begin_inset Formula $f$
 \end_inset
@@ -1547,116 +1696,209 @@ value
 \begin_inset Formula $x$
 \end_inset
 
+.
+ There are several ways to specify or describe how 
+\begin_inset Formula $x$
+\end_inset
+
+ is related to 
+\begin_inset Formula $f(x)$
+\end_inset
+
 ,
- or the 
+ both explicitly and implicitly.
+ Sometimes,
+ a theorem or an axiom asserts the existence of a function having some properties,
+ without describing it more precisely.
+ Often,
+ the specification or description is referred to as the definition of the function 
+\begin_inset Formula $f$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+On a finite set a function may be defined as a mapping by listing the elements of 
+\begin_inset Formula $\codom f$
+\end_inset
+
+ keyed by the elements of 
+\begin_inset Formula $\dom f$
+\end_inset
+
+ they are associated with.
+\end_layout
+
+\begin_layout Minisec
+By a formula
+\end_layout
+
+\begin_layout Standard
+Functions are often defined by an expression that describes a combination of operations and previously defined functions;
+ such a formula allows computing the value of the function from the value of any element of the domain.
+\end_layout
+
+\begin_layout Subsubsection
+General properties
+\end_layout
+
+\begin_layout Standard
+This section describes general properties of functions,
+ that are independent of specific properties of the domain and the codomain.
+\end_layout
+
+\begin_layout Minisec
+Image and preimage
+\end_layout
+
+\begin_layout Definition
+The image under a function 
+\begin_inset Formula $f$
+\end_inset
+
+ of an element 
+\begin_inset Formula $x\in\dom f$
+\end_inset
+
+ is 
+\begin_inset Formula $f(x)$
+\end_inset
+
+.
+ If 
+\begin_inset Formula $A\subseteq\dom f$
+\end_inset
+
+,
+ then the 
 \emph on
 image
 \emph default
  of 
-\begin_inset Formula $x$
+\begin_inset Formula $A$
 \end_inset
 
  under 
 \begin_inset Formula $f$
 \end_inset
 
-.
- The set 
-\begin_inset Formula $\dom f=A$
+ is the subset
+\begin_inset Formula 
+\[
+f(A)=\{f(x)\in\codom f\mid x\in A\}\subseteq\codom f
+\]
+
 \end_inset
 
- is called the 
-\emph on
-domain
-\emph default
- of 
-\begin_inset Formula $f$
-\end_inset
-
-,
- and 
-\begin_inset Formula $\codom f=B$
-\end_inset
-
- is called the 
-\emph on
-codomain
-\emph default
- of 
-\begin_inset Formula $f$
+of all images of elements of 
+\begin_inset Formula $A$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Standard
-For a subset 
-\begin_inset Formula $X\subseteq\dom f$
-\end_inset
-
-,
- the set 
-\begin_inset Formula $f(X)$
-\end_inset
-
- called the image set of 
-\begin_inset Formula $X$
-\end_inset
-
- through 
+The image of 
 \begin_inset Formula $f$
 \end_inset
 
-,
- is the subset of the codomain every element of which is a mapped element from 
-\begin_inset Formula $X$
-\end_inset
-
-:
-\begin_inset Formula 
-\[
-f(X)=\{f(x)\mid x:X\}\subseteq\codom f
-\]
-
-\end_inset
-
-It follows that 
+ is 
 \begin_inset Formula $f(\dom f)\subseteq\codom f$
 \end_inset
 
 .
 \end_layout
 
-\begin_layout Standard
-Special types of a function 
+\begin_layout Definition
+On the other hand,
+ the 
+\emph on
+inverse image
+\emph default
+ or 
+\emph on
+preimage
+\emph default
+ under 
 \begin_inset Formula $f$
 \end_inset
 
-:
-\end_layout
-
-\begin_layout Description
-injective 
-\begin_inset Formula $\forall x,y:\dom f\mid f(x)=f(y)\Longrightarrow x=y,$
+ of a subset 
+\begin_inset Formula $B\subseteq\codom f$
 \end_inset
 
+ is the subset
+\begin_inset Formula 
+\[
+f^{-1}(B)=\{x\in\dom f\mid f(x)\in B\}\subseteq\dom f
+\]
 
-\end_layout
-
-\begin_layout Description
-surjective 
-\begin_inset Formula $f(\dom f)=\codom f,$
 \end_inset
 
+consisting of all elements whose images belong to 
+\begin_inset Formula $B$
+\end_inset
 
+.
 \end_layout
 
-\begin_layout Description
-bijective is both injective and surjective.
+\begin_layout Standard
+If 
+\begin_inset Formula $f$
+\end_inset
+
+ is a function and 
+\begin_inset Formula $A,B\subseteq\dom f$
+\end_inset
+
+ and 
+\begin_inset Formula $C,D\subseteq\codom f$
+\end_inset
+
+,
+ then one has the following properties:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $A\subseteq B\Longrightarrow f(A)\subseteq f(B)$
+\end_inset
+
+ and 
+\begin_inset Formula $C\subseteq D\Longrightarrow f^{-1}(C)\subseteq f^{-1}(D)$
+\end_inset
+
+,
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $A\subseteq f^{-1}(f(A))$
+\end_inset
+
+ and 
+\begin_inset Formula $f(f^{-1}(C))\subseteq C$
+\end_inset
+
+,
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $f(f^{-1}(f(A)))=f(A)$
+\end_inset
+
+ and 
+\begin_inset Formula $f^{-1}(f(f^{-1}(C)))=f^{-1}(C)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Minisec
+Function composition
 \end_layout
 
 \begin_layout Definition
-Given functions 
+Given two functions 
 \begin_inset Formula $f$
 \end_inset
 
@@ -1664,7 +1906,7 @@ Given functions
 \begin_inset Formula $g$
 \end_inset
 
- with 
+ such that 
 \begin_inset Formula $\dom g=\codom f$
 \end_inset
 
@@ -1673,7 +1915,7 @@ Given functions
 \emph on
 composition
 \emph default
- is
+ is the function
 \begin_inset Formula 
 \[
 g\circ f:\dom f\to\codom g\mid x\mapsto g(f(x)).
@@ -1681,58 +1923,379 @@ g\circ f:\dom f\to\codom g\mid x\mapsto g(f(x)).
 
 \end_inset
 
+That is,
+ the value of 
+\begin_inset Formula $g\circ f$
+\end_inset
+
+ is obtained by first applying 
+\begin_inset Formula $f$
+\end_inset
+
+ to 
+\begin_inset Formula $x$
+\end_inset
+
+ to obtain 
+\begin_inset Formula $y=f(x)$
+\end_inset
+
+ and then applying 
+\begin_inset Formula $g$
+\end_inset
+
+ to the result 
+\begin_inset Formula $y$
+\end_inset
+
+ to obtain 
+\begin_inset Formula $g(y)=g(f(x))$
+\end_inset
+
+.
+ In this notation,
+ the function that is applied first is always written on the right.
+\end_layout
+
+\begin_layout Definition
+The composition 
+\begin_inset Formula $g\circ f$
+\end_inset
+
+ becomes an operation on functions that is defined only if 
+\begin_inset Formula $\dom g=\codom f$
+\end_inset
+
+.
+ Even when both 
+\begin_inset Formula $g\circ f$
+\end_inset
+
+ and 
+\begin_inset Formula $f\circ g$
+\end_inset
+
+ satisfy these conditions,
+ the composition is not necessarily commutative,
+ that is the functions 
+\begin_inset Formula $g\circ f$
+\end_inset
+
+ and 
+\begin_inset Formula $f\circ g$
+\end_inset
+
+ need not be equal,
+ and may deliver different values for the same argument.
+\end_layout
+
+\begin_layout Definition
+The function composition is associative in the sense that if one of 
+\begin_inset Formula $(h\circ g)\circ f$
+\end_inset
+
+ or 
+\begin_inset Formula $h\circ(g\circ f)$
+\end_inset
+
+ is defined,
+ then the other is also defined,
+ and they are equal,
+ that is
+\begin_inset Formula 
+\[
+(h\circ g)\circ f=h\circ g\circ f=h\circ(g\circ f).
+\]
+
+\end_inset
+
 
 \end_layout
 
 \begin_layout Definition
-The 
-\emph on
-identity map
-\emph default
- on a set 
-\begin_inset Formula $A$
+The identity functions 
+\begin_inset Formula $\id_{X}$
 \end_inset
 
- is 
-\begin_inset Formula $\id_{A}:A\to A\mid x\mapsto x$
+ and 
+\begin_inset Formula $\id_{Y}$
+\end_inset
+
+ are respectively a right identity and left identity for functions 
+\begin_inset Formula $X\to Y$
+\end_inset
+
+.
+ That is,
+\begin_inset Formula 
+\[
+\forall f:X\to Y\mid f\circ\id_{X}=\id_{Y}\circ f=f.
+\]
+
+\end_inset
+
+For any function 
+\begin_inset Formula $f$
+\end_inset
+
+,
+ 
+\begin_inset Formula $f\circ\id_{\dom f}=\id_{\codom f}\circ f=f$
 \end_inset
 
 .
 \end_layout
 
+\begin_layout Minisec
+Injective,
+ surjective and bijective functions
+\end_layout
+
 \begin_layout Definition
-An injective function 
+A function 
 \begin_inset Formula $f$
 \end_inset
 
- has an 
-\emph on
-inverse
-\emph default
- on its image,
+ is:
+\end_layout
+
+\begin_deeper
+\begin_layout Description
+injective 
+\begin_inset Formula $\forall x,y\in\dom f\mid f(x)=f(y)\Longrightarrow x=y,$
+\end_inset
+
+ denoted by 
+\begin_inset Formula $f:\dom f\rightarrowtail\codom f$
+\end_inset
+
+.
+\begin_inset Newline newline
+\end_inset
+
+An empty function is injective.
+ An injective function 
+\begin_inset Formula $f$
+\end_inset
+
+ admits a left inverse function
 \begin_inset Formula 
 \[
-f^{-1}:f(\dom f)\to\dom f\mid f(x)\mapsto x.
+g=f^{-1}:f(X)\to\dom f,
 \]
 
 \end_inset
 
-If 
+such that 
+\begin_inset Formula $g\circ\bar{f}=\id_{\dom f}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Description
+surjective 
+\begin_inset Formula $f(\dom f)=\codom f,$
+\end_inset
+
+ denoted by 
+\begin_inset Formula $f:\dom f\twoheadrightarrow\codom f$
+\end_inset
+
+.
+\begin_inset Newline newline
+\end_inset
+
+A surjective function (given the axiom of choice) 
 \begin_inset Formula $f$
 \end_inset
 
- is bijective,
- 
-\begin_inset Formula $\dom f^{-1}=\codom f$
+ admits a right inverse
+\begin_inset Formula 
+\[
+g:f(X)\to\dom f,
+\]
+
 \end_inset
 
-,
- in which case 
-\begin_inset Formula $f^{-1}\circ f=\id_{\dom f}$
+such that 
+\begin_inset Formula $f\circ g=\id_{f(X)}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Description
+bijective is both injective and surjective,
+ denoted by 
+\begin_inset Formula $f:\dom f\leftrightarrow\codom f$
+\end_inset
+
+.
+ In that case,
+\begin_inset Formula 
+\[
+\dom f^{-1}=\codom f\text{ and }\dom f=\codom f^{-1},
+\]
+
+\end_inset
+
+
+\begin_inset Formula $\bar{f}=f$
 \end_inset
 
  and 
-\begin_inset Formula $f\circ f^{-1}=\id_{\codom f}$
+\begin_inset Formula $f^{-1}$
+\end_inset
+
+ is thus both a left and a right inverse,
+\begin_inset Formula 
+\[
+f^{-1}\circ f=\id_{\dom f}\text{ and }f\circ f^{-1}=\id_{\codom f}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Definition
+Trivially,
+ if 
+\begin_inset Formula $f$
+\end_inset
+
+ is an injection,
+ it canonical surjection 
+\begin_inset Formula $\bar{f}$
+\end_inset
+
+ is a bijection.
+\end_layout
+
+\begin_layout Minisec
+Standard functions
+\end_layout
+
+\begin_layout Standard
+There are a number of standard functions that occur frequently:
+\end_layout
+
+\begin_layout Itemize
+For every set 
+\begin_inset Formula $X$
+\end_inset
+
+,
+ there is a unique function 
+\begin_inset Formula $\varnothing\to X$
+\end_inset
+
+,
+ called the empty function or mapping.
+ Its existence is needed both for the coherency of the theory and for avoiding exceptions concerning 
+\begin_inset Formula $\varnothing$
+\end_inset
+
+ in many statements.
+\end_layout
+
+\begin_layout Itemize
+For every set 
+\begin_inset Formula $X$
+\end_inset
+
+ and every singleton set 
+\begin_inset Formula $\{s\}$
+\end_inset
+
+,
+ there is a unique function
+\begin_inset Formula 
+\[
+X\to\{s\}\mid x\mapsto s,
+\]
+
+\end_inset
+
+which is a surjection unless 
+\begin_inset Formula $X=\varnothing$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+The identity function on a set 
+\begin_inset Formula $X$
+\end_inset
+
+,
+ often denoted 
+\begin_inset Formula $\id_{X}$
+\end_inset
+
+ is the bijection
+\begin_inset Formula 
+\[
+\id_{X}:X\leftrightarrow X\mid x\mapsto x
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Given a function 
+\begin_inset Formula $f$
+\end_inset
+
+,
+ the canonical surjection of 
+\begin_inset Formula $f$
+\end_inset
+
+ onto its image 
+\begin_inset Formula $f(X)$
+\end_inset
+
+ is the function
+\begin_inset Formula 
+\[
+\bar{f}:X\to f(X)\mid x\mapsto f(x).
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+For every subset 
+\begin_inset Formula $A\subseteq X$
+\end_inset
+
+,
+ the inclusion mapping of 
+\begin_inset Formula $A$
+\end_inset
+
+ into 
+\begin_inset Formula $X$
+\end_inset
+
+ is the injection
+\begin_inset Formula 
+\[
+A\to X\mid x\mapsto x,
+\]
+
+\end_inset
+
+whose canonical surjection is therefore 
+\begin_inset Formula $\id_{A}$
 \end_inset
 
 .
@@ -1786,7 +2349,7 @@ An indexed family is a function that has an index set
 \end_inset
 
  for 
-\begin_inset Formula $n:\mathbb{N}$
+\begin_inset Formula $n\in\mathbb{N}$
 \end_inset
 
  defines an 
@@ -1813,7 +2376,7 @@ An indexed family is a function that has an index set
 Family of sets operations become indexed operations:
 \begin_inset Formula 
 \begin{gather*}
-\bigcup\nolimits_{i:I}A_{i}=\{x\mid\exists i:I\mid x:A_{i}\}\text{ and }\bigcap\nolimits_{i:I}A_{i}=\{x\mid\forall i:I\mid x:A_{i}\}.
+\bigcup\nolimits_{i\in I}A_{i}=\{x\mid\exists i\in I\mid x\in A_{i}\}\text{ and }\bigcap\nolimits_{i\in I}A_{i}=\{x\mid\forall i\in I\mid x\in A_{i}\}.
 \end{gather*}
 
 \end_inset
@@ -1848,8 +2411,8 @@ indicator function
 \begin_inset Formula 
 \[
 \mathds{1}_{A}:U\to\mathbb{B}\mid x\mapsto\mathds{1}_{A}(x)=\begin{cases}
-\top & \hphantom{\neg}x:A,\\
-\bot & \neg x:A.
+\top & x\in A,\\
+\bot & x\notin A.
 \end{cases}
 \]
 
@@ -2107,7 +2670,7 @@ Informally,
 ,
  is the number of its members.
  This number is the natural number 
-\begin_inset Formula $n:\mathbb{N}$
+\begin_inset Formula $n\in\mathbb{N}$
 \end_inset
 
  when there is a one–to–one correspondence between the set 
@@ -2219,18 +2782,18 @@ product
 \end_inset
 
  such that 
-\begin_inset Formula $a:A$
+\begin_inset Formula $a\in A$
 \end_inset
 
  and 
-\begin_inset Formula $b:B$
+\begin_inset Formula $b\in B$
 \end_inset
 
 ;
  that is,
 \begin_inset Formula 
 \[
-A\times B=\{(a,b)\mid a:A\wedge b:B\}.
+A\times B=\{(a,b)\mid a\in A\wedge b\in B\}.
 \]
 
 \end_inset
@@ -2278,24 +2841,24 @@ The graph of a function
 
 \begin_layout Definition
 Given an indexed family of sets 
-\begin_inset Formula $(A_{i})_{i\mathrel{:}I}$
+\begin_inset Formula $(A_{i})_{i\in I}$
 \end_inset
 
 ,
  the product
 \begin_inset Formula 
 \[
-\prod\nolimits_{i\mathrel{:}I}A_{i}
+\prod\nolimits_{i\in I}A_{i}
 \]
 
 \end_inset
 
 is the set of all indexed families of elements 
-\begin_inset Formula $(a_{i})_{i\mathrel{:}I}$
+\begin_inset Formula $(a_{i})_{i\in I}$
 \end_inset
 
  such that 
-\begin_inset Formula $\forall i:I\mid a_{i}:A_{i}$
+\begin_inset Formula $\forall i\in I\mid a_{i}\in A_{i}$
 \end_inset
 
 .
@@ -2307,7 +2870,7 @@ For a set
 \end_inset
 
  and 
-\begin_inset Formula $n:\mathbb{N}$
+\begin_inset Formula $n\in\mathbb{N}$
 \end_inset
 
 ,
@@ -2318,7 +2881,7 @@ For a set
 –th Cartesian power is
 \begin_inset Formula 
 \[
-A^{n}=\prod\nolimits_{i:\mathbb{N}^{*}_{n}}A.
+A^{n}=\prod\nolimits_{i\in\mathbb{N}^{*}_{n}}A.
 \]
 
 \end_inset
@@ -2363,7 +2926,7 @@ For finite tuples,
 
 .
  
-\begin_inset Formula $\forall m,n:\mathbb{N}$
+\begin_inset Formula $\forall m,n\in\mathbb{N}$
 \end_inset
 
 ,
@@ -2386,7 +2949,7 @@ where
 The empty tuple is neutral:
 \begin_inset Formula 
 \[
-\forall x:\bigcup\nolimits_{n:\mathbb{N}}A^{n}\mid()+x=x=x+().
+\forall x\in\bigcup\nolimits_{n\in\mathbb{N}}A^{n}\mid()+x=x=x+().
 \]
 
 \end_inset
@@ -2582,7 +3145,7 @@ Equivalently,
  since exponentiation with integer exponents is a product where all factors are equal to the base:
 \begin_inset Formula 
 \[
-B^{A}=\prod\nolimits_{a:A}B=\{(b_{a})_{a:A}\mid\forall a:A\mid b_{a}:B\}.
+B^{A}=\prod\nolimits_{a\in A}B=\{(b_{a})_{a\in A}\mid\forall a\in A\mid b_{a}\in B\}.
 \]
 
 \end_inset
