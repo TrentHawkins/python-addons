@@ -45,6 +45,11 @@ record's distinction between display and inline listing sizes. Check changed
 formulas and cross-references; render when a change affects visual layout, and
 do not claim visual verification without inspecting the result.
 
+In raw `.lyx` sources, trailing spaces and lines containing only one space can
+be document text, especially around inline formulas, listings, and formatting
+insets. Do not trim or normalize that whitespace. Review the whitespace-sensitive
+diff and check the exported TeX at any inline boundaries you touch.
+
 Record new explicit decisions in `EDITORIAL.md`. Label proposals and unresolved
 alternatives separately. Do not populate `main.bib` merely because a source was
 consulted during review; add bibliography entries when requested or when doing

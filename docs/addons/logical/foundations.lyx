@@ -1186,7 +1186,7 @@ symmetric difference
 
 ,
  denoted 
-\begin_inset Formula $A\bigtriangleup B$
+\begin_inset Formula $A\mathrel{\triangle}B$
 \end_inset
 
 ,
@@ -1262,7 +1262,7 @@ A | B
 
 \end_inset
 
- and inclusion resolves to 
+ and membership resolves to 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -1957,7 +1957,7 @@ That is,
  the function that is applied first is always written on the right.
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
 The composition 
 \begin_inset Formula $g\circ f$
 \end_inset
@@ -1989,7 +1989,7 @@ The composition
  and may deliver different values for the same argument.
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
 The function composition is associative in the sense that if one of 
 \begin_inset Formula $(h\circ g)\circ f$
 \end_inset
@@ -2012,7 +2012,302 @@ The function composition is associative in the sense that if one of
 
 \end_layout
 
+\begin_layout Minisec
+Surjection
+\end_layout
+
 \begin_layout Definition
+A function 
+\begin_inset Formula $f$
+\end_inset
+
+ is 
+\emph on
+surjective
+\emph default
+ or a 
+\emph on
+surjection
+\emph default
+ if and only if
+\begin_inset Formula 
+\[
+f(\dom f)=\codom f,
+\]
+
+\end_inset
+
+denoted by 
+\begin_inset Formula $f:\dom f\twoheadrightarrow\codom f$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Definition
+For every subset 
+\begin_inset Formula $A\subseteq X$
+\end_inset
+
+,
+ the inclusion mapping of 
+\begin_inset Formula $A$
+\end_inset
+
+ into 
+\begin_inset Formula $X$
+\end_inset
+
+ is the injection
+\begin_inset Formula 
+\[
+\iota_{A|X}:A\hookrightarrow X\mid x\mapsto x.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A surjective function (given the axiom of choice) 
+\begin_inset Formula $f$
+\end_inset
+
+ admits a right inverse
+\begin_inset Formula 
+\[
+g:f(X)\to\dom f,
+\]
+
+\end_inset
+
+such that 
+\begin_inset Formula $f\circ g=\iota_{f(X)|Y}=\id_{f(X)}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+For every set 
+\begin_inset Formula $X$
+\end_inset
+
+ and every singleton set 
+\begin_inset Formula $\{s\}$
+\end_inset
+
+,
+ there is a unique function
+\begin_inset Formula 
+\[
+X\to\{s\}\mid x\mapsto s,
+\]
+
+\end_inset
+
+which is a surjection unless 
+\begin_inset Formula $X=\varnothing$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Given a function 
+\begin_inset Formula $f$
+\end_inset
+
+,
+ the canonical surjection of 
+\begin_inset Formula $f$
+\end_inset
+
+ onto its image 
+\begin_inset Formula $f(X)$
+\end_inset
+
+ is the function
+\begin_inset Formula 
+\[
+\bar{f}:X\to f(X)\mid x\mapsto f(x),
+\]
+
+\end_inset
+
+thus 
+\begin_inset Formula $f=\iota_{f(X)|Y}\circ\bar{f}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Minisec
+Injection
+\end_layout
+
+\begin_layout Standard
+A function 
+\begin_inset Formula $f$
+\end_inset
+
+ is 
+\emph on
+injective
+\emph default
+ or an 
+\emph on
+injection
+\emph default
+ if and only if
+\begin_inset Formula 
+\[
+\forall x,y\in\dom f\mid f(x)=f(y)\Longrightarrow x=y,
+\]
+
+\end_inset
+
+denoted by 
+\begin_inset Formula $f:\dom f\rightarrowtail\codom f$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+An injective function 
+\begin_inset Formula $f$
+\end_inset
+
+ admits a left inverse function
+\begin_inset Formula 
+\[
+g=f^{-1}:f(X)\to\dom f,
+\]
+
+\end_inset
+
+such that 
+\begin_inset Formula $g\circ\bar{f}=\id_{X}.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Definition
+For every set 
+\begin_inset Formula $X$
+\end_inset
+
+,
+ there is a unique function 
+\begin_inset Formula $\varnothing\to X$
+\end_inset
+
+,
+ called the empty function or mapping.
+\end_layout
+
+\begin_layout Standard
+Its existence is needed both for the coherency of the theory and for avoiding exceptions concerning 
+\begin_inset Formula $\varnothing$
+\end_inset
+
+ in many statements.
+ An empty function is injective.
+\end_layout
+
+\begin_layout Minisec
+Bijection
+\end_layout
+
+\begin_layout Definition
+A function 
+\begin_inset Formula $f$
+\end_inset
+
+ is 
+\emph on
+bijective
+\emph default
+ or a 
+\emph on
+bijection
+\emph default
+ if and only if it is both injective and surjective,
+ denoted by 
+\begin_inset Formula $f:\dom f\leftrightarrow\codom f$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In that case,
+ 
+\begin_inset Formula $\dom f^{-1}=\codom f\text{ and }\dom f=\codom f^{-1}$
+\end_inset
+
+ and 
+\begin_inset Formula $\bar{f}=f$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The identity function on a set 
+\begin_inset Formula $X$
+\end_inset
+
+ is the bijection 
+\begin_inset Formula $\id_{X}=\iota_{X|X}$
+\end_inset
+
+.
+ For a subset 
+\begin_inset Formula $A\subseteq X$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\bar{\iota}_{A|X}=\id_{A}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $f^{-1}$
+\end_inset
+
+ is thus a composition inverse,
+\begin_inset Formula 
+\[
+f^{-1}\circ f=\id_{\dom f}\text{ and }f\circ f^{-1}=\id_{\codom f}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Trivially,
+ if 
+\begin_inset Formula $f$
+\end_inset
+
+ is an injection,
+ its canonical surjection 
+\begin_inset Formula $\bar{f}$
+\end_inset
+
+ is a bijection.
+\end_layout
+
+\begin_layout Standard
 The identity functions 
 \begin_inset Formula $\id_{X}$
 \end_inset
@@ -2041,261 +2336,6 @@ For any function
 ,
  
 \begin_inset Formula $f\circ\id_{\dom f}=\id_{\codom f}\circ f=f$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Minisec
-Injective,
- surjective and bijective functions
-\end_layout
-
-\begin_layout Definition
-A function 
-\begin_inset Formula $f$
-\end_inset
-
- is:
-\end_layout
-
-\begin_deeper
-\begin_layout Description
-injective 
-\begin_inset Formula $\forall x,y\in\dom f\mid f(x)=f(y)\Longrightarrow x=y,$
-\end_inset
-
- denoted by 
-\begin_inset Formula $f:\dom f\rightarrowtail\codom f$
-\end_inset
-
-.
-\begin_inset Newline newline
-\end_inset
-
-An empty function is injective.
- An injective function 
-\begin_inset Formula $f$
-\end_inset
-
- admits a left inverse function
-\begin_inset Formula 
-\[
-g=f^{-1}:f(X)\to\dom f,
-\]
-
-\end_inset
-
-such that 
-\begin_inset Formula $g\circ\bar{f}=\id_{\dom f}$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Description
-surjective 
-\begin_inset Formula $f(\dom f)=\codom f,$
-\end_inset
-
- denoted by 
-\begin_inset Formula $f:\dom f\twoheadrightarrow\codom f$
-\end_inset
-
-.
-\begin_inset Newline newline
-\end_inset
-
-A surjective function (given the axiom of choice) 
-\begin_inset Formula $f$
-\end_inset
-
- admits a right inverse
-\begin_inset Formula 
-\[
-g:f(X)\to\dom f,
-\]
-
-\end_inset
-
-such that 
-\begin_inset Formula $f\circ g=\id_{f(X)}$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Description
-bijective is both injective and surjective,
- denoted by 
-\begin_inset Formula $f:\dom f\leftrightarrow\codom f$
-\end_inset
-
-.
- In that case,
-\begin_inset Formula 
-\[
-\dom f^{-1}=\codom f\text{ and }\dom f=\codom f^{-1},
-\]
-
-\end_inset
-
-
-\begin_inset Formula $\bar{f}=f$
-\end_inset
-
- and 
-\begin_inset Formula $f^{-1}$
-\end_inset
-
- is thus both a left and a right inverse,
-\begin_inset Formula 
-\[
-f^{-1}\circ f=\id_{\dom f}\text{ and }f\circ f^{-1}=\id_{\codom f}.
-\]
-
-\end_inset
-
-
-\end_layout
-
-\end_deeper
-\begin_layout Definition
-Trivially,
- if 
-\begin_inset Formula $f$
-\end_inset
-
- is an injection,
- it canonical surjection 
-\begin_inset Formula $\bar{f}$
-\end_inset
-
- is a bijection.
-\end_layout
-
-\begin_layout Minisec
-Standard functions
-\end_layout
-
-\begin_layout Standard
-There are a number of standard functions that occur frequently:
-\end_layout
-
-\begin_layout Itemize
-For every set 
-\begin_inset Formula $X$
-\end_inset
-
-,
- there is a unique function 
-\begin_inset Formula $\varnothing\to X$
-\end_inset
-
-,
- called the empty function or mapping.
- Its existence is needed both for the coherency of the theory and for avoiding exceptions concerning 
-\begin_inset Formula $\varnothing$
-\end_inset
-
- in many statements.
-\end_layout
-
-\begin_layout Itemize
-For every set 
-\begin_inset Formula $X$
-\end_inset
-
- and every singleton set 
-\begin_inset Formula $\{s\}$
-\end_inset
-
-,
- there is a unique function
-\begin_inset Formula 
-\[
-X\to\{s\}\mid x\mapsto s,
-\]
-
-\end_inset
-
-which is a surjection unless 
-\begin_inset Formula $X=\varnothing$
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Itemize
-The identity function on a set 
-\begin_inset Formula $X$
-\end_inset
-
-,
- often denoted 
-\begin_inset Formula $\id_{X}$
-\end_inset
-
- is the bijection
-\begin_inset Formula 
-\[
-\id_{X}:X\leftrightarrow X\mid x\mapsto x
-\]
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Itemize
-Given a function 
-\begin_inset Formula $f$
-\end_inset
-
-,
- the canonical surjection of 
-\begin_inset Formula $f$
-\end_inset
-
- onto its image 
-\begin_inset Formula $f(X)$
-\end_inset
-
- is the function
-\begin_inset Formula 
-\[
-\bar{f}:X\to f(X)\mid x\mapsto f(x).
-\]
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Itemize
-For every subset 
-\begin_inset Formula $A\subseteq X$
-\end_inset
-
-,
- the inclusion mapping of 
-\begin_inset Formula $A$
-\end_inset
-
- into 
-\begin_inset Formula $X$
-\end_inset
-
- is the injection
-\begin_inset Formula 
-\[
-A\to X\mid x\mapsto x,
-\]
-
-\end_inset
-
-whose canonical surjection is therefore 
-\begin_inset Formula $\id_{A}$
 \end_inset
 
 .
