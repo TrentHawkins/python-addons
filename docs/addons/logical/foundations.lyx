@@ -2347,11 +2347,7 @@ Indexed family
 
 \begin_layout Standard
 Intuitively,
- an indexed family is a collection whose elements are labelled with the elements of an arbitrary (index) set 
-\begin_inset Formula $I$
-\end_inset
-
-.
+ an indexed family is a collection of values labelled by indices in an index set.
  These labels allow the same element to occur several times in the family.
 \end_layout
 
@@ -2364,27 +2360,31 @@ An indexed family is a function that has an index set
  Generally,
  the usual functional notation is not used for indexed families.
  Instead,
- the element 
-\begin_inset Formula $i$
-\end_inset
+ the element of the index set is written as a subscript of the same name of the family.
+\end_layout
 
- of the index set 
-\begin_inset Formula $I$
-\end_inset
-
- is written as a subscript of the same name of the family.
- Special cases include:
+\begin_layout Definition
+Special cases:
 \end_layout
 
 \begin_deeper
-\begin_layout Itemize
+\begin_layout Description
+ordered
+\begin_inset space ~
+\end_inset
+
+pair 
 \begin_inset Formula $I=\mathbb{B}=\{\bot,\top\}$
 \end_inset
 
- labels two entries by Boolean values,
+.
 \end_layout
 
-\begin_layout Itemize
+\begin_layout Description
+\begin_inset Formula $\boldsymbol{n}$
+\end_inset
+
+–tuple 
 \begin_inset Formula $I=\mathbb{N}^{*}_{n}=\{1,\ldots,n\}$
 \end_inset
 
@@ -2392,23 +2392,39 @@ An indexed family is a function that has an index set
 \begin_inset Formula $n\in\mathbb{N}$
 \end_inset
 
- defines an 
-\begin_inset Formula $n$
-\end_inset
+:
+\end_layout
 
-–tuple.
- The empty index set 
+\begin_deeper
+\begin_layout Itemize
 \begin_inset Formula $\mathbb{N}^{*}_{0}=\varnothing$
 \end_inset
 
- indexes the empty tuple,
+ indexes the empty tuple
 \end_layout
 
 \begin_layout Itemize
+\begin_inset Formula $\mathbb{N}^{*}_{2}$
+\end_inset
+
+ indexes the ordered pair with 
+\begin_inset Formula $\bot\mapsto1$
+\end_inset
+
+ and 
+\begin_inset Formula $\top\mapsto2$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Description
+sequence 
 \begin_inset Formula $I=\mathbb{N}$
 \end_inset
 
- defines a sequence.
+.
 \end_layout
 
 \end_deeper
@@ -2641,7 +2657,7 @@ object
 
 ,
  the indicator function 
-\begin_inset Formula $\mathds{1}$
+\begin_inset Formula $\mathds{1}_{A}$
 \end_inset
 
  is modelled by 
@@ -2657,7 +2673,7 @@ isinstance
 \end_inset
 
 ,
- whose signature includes the type 
+ whose signature includes the (fixed) type 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -2685,6 +2701,61 @@ def isinstance(x:
  type,
  /) -> bool:
  ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Given 
+\begin_inset Formula $A\subseteq X$
+\end_inset
+
+ or 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+A
+\end_layout
+
+\end_inset
+
+ is a subtype of 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+X
+\end_layout
+
+\end_inset
+
+,
+ inclusion 
+\begin_inset Formula $\iota_{A|X}$
+\end_inset
+
+ is modelled by a function as,
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline false
+status open
+
+\begin_layout Plain Layout
+def inclusion(x:
+ A,
+ /) -> X:
+ return x
 \end_layout
 
 \end_inset
