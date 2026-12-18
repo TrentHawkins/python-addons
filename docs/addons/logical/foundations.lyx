@@ -156,6 +156,10 @@ eqs-within-sections
 Foundations
 \end_layout
 
+\begin_layout Standard
+The axiom of choice is assumed throughout.
+\end_layout
+
 \begin_layout Subsection
 Set
 \end_layout
@@ -748,20 +752,94 @@ A\subset B\Longleftrightarrow A\subseteq B\wedge A\neq B.
 \end_layout
 
 \begin_layout Standard
-Containment is:
+Containment is
 \end_layout
 
-\begin_layout Description
-antisymmetric 
+\begin_layout Standard
+\begin_inset space \hfill{}
+\end_inset
+
+
+\begin_inset Tabular
+<lyxtabular version="3" rows="3" columns="2">
+<features tabularvalignment="middle">
+<column alignment="right" valignment="top">
+<column alignment="left" valignment="top">
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+reflexive
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $A\subseteq A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="right" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+antisymmetric
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 \begin_inset Formula $A=B\Longleftrightarrow A\subseteq B\wedge A\supseteq B,$
 \end_inset
 
 
 \end_layout
 
-\begin_layout Description
-transitive 
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+transitive
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 \begin_inset Formula $A\subseteq B\wedge B\subseteq C\Longrightarrow A\subseteq C.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset space \hfill{}
 \end_inset
 
 
@@ -924,20 +1002,71 @@ Therefore
 \end_layout
 
 \begin_layout Standard
-Intersection is:
+Intersection is
 \end_layout
 
-\begin_layout Description
-associative 
+\begin_layout Standard
+\begin_inset space \hfill{}
+\end_inset
+
+
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="2">
+<features tabularvalignment="middle">
+<column alignment="right" valignment="top">
+<column alignment="left" valignment="top">
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+associative
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 \begin_inset Formula $(A\cap B)\cap C=A\cap B\cap C=A\cap(B\cap C),$
 \end_inset
 
 
 \end_layout
 
-\begin_layout Description
-commutative 
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+commutative
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 \begin_inset Formula $A\cap B=B\cap A.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset space \hfill{}
 \end_inset
 
 
@@ -1022,20 +1151,71 @@ Thus
 \end_layout
 
 \begin_layout Standard
-Union is (also):
+Union is (also)
 \end_layout
 
-\begin_layout Description
-associative 
+\begin_layout Standard
+\begin_inset space \hfill{}
+\end_inset
+
+
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="2">
+<features tabularvalignment="middle">
+<column alignment="right" valignment="top">
+<column alignment="left" valignment="top">
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+associative
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 \begin_inset Formula $(A\cup B)\cup C=A\cup B\cup C=A\cup(B\cup C),$
 \end_inset
 
 
 \end_layout
 
-\begin_layout Description
-commutative 
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+commutative
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 \begin_inset Formula $A\cup B=B\cup A.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset space \hfill{}
 \end_inset
 
 
@@ -1719,15 +1899,15 @@ Given a function
 \end_layout
 
 \begin_layout Standard
-On a finite set a function may be defined as a mapping by listing the elements of 
+On a finite domain a function may be specified by listing its assigned values in 
 \begin_inset Formula $\codom f$
 \end_inset
 
- keyed by the elements of 
+ keyed by the corresponding elements of 
 \begin_inset Formula $\dom f$
 \end_inset
 
- they are associated with.
+.
 \end_layout
 
 \begin_layout Minisec
@@ -2061,7 +2241,7 @@ For every subset
  is the injection
 \begin_inset Formula 
 \[
-\iota_{A|X}:A\hookrightarrow X\mid x\mapsto x.
+\iota_{A|X}:A\rightarrowtail X\mid x\mapsto x.
 \]
 
 \end_inset
@@ -2070,7 +2250,7 @@ For every subset
 \end_layout
 
 \begin_layout Standard
-A surjective function (given the axiom of choice) 
+A surjective function 
 \begin_inset Formula $f$
 \end_inset
 
@@ -2180,7 +2360,7 @@ An injective function
 \begin_inset Formula $f$
 \end_inset
 
- admits a left inverse function
+ admits an inverse on its image
 \begin_inset Formula 
 \[
 g=f^{-1}:f(X)\to\dom f,
@@ -2352,11 +2532,12 @@ Intuitively,
 \end_layout
 
 \begin_layout Definition
-An indexed family is a function that has an index set 
+An indexed family is the assignment specified by a function with index set 
 \begin_inset Formula $I$
 \end_inset
 
- as its domain.
+ as its domain,
+ irrespective of its codomain.
  Generally,
  the usual functional notation is not used for indexed families.
  Instead,
@@ -2429,7 +2610,7 @@ sequence
 
 \end_deeper
 \begin_layout Standard
-Family of sets operations become indexed operations:
+For an indexed family of sets:
 \begin_inset Formula 
 \begin{gather*}
 \bigcup\nolimits_{i\in I}A_{i}=\{x\mid\exists i\in I\mid x\in A_{i}\}\text{ and }\bigcap\nolimits_{i\in I}A_{i}=\{x\mid\forall i\in I\mid x\in A_{i}\}.
@@ -2742,7 +2923,7 @@ X
 \begin_inset Formula $\iota_{A|X}$
 \end_inset
 
- is modelled by a function as,
+ is modelled by:
 \end_layout
 
 \begin_layout Standard
@@ -2767,9 +2948,13 @@ def inclusion(x:
 Cardinality
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
 Informally,
- the cardinality of a set 
+ the 
+\emph on
+cardinality
+\emph default
+ of a set 
 \begin_inset Formula $S$
 \end_inset
 
@@ -2784,7 +2969,11 @@ Informally,
 \begin_inset Formula $n\in\mathbb{N}$
 \end_inset
 
- when there is a one–to–one correspondence between the set 
+ when there is a bijection 
+\begin_inset Formula $S\leftrightarrow\mathbb{N}^{*}_{n}$
+\end_inset
+
+ between the set 
 \begin_inset Formula $S$
 \end_inset
 
@@ -2797,43 +2986,266 @@ Informally,
 \end_inset
 
  positive natural numbers.
- Also,
+ The cardinality of the empty set is 
+\begin_inset Formula $\vert\varnothing\vert=0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Minisec
+Infinite cardinalities
+\end_layout
+
+\begin_layout Standard
+The cardinality of an infinite set is commonly represented by a cardinal number,
+ exactly as the number of elements of a finite set is represented by a natural number.
+\end_layout
+
+\begin_layout Standard
+For the cardinalities of two sets 
+\begin_inset Formula $S$
+\end_inset
+
+ and 
+\begin_inset Formula $T$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\vert S\vert\geq\vert T\vert\Longleftrightarrow\exists S\twoheadrightarrow T\vee T=\varnothing,$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\vert S\vert\leq\vert T\vert\Longleftrightarrow\exists S\rightarrowtail T,$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\vert S\vert=\vert T\vert\Longleftrightarrow\exists S\leftrightarrow T\Longleftrightarrow\vert S\vert\leq\vert T\vert\wedge\vert S\vert\geq\vert T\vert.$
+\end_inset
+
+
+\begin_inset Foot
+status collapsed
+
+\begin_layout Plain Layout
+
+\noun on
+Schröder–Bernstein
+\noun default
+ theorem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Generally,
 \begin_inset Formula 
 \[
-\vert\varnothing\vert=0.
+\forall A\subseteq S\mid\vert A\vert\leq\vert S\vert.
 \]
 
 \end_inset
 
-A set with the cardinality of a natural number is called a finite set,
- which applies in both cases.
- Otherwise,
- one has an infinite set.
- Under the axiom of choice,
- having the same cardinality as a proper subset is a characteristic property of infinite sets:
- a set is infinite if and only if it has the same cardinality as one of its proper subsets.
+
 \end_layout
 
 \begin_layout Definition
-Infinite sets may have the same cardinalities still;
- given sets 
-\begin_inset Formula $A$
+A set 
+\begin_inset Formula $S$
 \end_inset
 
- and 
-\begin_inset Formula $B$
+ is 
+\emph on
+infinite
+\emph default
+ if and only if it has the same cardinality as one of its proper subsets,
+\begin_inset Formula 
+\[
+\exists A\subset S\mid\vert A\vert=\vert S\vert.
+\]
+
 \end_inset
 
-,
- 
-\begin_inset Formula $\vert A\vert=\vert B|$
+
+\end_layout
+
+\begin_layout Standard
+Having the same cardinality as a proper subset is a characteristic property of infinite sets.
+\end_layout
+
+\begin_layout Standard
+The cardinality of the set 
+\begin_inset Formula $\mathbb{N}$
 \end_inset
 
- iff 
-\begin_inset Formula $\exists f:A\to B$
+ of the natural numbers,
+ denoted
+\begin_inset Formula 
+\[
+\vert\mathbb{N}\vert=\aleph_{0},
+\]
+
 \end_inset
 
- bijective.
+is the smallest infinite cardinality.
+\end_layout
+
+\begin_layout Standard
+A set 
+\begin_inset Formula $S$
+\end_inset
+
+ can be one of
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \hfill{}
+\end_inset
+
+
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="2">
+<features tabularvalignment="middle">
+<column alignment="right" valignment="top">
+<column alignment="left" valignment="top">
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+finite
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\vert S\vert<\aleph_{0},$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+infinite
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\vert S\vert\geq\aleph_{0},$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset space \hfill{}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+and one of
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \hfill{}
+\end_inset
+
+
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="2">
+<features tabularvalignment="middle">
+<column alignment="right" valignment="top">
+<column alignment="left" valignment="top">
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+countable
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\vert S\vert\leq\aleph_{0},$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+uncountable
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\vert S\vert>\aleph_{0}.$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset space \hfill{}
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsubsection
@@ -2918,7 +3330,8 @@ The definition makes sense even if
 \end_inset
 
 ,
- in which case we write 
+ in which case,
+ 
 \begin_inset Formula $A\times A=A^{2}$
 \end_inset
 
@@ -2938,7 +3351,7 @@ The graph of a function
 \begin_inset Formula $a$
 \end_inset
 
- ranged over all elements of 
+ ranges over all elements of 
 \begin_inset Formula $A$
 \end_inset
 
@@ -2968,11 +3381,15 @@ is the set of all indexed families of elements
 \begin_inset Formula $(a_{i})_{i\in I}$
 \end_inset
 
- such that 
-\begin_inset Formula $\forall i\in I\mid a_{i}\in A_{i}$
+ such that
+\begin_inset Formula 
+\[
+\forall i\in I\mid a_{i}\in A_{i}.
+\]
+
 \end_inset
 
-.
+
 \end_layout
 
 \begin_layout Standard
@@ -2992,7 +3409,7 @@ For a set
 –th Cartesian power is
 \begin_inset Formula 
 \[
-A^{n}=\prod\nolimits_{i\in\mathbb{N}^{*}_{n}}A.
+A^{n}=\prod\nolimits^{n}_{i=1}A.
 \]
 
 \end_inset
@@ -3003,7 +3420,7 @@ For
 
 ,
  the index set is empty,
- so there is exactly one indexed family:
+ so there is exactly one empty indexed family,
  the empty tuple 
 \begin_inset Formula $()$
 \end_inset
@@ -3031,20 +3448,14 @@ This singleton is independent of
 
 \begin_layout Definition
 For finite tuples,
- denote concatenation by 
+ concatenation 
 \begin_inset Formula $+$
 \end_inset
 
-.
- 
-\begin_inset Formula $\forall m,n\in\mathbb{N}$
-\end_inset
-
-,
- it gives the canonical bijection
+ is the canonical bijection
 \begin_inset Formula 
 \[
-A^{m}\times A^{n}\to A^{m+n}\mid(x,y)\mapsto x+y,
+\forall m,n\in\mathbb{N}\mid A^{m}\times A^{n}\to A^{m+n}\mid x,y\mapsto x+y,
 \]
 
 \end_inset
@@ -3057,7 +3468,7 @@ where
 \end_layout
 
 \begin_layout Standard
-The empty tuple is neutral:
+The empty tuple is thus neutral,
 \begin_inset Formula 
 \[
 \forall x\in\bigcup\nolimits_{n\in\mathbb{N}}A^{n}\mid()+x=x=x+().
@@ -3179,6 +3590,18 @@ status open
 
 \end_inset
 
+ and annotated as 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+tuple[()]
+\end_layout
+
+\end_inset
+
 .
  Tuple concatenation uses 
 \begin_inset listings
@@ -3200,12 +3623,12 @@ Set exponentiation
 \end_layout
 
 \begin_layout Definition
-Given sets 
-\begin_inset Formula $A$
+Given two sets 
+\begin_inset Formula $E$
 \end_inset
 
  and 
-\begin_inset Formula $B$
+\begin_inset Formula $F$
 \end_inset
 
 ,
@@ -3215,19 +3638,23 @@ set exponentiation
 \emph default
 ,
  denoted 
-\begin_inset Formula $B^{A}$
+\begin_inset Formula $F^{E}$
 \end_inset
 
 ,
- is the set that has as elements all functions 
-\begin_inset Formula $A\rightarrow B$
+ is the set that has as elements all functions from 
+\begin_inset Formula $E$
+\end_inset
+
+ to 
+\begin_inset Formula $F$
 \end_inset
 
 ,
- i.e.:
+ or
 \begin_inset Formula 
 \[
-B^{A}=\{f:A\rightarrow B\}.
+F^{E}=\{f\mid f:E\rightarrow F\}.
 \]
 
 \end_inset
@@ -3238,25 +3665,25 @@ B^{A}=\{f:A\rightarrow B\}.
 \begin_layout Standard
 Equivalently,
  
-\begin_inset Formula $B^{A}$
+\begin_inset Formula $F^{E}$
 \end_inset
 
- can be viewed as the Cartesian product of a family,
+ can be identified with the Cartesian product of a family,
  indexed by 
-\begin_inset Formula $A$
+\begin_inset Formula $E$
 \end_inset
 
 ,
  of sets that are all equal to 
-\begin_inset Formula $B$
+\begin_inset Formula $F$
 \end_inset
 
 .
  This explains the terminology and the notation,
- since exponentiation with integer exponents is a product where all factors are equal to the base:
+ since exponentiation with natural number exponents is a product where all factors are equal to the base,
 \begin_inset Formula 
 \[
-B^{A}=\prod\nolimits_{a\in A}B=\{(b_{a})_{a\in A}\mid\forall a\in A\mid b_{a}\in B\}.
+F^{E}\leftrightarrow\prod\nolimits_{i\in E}F=\{(a_{i})_{i\in E}\mid\forall i\in E\mid a_{i}\in F\}.
 \]
 
 \end_inset
@@ -3269,48 +3696,59 @@ Power set
 \end_layout
 
 \begin_layout Definition
-The power set 
-\begin_inset Formula $\mathcal{P}(A)$
-\end_inset
-
+The 
+\emph on
+power set
+\emph default
  of a set 
-\begin_inset Formula $A$
+\begin_inset Formula $E$
 \end_inset
 
- is the set of all subsets of 
-\begin_inset Formula $A$
+ is the set that has all subsets of 
+\begin_inset Formula $E$
 \end_inset
 
-,
- which include 
+ as elements,
+ including the empty set 
 \begin_inset Formula $\varnothing$
 \end_inset
 
  and 
-\begin_inset Formula $A$
+\begin_inset Formula $E$
+\end_inset
+
+ itself.
+ It is often denoted 
+\begin_inset Formula $\mathcal{P}(E)$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Standard
-There is a natural bijection between the subsets 
-\begin_inset Formula $B$
+There is a natural bijection between the subsets of 
+\begin_inset Formula $E$
 \end_inset
 
- of 
-\begin_inset Formula $A$
+ and their corresponding indicator functions.
+ This correspondence associates to each subset 
+\begin_inset Formula $A\subseteq E$
 \end_inset
 
- and their indicator functions 
-\begin_inset Formula $\mathds{1}_{B}:A\to\mathbb{B}$
+ the (indicator) function 
+\begin_inset Formula $\mathds{1}_{A}:E\to\mathbb{B}$
 \end_inset
 
-,
- by which
+.
+ Because of this correspondence,
+ the power set of 
+\begin_inset Formula $E$
+\end_inset
+
+ is commonly identified with set exponentiation,
 \begin_inset Formula 
 \[
-\mathcal{P}(A)\cong\mathbb{B}^{A}.
+\mathcal{P}(E)\leftrightarrow\mathbb{B}^{E}\mid A\mapsto\mathds{1}_{A}:E\to\mathbb{B}.
 \]
 
 \end_inset
@@ -3319,22 +3757,47 @@ There is a natural bijection between the subsets
 \end_layout
 
 \begin_layout Standard
+
+\noun on
+Cantor
+\noun default
+'s diagonal argument shows that,
+ for every set 
+\begin_inset Formula $E$
+\end_inset
+
+,
+ its powerset 
+\begin_inset Formula $\mathbb{B}^{E}$
+\end_inset
+
+ has a greater cardinality,
+\begin_inset Formula 
+\[
+\vert E\vert<\vert\mathbb{B}^{E}\vert,
+\]
+
+\end_inset
+
+which implies that the power set of an infinite set is uncountable.
+\end_layout
+
+\begin_layout Standard
 In particular,
  given 
 \begin_inset Formula $\vert\mathbb{B}|=2$
 \end_inset
 
-,
- if 
-\begin_inset Formula $A$
+ and 
+\begin_inset Formula $E$
 \end_inset
 
- is finite,
+ finite,
  
-\begin_inset Formula $\vert\mathbb{B}^{A}\vert=2^{\vert A\vert}$
+\begin_inset Formula $\vert\mathbb{B}^{E}\vert=2^{\vert E\vert}$
 \end_inset
 
-
+.
 \end_layout
 
 \end_body

@@ -1,7 +1,18 @@
 # Paper decisions and review notes
 
-Working record, updated 2026-12-14. The manuscript is `main.lyx`; the bibliography
+Working record, updated 2026-12-18. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
+
+## Foundations conventions, 2026-12-18
+
+- Assume the axiom of choice throughout. Retain the surjection characterization
+  of cardinality comparison with the empty-codomain exception.
+- An indexed family is determined by its indices and assigned values,
+  independently of an ambient codomain. Identify the function set `F^E` with
+  the indexed product by a canonical bijection, retaining `A^0 = {()}` for
+  tuples independently of their carrier.
+- Describe an injection's inverse as an inverse on its image; retain the
+  canonical surjection when writing the composition with that inverse.
 
 ## Set membership notation, 2026-12-14
 
