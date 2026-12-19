@@ -1,7 +1,15 @@
 # Paper decisions and review notes
 
-Working record, updated 2026-12-18. The manuscript is `main.lyx`; the bibliography
+Working record, updated 2026-12-19. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
+
+## Definition boxes, 2026-12-19
+
+- Present definitions in native LyX shaded boxes using the existing `codebox`
+  framing style, without theorem numbering or labels. Preserve consecutive
+  definition paragraphs and their nested lists within the same box.
+- Apply this convention to Foundations only for now; Algebra will be rewritten
+  separately. Retain the theorem modules while other environments use them.
 
 ## Foundations conventions, 2026-12-18
 

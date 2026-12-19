@@ -47,18 +47,25 @@
 \definecolor{codeborder}{HTML}{CCCCCC}
 
 \mdfdefinestyle{codebox}{
-    backgroundcolor=code,
-    linecolor=codeborder,
-    linewidth=0.5pt,
-    roundcorner=5pt,
-    innerleftmargin=5pt,
-    innerrightmargin=5pt,
-    innertopmargin=5pt,
-    innerbottommargin=5pt
+  backgroundcolor=code,
+  linecolor=codeborder,
+  linewidth=0.5pt,
+  roundcorner=2.5pt,
+  innerleftmargin=5pt,
+  innerrightmargin=5pt,
+  innertopmargin=5pt,
+  innerbottommargin=5pt,
+  leftmargin=-5pt,
+  rightmargin=-5pt
 }
 \mdfsetup{
-    skipabove=\glueexpr 3.75pt + \parskip\relax,
-    skipbelow=\glueexpr 6.25pt - \parskip\relax
+  skipabove=\glueexpr 3.75pt + \parskip\relax,
+  skipbelow=\glueexpr 6.25pt - \parskip\relax,
+  startcode={%
+    \if@nobreak
+      \nobreak\vspace{\mdflength{skipabove}}%
+    \fi
+  }
 }
 \surroundwithmdframed[style=codebox]{minted}
 % Listings included from files arrive as \inputminted, a command rather than an
@@ -115,9 +122,9 @@
         arc=1.75pt,
         outer arc=2.25pt,
         boxsep=0pt,
-        left=1.5pt,
-        right=1.5pt,
-        top=1.5pt,
+        left=2.5pt,
+        right=2.5pt,
+        top=0.5pt,
         bottom=0.5pt
       ]{\strut\smash{#1}}%
     }%

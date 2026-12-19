@@ -190,7 +190,26 @@ family
  A set may be specified either by listing its elements or by giving it a property that characterizes its elements.
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 If 
 \begin_inset Formula $x$
 \end_inset
@@ -241,6 +260,11 @@ is in
 .
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
 \begin_layout Standard
 The 
 \emph on
@@ -258,7 +282,26 @@ A=B\Longleftrightarrow\forall x\mid x\in A\Longleftrightarrow x\in B.
 
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 There exists a set with no elements,
  and extensionality implies that there is only one such set.
  It is called the 
@@ -272,7 +315,7 @@ empty set
  or {}.
 \end_layout
 
-\begin_layout Definition
+\begin_layout Plain Layout
 A singleton is a set with exactly one element.
  If 
 \begin_inset Formula $x$
@@ -298,6 +341,11 @@ A singleton is a set with exactly one element.
 \end_inset
 
 ) and the latter has no elements at all.
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -435,7 +483,26 @@ Extensionality implies that to specify a set,
 Roster notation
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 
 \emph on
 Roster
@@ -446,6 +513,11 @@ enumeration notation
 \emph default
  specifies a set by listing its elements between braces,
  separated by commas.
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Example
@@ -475,7 +547,26 @@ When there is a clear pattern for generating all set elements,
 Set–builder notation
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 Set-builder notation specifies a set as being the set of all elements that satisfy some logical formula.
  More precisely,
  if 
@@ -521,6 +612,11 @@ denotes the set of all
 \end_inset
 
 .
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -664,7 +760,26 @@ class
 Subsets
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 A 
 \emph on
 subset
@@ -697,6 +812,11 @@ A\subseteq B\Longleftrightarrow\forall x\mid x\in A\Longrightarrow x\in B.
 
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
 \begin_layout Standard
 The relationship between sets established by 
 \begin_inset Formula $\subseteq$
@@ -713,7 +833,26 @@ containment
 .
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 A set 
 \begin_inset Formula $A$
 \end_inset
@@ -745,6 +884,11 @@ proper subset
 \[
 A\subset B\Longleftrightarrow A\subseteq B\wedge A\neq B.
 \]
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -956,7 +1100,26 @@ There are several standard operations that produce new sets from given sets,
 Intersection
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 The 
 \emph on
 intersection
@@ -999,6 +1162,11 @@ Therefore
 \end_inset
 
 .
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -1078,7 +1246,26 @@ This means that for proceeding a sequence of intersections,
  without the need of parentheses for specifying the order of operations.
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 If 
 \begin_inset Formula $\mathcal{S}$
 \end_inset
@@ -1101,11 +1288,35 @@ If
 
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
 \begin_layout Minisec
 Union
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 The 
 \emph on
 union
@@ -1148,6 +1359,11 @@ Thus
 \end_inset
 
 .
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -1221,7 +1437,26 @@ commutative
 
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 If 
 \begin_inset Formula $\mathcal{S}$
 \end_inset
@@ -1244,11 +1479,35 @@ If
 
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
 \begin_layout Minisec
 Set difference
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 The 
 \emph on
 set difference
@@ -1291,6 +1550,11 @@ Note that
 \end_inset
 
 .
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -1351,7 +1615,26 @@ Note that
 .
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 The 
 \emph on
 symmetric difference
@@ -1383,6 +1666,11 @@ symmetric difference
 \[
 A\mathrel{\triangle}B=(A\setminus B)\cup(B\setminus A)=(A\cup B)\setminus(A\cap B).
 \]
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -1644,7 +1932,26 @@ isinstance(x,
 Functions
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 A function or a mapping 
 \begin_inset Formula $f$
 \end_inset
@@ -1697,6 +2004,11 @@ codomain
 \[
 Y=\codom f.
 \]
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -1932,7 +2244,26 @@ This section describes general properties of functions,
 Image and preimage
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 The image under a function 
 \begin_inset Formula $f$
 \end_inset
@@ -1978,6 +2309,11 @@ of all images of elements of
 .
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
 \begin_layout Standard
 The image of 
 \begin_inset Formula $f$
@@ -1990,7 +2326,26 @@ The image of
 .
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 On the other hand,
  the 
 \emph on
@@ -2021,6 +2376,11 @@ consisting of all elements whose images belong to
 \end_inset
 
 .
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -2077,7 +2437,26 @@ If
 Function composition
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 Given two functions 
 \begin_inset Formula $f$
 \end_inset
@@ -2135,6 +2514,11 @@ That is,
 .
  In this notation,
  the function that is applied first is always written on the right.
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -2196,7 +2580,26 @@ The function composition is associative in the sense that if one of
 Surjection
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 A function 
 \begin_inset Formula $f$
 \end_inset
@@ -2224,7 +2627,7 @@ denoted by
 .
 \end_layout
 
-\begin_layout Definition
+\begin_layout Plain Layout
 For every subset 
 \begin_inset Formula $A\subseteq X$
 \end_inset
@@ -2243,6 +2646,11 @@ For every subset
 \[
 \iota_{A|X}:A\rightarrowtail X\mid x\mapsto x.
 \]
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -2375,7 +2783,26 @@ such that
 
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 For every set 
 \begin_inset Formula $X$
 \end_inset
@@ -2387,6 +2814,11 @@ For every set
 
 ,
  called the empty function or mapping.
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -2402,7 +2834,26 @@ Its existence is needed both for the coherency of the theory and for avoiding ex
 Bijection
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 A function 
 \begin_inset Formula $f$
 \end_inset
@@ -2421,6 +2872,11 @@ bijection
 \end_inset
 
 .
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -2531,7 +2987,26 @@ Intuitively,
  These labels allow the same element to occur several times in the family.
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 An indexed family is the assignment specified by a function with index set 
 \begin_inset Formula $I$
 \end_inset
@@ -2544,11 +3019,10 @@ An indexed family is the assignment specified by a function with index set
  the element of the index set is written as a subscript of the same name of the family.
 \end_layout
 
-\begin_layout Definition
+\begin_layout Plain Layout
 Special cases:
 \end_layout
 
-\begin_deeper
 \begin_layout Description
 ordered
 \begin_inset space ~
@@ -2608,7 +3082,11 @@ sequence
 .
 \end_layout
 
-\end_deeper
+
+\end_inset
+
+
+\end_layout
 \begin_layout Standard
 For an indexed family of sets:
 \begin_inset Formula 
@@ -2630,7 +3108,26 @@ For intersection,
 Indicator function
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 Given a set 
 \begin_inset Formula $U$
 \end_inset
@@ -2652,6 +3149,11 @@ indicator function
 \bot & x\notin A.
 \end{cases}
 \]
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -3061,7 +3563,26 @@ Generally,
 
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 A set 
 \begin_inset Formula $S$
 \end_inset
@@ -3075,6 +3596,11 @@ infinite
 \[
 \exists A\subset S\mid\vert A\vert=\vert S\vert.
 \]
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -3276,7 +3802,26 @@ tuple "list"
 Cartesian product
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 Given sets 
 \begin_inset Formula $A$
 \end_inset
@@ -3324,6 +3869,11 @@ A\times B=\{(a,b)\mid a\in A\wedge b\in B\}.
 
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
 \begin_layout Standard
 The definition makes sense even if 
 \begin_inset Formula $A=B$
@@ -3363,7 +3913,26 @@ The graph of a function
 .
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 Given an indexed family of sets 
 \begin_inset Formula $(A_{i})_{i\in I}$
 \end_inset
@@ -3386,6 +3955,11 @@ is the set of all indexed families of elements
 \[
 \forall i\in I\mid a_{i}\in A_{i}.
 \]
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -3446,7 +4020,26 @@ This singleton is independent of
 .
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 For finite tuples,
  concatenation 
 \begin_inset Formula $+$
@@ -3465,6 +4058,11 @@ where
 \end_inset
 
 .
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -3622,7 +4220,26 @@ status open
 Set exponentiation
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 Given two sets 
 \begin_inset Formula $E$
 \end_inset
@@ -3662,6 +4279,11 @@ F^{E}=\{f\mid f:E\rightarrow F\}.
 
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
 \begin_layout Standard
 Equivalently,
  
@@ -3695,7 +4317,26 @@ F^{E}\leftrightarrow\prod\nolimits_{i\in E}F=\{(a_{i})_{i\in E}\mid\forall i\in 
 Power set
 \end_layout
 
-\begin_layout Definition
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100line%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 The 
 \emph on
 power set
@@ -3723,6 +4364,11 @@ power set
 \end_inset
 
 .
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
