@@ -56,7 +56,8 @@
   innertopmargin=5pt,
   innerbottommargin=5pt,
   leftmargin=-5pt,
-  rightmargin=-5pt
+  rightmargin=-5pt,
+  nobreak=true
 }
 \mdfsetup{
   skipabove=\glueexpr 3.75pt + \parskip\relax,
@@ -134,7 +135,7 @@
       ]{\strut\smash{#1}}%
     }%
   %}%
-  \renewmdenv[style=codebox]{shaded}%
+  \renewmdenv[style=codebox,innertopmargin=7.5pt,innerbottommargin=7.5pt]{shaded}%
 }
 \makeatother
 

@@ -1,13 +1,47 @@
 # Paper decisions and review notes
 
-Working record, updated 2026-12-19. The manuscript is `main.lyx`; the bibliography
+Working record, updated 2026-12-20. The manuscript is `main.lyx`; the bibliography
 is `main.bib`. This record distinguishes the author's decisions from proposals.
+
+## Markdown export, 2026-12-20
+
+- Keep LyX as the authoring format and generate a Markdown representation from
+  its native structure. Do not reproduce page layout, box decorations, fonts,
+  or physical source line wrapping in Markdown.
+- Render headings, links, emphasis, lists, and tables with ordinary Markdown
+  conventions. Use `1.` for every numbered item, bullets for other lists, bold
+  description labels, italic labeling-list labels, and ordinary paragraphs for
+  boxes. Preserve nested-list structure. Resolve heading references to hash
+  links and other references to readable text; retain footnotes.
+- Inline code uses backticks; display listings use language-tagged fences.
+  Resolve child documents and external source excerpts relative to the LyX file
+  that includes them, preserving source indentation and range selectors.
+- Use dollar-delimited TeX math, with blank lines around display equations.
+  The exporter expands LyX `FormulaMacro` declarations (zero or required
+  braced arguments). Package-specific notation uses an explicit math-only
+  compatibility rule table: double-struck one is `\text{𝟙}` rather than a
+  possibly ordinary-looking `\mathbb{1}`, and the custom relation squares are
+  expressed through standard square and negation commands. These translations
+  apply only to the generated Markdown, never to the manuscript or Python code.
+- The documentation-only utility is `docs/lyx2md.py`. From the repository root:
+
+  ```sh
+  python docs/lyx2md.py docs/addons/logical/main.lyx --strict -o docs/addons/logical/main.md
+  ```
+
+  Without `-o`, it writes to standard output. `--strict` rejects unsupported
+  structures reported as warnings. It does not execute TeX or Python listings,
+  interpret arbitrary LaTeX preambles, or promise a full LyX/TeX implementation.
+  Extend its explicit rules when a new semantic construct is introduced.
 
 ## Definition boxes, 2026-12-19
 
 - Present definitions in native LyX shaded boxes using the existing `codebox`
   framing style, without theorem numbering or labels. Preserve consecutive
   definition paragraphs and their nested lists within the same box.
+- Use 7.5 pt top and bottom padding for shaded boxes and 5 pt for display
+  listings (including file excerpts). Keep the shared frame style and override
+  the two dimensions locally for the shaded environment.
 - Apply this convention to Foundations only for now; Algebra will be rewritten
   separately. Retain the theorem modules while other environments use them.
 
@@ -21,6 +55,17 @@ is `main.bib`. This record distinguishes the author's decisions from proposals.
   tuples independently of their carrier.
 - Describe an injection's inverse as an inverse on its image; retain the
   canonical surjection when writing the composition with that inverse.
+
+## Foundations bridges, 2026-12-20
+
+- Distinguish runtime-checkable classes from type annotations and nominal
+  subclassing from arbitrary inclusion of instance sets. Fix the class
+  argument of `isinstance` to obtain a unary indicator function; the displayed
+  signature is restricted to classes.
+- Close Foundations with set exponentiation expressed at the signature level
+  by `typing.Callable[[E], F]` and the indicator representation of the power
+  set by `typing.Callable[[E], bool]`. These annotations do not enforce
+  totality or independence from state.
 
 ## Set membership notation, 2026-12-14
 

@@ -157,6 +157,23 @@ Foundations
 \end_layout
 
 \begin_layout Standard
+Informally,
+ the 
+\emph on
+axiom of choice
+\emph default
+ says that,
+ given any family of nonempty sets,
+ one can choose simultaneously an element in each of them.[ Formulated this way,
+ acceptability of this axiom sets a foundational logical question,
+ because of the difficulty of conceiving an infinite instantaneous action.
+ However,
+ there are several equivalent formulations that are much less controversial and have strong consequences in many areas of mathematics.
+ In the present days,
+ the axiom of choice is thus commonly accepted in mainstream mathematics.
+\end_layout
+
+\begin_layout Standard
 The axiom of choice is assumed throughout.
 \end_layout
 
@@ -270,7 +287,15 @@ The
 \emph on
 axiom of extensionality
 \emph default
- states that two sets are equal if and only if they have the same elements,
+ states that two sets 
+\begin_inset Formula $A$
+\end_inset
+
+ and 
+\begin_inset Formula $B$
+\end_inset
+
+ are equal if and only if they have the same elements,
  or
 \begin_inset Formula 
 \[
@@ -364,14 +389,16 @@ height "1pt"
 Here and below,
  classes are viewed through their instances;
  this correspondence does not represent every set by a class.
+ Type annotations also describe sets of admissible values,
+ but need not support runtime membership or subclass tests.
 \end_layout
 
 \begin_layout Standard
-The statement 
+Membership 
 \begin_inset Formula $x\in S$
 \end_inset
 
- is tested in 
+ is expressed in 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -400,7 +427,19 @@ isinstance(x,
 \end_layout
 
 \begin_layout Standard
-A singleton type in 
+A singleton 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+type
+\end_layout
+
+\end_inset
+
+ in 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -439,20 +478,6 @@ types.NoneType
 \end_inset
 
 .
- In annotations,
- 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-None
-\end_layout
-
-\end_inset
-
- denotes this singleton type.
  The empty type is instead 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
@@ -681,7 +706,7 @@ height "1pt"
 
 \begin_layout Standard
 A set 
-\begin_inset Formula $A$
+\begin_inset Formula $S$
 \end_inset
 
  as a 
@@ -730,7 +755,7 @@ inline false
 status open
 
 \begin_layout Plain Layout
-class A:
+class S:
  ...
 \end_layout
 
@@ -740,7 +765,19 @@ class A:
 \end_layout
 
 \begin_layout Standard
-The body of a 
+The body 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+...
+\end_layout
+
+\end_inset
+
+ of a 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -753,7 +790,33 @@ class
 \end_inset
 
  defines the implementation;
- construction may validate which values are admitted.
+ construction 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+S.__new__
+\end_layout
+
+\end_inset
+
+ or initialization 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+S.__init__
+\end_layout
+
+\end_inset
+
+ may,
+ in particular,
+ validate which values are admitted.
 \end_layout
 
 \begin_layout Subsubsection
@@ -1049,35 +1112,7 @@ issubclass(A,
 \end_inset
 
 .
-\end_layout
-
-\begin_layout Standard
-This need not capture arbitrary inclusion of instance sets.
- The empty type 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-typing.Never
-\end_layout
-
-\end_inset
-
- is not a runtime class and cannot be passed to 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-issubclass
-\end_layout
-
-\end_inset
-
-.
+ This need not capture arbitrary inclusion of instance sets.
 \end_layout
 
 \begin_layout Subsubsection
@@ -1730,7 +1765,7 @@ A set union
 \begin_inset Formula $A\cup B$
 \end_inset
 
- at a 
+ as a 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -1766,7 +1801,10 @@ A | B
 
 \end_inset
 
- and membership resolves to 
+ and membership resolves to
+\end_layout
+
+\begin_layout Quote
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -1779,7 +1817,11 @@ isinstance(x,
 
 \end_inset
 
- if and only if 
+ 
+\begin_inset Formula $\Longleftrightarrow$
+\end_inset
+
+ 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -1789,52 +1831,6 @@ status open
 isinstance(x,
  A) or isinstance(x,
  B)
-\end_layout
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Standard
-Taking the working universe in 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-python
-\end_layout
-
-\end_inset
-
- to be all instances of 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-object
-\end_layout
-
-\end_inset
-
-,
- the negation test for 
-\begin_inset Formula $x\notin A\Longleftrightarrow x\in\neg A$
-\end_inset
-
- always resolves to 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-not isinstance(x,
- A)
 \end_layout
 
 \end_inset
@@ -1912,7 +1908,7 @@ type
 
 \end_inset
 
- whose instances belong to both parents:
+ whose instances belong to both parents as:
 \end_layout
 
 \begin_layout Standard
@@ -1934,7 +1930,9 @@ class C(A,
 
 \begin_layout Standard
 This gives a one–way inclusion,
- not necessarily the whole intersection if 
+\end_layout
+
+\begin_layout Quote
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -1947,7 +1945,11 @@ isinstance(x,
 
 \end_inset
 
- then 
+ 
+\begin_inset Formula $\Longrightarrow$
+\end_inset
+
+ 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -1957,6 +1959,55 @@ status open
 isinstance(x,
  A) and isinstance(x,
  B)
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Taking the working universe in 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+python
+\end_layout
+
+\end_inset
+
+ to be all instances of 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+object
+\end_layout
+
+\end_inset
+
+,
+ the negation test for 
+\begin_inset Formula $x\notin A\Longleftrightarrow x\in\neg A$
+\end_inset
+
+ always resolves to
+\end_layout
+
+\begin_layout Quote
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+not isinstance(x,
+ A)
 \end_layout
 
 \end_inset
@@ -3225,7 +3276,7 @@ python
 
 \end_inset
 
- can be sketched with 
+ is specified with a 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -3237,7 +3288,7 @@ def
 
 \end_inset
 
-:
+ statement:
 \end_layout
 
 \begin_layout Standard
@@ -3256,6 +3307,44 @@ def f(x:
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+An indexed family of values in 
+\begin_inset Formula $A$
+\end_inset
+
+ with index set 
+\begin_inset Formula $I\subseteq\mathbb{N}$
+\end_inset
+
+ may have its values traversed in 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+python
+\end_layout
+
+\end_inset
+
+ as a 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+typing.Iterable[A]
+\end_layout
+
+\end_inset
+
+.
+ This describes traversal,
+ not indexed access.
 \end_layout
 
 \begin_layout Standard
@@ -3321,48 +3410,7 @@ False
 \end_inset
 
 .
-\end_layout
-
-\begin_layout Standard
-An indexed family of values in 
-\begin_inset Formula $A$
-\end_inset
-
- with index set 
-\begin_inset Formula $I\subseteq\mathbb{N}$
-\end_inset
-
- may have its values traversed in 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-python
-\end_layout
-
-\end_inset
-
- as a 
-\begin_inset listings
-lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
-inline true
-status open
-
-\begin_layout Plain Layout
-typing.Iterable[A]
-\end_layout
-
-\end_inset
-
-.
- This describes traversal,
- not indexed access.
-\end_layout
-
-\begin_layout Standard
-Given universal 
+ Given universal 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -3379,7 +3427,7 @@ object
 \begin_inset Formula $\mathds{1}_{A}$
 \end_inset
 
- is modelled by 
+ is obtained by fixing the second argument of 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -3391,8 +3439,7 @@ isinstance
 
 \end_inset
 
-,
- whose signature includes the (fixed) type 
+ to a class 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -3404,7 +3451,7 @@ A
 
 \end_inset
 
- being tested:
+ in the following restricted signature:
 \end_layout
 
 \begin_layout Standard
@@ -3432,7 +3479,8 @@ Given
 \begin_inset Formula $A\subseteq X$
 \end_inset
 
- or 
+,
+ represented by 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -3444,7 +3492,7 @@ A
 
 \end_inset
 
- is a subtype of 
+ being a subtype of 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
 inline true
@@ -3457,11 +3505,11 @@ X
 \end_inset
 
 ,
- inclusion 
+ the inclusion function 
 \begin_inset Formula $\iota_{A|X}$
 \end_inset
 
- is modelled by:
+ can be written as:
 \end_layout
 
 \begin_layout Standard
@@ -4161,7 +4209,7 @@ tuple[A,
 \end_inset
 
 ,
- list 
+ listing 
 \begin_inset Formula $n$
 \end_inset
 
@@ -4189,7 +4237,7 @@ tuple
 
 \end_inset
 
- annotation.
+ annotation works.
  The annotation 
 \begin_inset listings
 lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
@@ -4480,6 +4528,61 @@ In particular,
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset line
+LatexCommand rule
+offset "0.5ex"
+width "100col%"
+height "1pt"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Set exponentiation 
+\begin_inset Formula $F^{E}$
+\end_inset
+
+ corresponds,
+ at the level of signatures,
+ to 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+typing.Callable[[E],
+ F]
+\end_layout
+
+\end_inset
+
+.
+ In particular,
+ the indicator–function representation 
+\begin_inset Formula $\mathcal{P}(E)\leftrightarrow\mathbb{B}^{E}$
+\end_inset
+
+ corresponds to 
+\begin_inset listings
+lstparams "language=Python,fontfamily=tt,fontsize={\small},breaklines=true,tabsize=4"
+inline true
+status open
+
+\begin_layout Plain Layout
+typing.Callable[[E],
+ bool]
+\end_layout
+
+\end_inset
+
+.
+ Neither totality nor independence from state is enforced by these annotations.
 \end_layout
 
 \end_body
