@@ -65,7 +65,12 @@
     \if@nobreak
       \nobreak\vspace{\mdflength{skipabove}}%
     \fi
-  }
+  },
+  endcode={%
+    \if@nobreak
+      \nobreak\vspace{\mdflength{skipbelow}}%
+    \fi
+  },
 }
 \surroundwithmdframed[style=codebox]{minted}
 % Listings included from files arrive as \inputminted, a command rather than an

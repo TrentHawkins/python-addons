@@ -194,11 +194,11 @@ family
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -286,11 +286,11 @@ A=B\Longleftrightarrow\forall x\mid x\in A\Longleftrightarrow x\in B.
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -487,11 +487,11 @@ Roster notation
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -551,11 +551,11 @@ Set–builder notation
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -764,11 +764,11 @@ Subsets
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -837,11 +837,11 @@ containment
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -1104,11 +1104,11 @@ Intersection
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -1153,6 +1153,15 @@ A\cap B=\{x\mid x\in A\wedge x\in B\}.
 
 \end_inset
 
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 Therefore 
 \begin_inset Formula $A\cap B\subseteq A$
 \end_inset
@@ -1162,11 +1171,6 @@ Therefore
 \end_inset
 
 .
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \begin_layout Standard
@@ -1250,11 +1254,11 @@ This means that for proceeding a sequence of intersections,
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -1301,11 +1305,11 @@ Union
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -1350,6 +1354,15 @@ A\cup B=\{x\mid x\in A\vee x\in B\}.
 
 \end_inset
 
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 Thus 
 \begin_inset Formula $A\subseteq A\cup B$
 \end_inset
@@ -1359,11 +1372,6 @@ Thus
 \end_inset
 
 .
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \begin_layout Standard
@@ -1441,11 +1449,11 @@ commutative
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -1492,11 +1500,11 @@ Set difference
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -1545,11 +1553,7 @@ A\setminus B=\{x\mid x\in A\wedge x\notin B\}.
 
 \end_inset
 
-Note that 
-\begin_inset Formula $A\setminus B=A\setminus(A\cap B)$
-\end_inset
 
-.
 \end_layout
 
 \end_inset
@@ -1558,6 +1562,33 @@ Note that
 \end_layout
 
 \begin_layout Standard
+Note that 
+\begin_inset Formula $A\setminus B=A\setminus(A\cap B)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Shaded
+position "t"
+hor_pos "c"
+has_inner_box 0
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width ""
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "default"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
 When 
 \begin_inset Formula $B\subseteq A$
 \end_inset
@@ -1607,6 +1638,11 @@ universal set
 
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
 \begin_layout Standard
 Note that 
 \begin_inset Formula $A\setminus B=A\cap\neg B$
@@ -1619,11 +1655,11 @@ Note that
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -1936,11 +1972,11 @@ Functions
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -2248,11 +2284,11 @@ Image and preimage
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -2330,11 +2366,11 @@ The image of
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -2441,11 +2477,11 @@ Function composition
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -2584,11 +2620,11 @@ Surjection
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -2787,11 +2823,11 @@ such that
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -2838,11 +2874,11 @@ Bijection
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -2991,11 +3027,11 @@ Intuitively,
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -3082,11 +3118,11 @@ sequence
 .
 \end_layout
 
-
 \end_inset
 
 
 \end_layout
+
 \begin_layout Standard
 For an indexed family of sets:
 \begin_inset Formula 
@@ -3112,11 +3148,11 @@ Indicator function
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -3567,11 +3603,11 @@ Generally,
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -3806,11 +3842,11 @@ Cartesian product
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -3917,11 +3953,11 @@ The graph of a function
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -4024,11 +4060,11 @@ This singleton is independent of
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -4224,11 +4260,11 @@ Set exponentiation
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
@@ -4321,11 +4357,11 @@ Power set
 \begin_inset Box Shaded
 position "t"
 hor_pos "c"
-has_inner_box 1
+has_inner_box 0
 inner_pos "t"
 use_parbox 0
 use_makebox 0
-width "100line%"
+width ""
 special "none"
 height "1in"
 height_special "totalheight"
